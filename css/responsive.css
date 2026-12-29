@@ -339,3 +339,38 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
   .gallery-tools{flex-direction:column!important;align-items:stretch!important}
   .gallery-tools .search-input,.gallery-tools .sort-select{width:100%!important}
 }
+
+/* ★ MODERN MOBILE CARDS + BUTTONS v4 (2026-12-29) */
+@media (max-width:640px){
+  .tpl-grid{grid-template-columns:minmax(0,1fr)!important;gap:1.1rem}
+  .tpl-card{width:100%;max-width:100%;border-radius:26px;overflow:hidden;
+    box-shadow:0 14px 38px rgba(190,24,93,.13)}
+  .tpl-thumb{width:100%;padding:0}
+  .card-phone{width:100%!important;max-width:100%!important;height:auto!important;
+    aspect-ratio:16/9!important;min-height:0!important;border-radius:0;
+    display:flex;align-items:center;justify-content:center}
+  .card-phone-emoji{width:84px;height:84px;font-size:3.1rem}
+  .tpl-card-body{padding:1rem 1.05rem 1.1rem}
+  .tpl-card-body h3{font-size:1.13rem;line-height:1.3}
+  .tpl-meta{font-size:.86rem}
+  .tpl-actions{display:flex;flex-direction:row;gap:.6rem}
+  .tpl-actions .btn{flex:1 1 0;min-width:0;height:48px;min-height:48px;
+    padding:0 .8rem;border-radius:999px;font-size:.96rem;font-weight:800;
+    white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+  .btn{height:auto;max-height:none;white-space:nowrap}
+  /* Admin table -> modern stacked cards on mobile */
+  .table-wrap{border:0;overflow:visible;background:none}
+  .data-table{min-width:0;width:100%}
+  .data-table thead{display:none}
+  .data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%}
+  .data-table tr{background:#fff;border:1px solid rgba(236,72,153,.16);
+    border-radius:22px;padding:.9rem 1rem;margin:0 0 .9rem;
+    box-shadow:0 10px 30px rgba(190,24,93,.10)}
+  .data-table td{border:0;padding:.32rem 0;font-size:.95rem;overflow-wrap:anywhere}
+  .admin-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .admin-actions .btn,.admin-actions select{flex:1 1 30%;min-width:0;height:44px;
+    min-height:44px;padding:0 .6rem;border-radius:999px;font-size:.88rem;
+    font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;
+    justify-content:center;text-align:center}
+  .admin-actions select{appearance:auto}
+}
