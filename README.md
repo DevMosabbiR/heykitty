@@ -20,3 +20,7 @@ Open `index.html` with any static server (e.g. VS Code Live Server).
 
 ---
 Made with love by [Dev MosabbiR](https://www.linkedin.com/in/devmosabbir/) · [Instagram](https://instagram.com/dev.mosabbir)
+
+## License
+
+© 2026 Dev MosabbiR. All rights reserved. This project is proprietary — no part may be copied, reused, or redistributed without prior written permission. See [LICENSE](LICENSE).
