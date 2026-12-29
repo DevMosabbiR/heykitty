@@ -204,3 +204,10 @@
   .card-phone-title{font-size:1.05rem}
   .tpl-card-body{padding:.95rem}
 }
+/* card cover fix: nothing shrinks or clips */
+.card-phone{aspect-ratio:auto;min-height:230px;overflow:hidden}
+.card-phone>*{flex:0 0 auto}
+.card-phone-emoji{aspect-ratio:1/1}
+.card-phone-title{display:block;line-height:1.3}
+.card-phone-btn{display:inline-block;line-height:1.3}
+@media (max-width:640px){.card-phone{min-height:205px}}
