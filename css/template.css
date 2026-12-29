@@ -204,3 +204,12 @@
 @keyframes sgPop{to{transform:scale(1.8);opacity:0}}
 .sg-shake:active{animation:sgShake .25s linear infinite}
 @keyframes sgShake{25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+.sg-svg{position:absolute;inset:0;width:100%;height:100%}
+.sg-aurora-path{animation:sgAurora 5s ease-in-out infinite alternate}
+@keyframes sgAurora{to{transform:translateY(8px);opacity:.85}}
+.sg-cat-svg{position:absolute;left:50%;bottom:30px;width:128px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));animation:sgBob2 1.8s ease-in-out infinite}
+.sg-cat-svg.small{width:96px;left:36%}
+@keyframes sgBob2{50%{transform:translateX(-50%) translateY(-6px)}}
+.sg-cake{position:absolute;right:16px;bottom:38px;width:118px;z-index:3}
+.sg-cake-svg{width:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.sg-cake.small{width:96px}
