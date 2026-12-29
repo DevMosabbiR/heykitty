@@ -38,7 +38,8 @@
       '<div class="tpl-card-body"><h3>' + esc(tpl.name) + "</h3>" +
       '<p class="tpl-meta">' + cat.emoji + " " + esc(cat.name) +
         " · 📸 " + tpl.photoCount + " photos" +
-        (tpl.music ? " · 🎵 Music" : "") + (tpl.lock ? " · 🔐 Lock" : "") + "</p>" +
+        (tpl.music ? " · 🎵 Music" : "") + (tpl.lock ? " · 🔐 Lock" : "") +
+        (tpl.free ? ' · <b style="color:#16a34a">FREE</b>' : "") + "</p>" +
       '<div class="tpl-actions">' +
         '<a class="btn btn-ghost" href="#/preview/' + tpl.id + '">Preview</a>' +
         '<a class="btn btn-primary" href="#/customize/' + tpl.id + '">Customize</a>' +
@@ -1616,7 +1617,7 @@
     else if (page === "customize") {
       var tpl = getTemplate(parts[1]);
       if (!tpl) return notFound();
-      requireCreate().then(function (ok) {
+      (tpl.free ? Promise.resolve(true) : requireCreate()).then(function (ok) {
         if (!ok) return;
         app.innerHTML = '<section class="section wide"><div id="editorMount"></div></section>';
         TL.renderEditor(document.getElementById("editorMount"), tpl,
