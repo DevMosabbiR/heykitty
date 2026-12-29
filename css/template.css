@@ -240,3 +240,16 @@ body.standalone{background:#fff7fa}
 .recipient-brand{text-align:center;padding:.9rem 1rem 1.2rem;margin:0;
   font-size:.88rem;font-weight:700;color:#9d7b8f}
 .recipient-brand a{color:#db2777;text-decoration:none}
+/* ★ FULL SCREEN recipient page */
+body.standalone{margin:0;padding:0;overflow-x:hidden}
+body.standalone #app,body.standalone main{padding:0!important;margin:0!important;max-width:none!important}
+.recipient-standalone{width:100vw;min-height:100dvh}
+.recipient-standalone .phone-scene{width:100vw;height:100dvh;min-height:100dvh;border-radius:0}
+.recipient-standalone .scene-body{padding:0;height:100dvh;gap:0}
+.recipient-standalone .custom-scene{width:100vw;height:100dvh}
+.recipient-standalone .custom-scene iframe{width:100vw!important;height:100dvh!important;border-radius:0!important}
+.recipient-standalone .scene-btn{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(3.4rem + env(safe-area-inset-bottom));z-index:20}
+.recipient-brand{position:fixed;left:0;right:0;bottom:0;z-index:19;
+  padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,rgba(255,247,250,.92) 45%)}
