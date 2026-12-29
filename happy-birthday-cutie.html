@@ -2522,7 +2522,7 @@ var box=document.getElementById('koPhotos');box.innerHTML='';
 Object.keys(photos).forEach(function(n){if(photos[n]){var im=document.createElement('img');
 im.src=photos[n];im.style.cssText='width:30%;border-radius:12px;object-fit:cover';box.appendChild(im);}});
 if(v.recipientName||v.letterBody||photos[1])
-document.getElementById('kittyOverlay').style.display='block';});
+document.getElementById('kittyOverlay').style.display='none';});
 </script>
 
 <script>
