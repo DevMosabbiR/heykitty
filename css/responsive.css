@@ -426,3 +426,16 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
   .data-table tr{padding:16px 18px;border-radius:20px;margin-bottom:14px}
   .admin-actions{gap:8px;margin-top:6px}
 }
+
+/* ★ BUTTON OVERFLOW FIX v6 (2026-12-29) — admin + header */
+@media (max-width:640px){
+  .admin-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .admin-actions select,.admin-actions .btn{width:100%;min-width:0;height:46px;min-height:46px;
+    padding:0 10px;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-actions .btn:last-child{grid-column:1/-1}
+  .header-nav,.site-nav,nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+  .header-nav a,.site-nav a,nav a{font-size:.95rem;padding:8px 8px;min-height:40px}
+  .header-nav .btn,.site-nav .btn,nav .btn{height:40px;min-height:40px;padding:0 16px;
+    font-size:.92rem;border-radius:999px;box-shadow:none}
+  .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
