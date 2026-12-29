@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Message</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;overflow:hidden;min-height:100dvh;color:#fff;
+background:radial-gradient(circle at 50% -10%,#7e22ce,#2e1065 55%,#12041f)}
+.star{position:fixed;border-radius:50%;background:#fff;animation:twinkle 2s infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+main{position:relative;z-index:2;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1.2rem;text-align:center}
+.step{display:none;width:min(620px,100%);animation:pop .7s ease}
+.step.active{display:block}@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+h1,h2{font-family:Pacifico,cursive;line-height:1.25;margin:.4rem 0 1rem}
+h1{font-size:clamp(2.6rem,11vw,4.6rem)}h2{font-size:clamp(2rem,8vw,3.2rem)}
+.btn{border:0;cursor:pointer;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;font:inherit;
+font-weight:800;padding:1rem 2rem;border-radius:999px;box-shadow:0 16px 36px rgba(236,72,153,.45)}
+.tree{font-size:8.5rem;line-height:1;animation:sway 3s ease-in-out infinite;display:inline-block}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hearts{font-size:1.7rem;letter-spacing:.4rem;animation:floaty 2.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.cards{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.mcard{width:30%;min-width:96px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);
+border-radius:20px;padding:1rem .6rem;backdrop-filter:blur(8px)}
+.mcard .e{font-size:2.4rem}.mcard p{font-size:.85rem;line-height:1.5}
+.ball{width:150px;height:150px;margin:1.4rem auto;border-radius:50%;cursor:pointer;position:relative;
+background:linear-gradient(180deg,#ef4444 0 46%,#111 46% 54%,#fff 54% 100%);
+box-shadow:0 24px 50px rgba(0,0,0,.45);animation:wiggle 1.2s ease-in-out infinite}
+.ball:after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;
+background:#fff;border:8px solid #111;transform:translate(-50%,-50%)}
+@keyframes wiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.boom{animation:boom .8s ease forwards}
+@keyframes boom{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}
+.photo{width:min(300px,80vw);height:340px;margin:1rem auto;border-radius:26px;overflow:hidden;
+border:4px solid #fff;box-shadow:0 24px 55px rgba(0,0,0,.45);background:linear-gradient(160deg,#f9a8d4,#a855f7);
+display:flex;align-items:center;justify-content:center;font-size:6rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.letter{font-size:1.06rem;line-height:1.85}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+#musicBtn{position:fixed;top:1rem;right:1rem;z-index:9;width:48px;height:48px;border-radius:50%;
+border:0;background:rgba(255,255,255,.2);color:#fff;font-size:1.25rem;cursor:pointer;backdrop-filter:blur(8px)}
+</style></head><body>
+<button id="musicBtn" title="Music">🎵</button>
+<main>
+<section class="step active" id="s1">
+<div class="hearts">💗 ✨ 💗</div>
+<h1>Hey <span id="nm1">Cutie</span> ❤️</h1>
+<p>Someone made a birthday surprise just for you.</p>
+<button class="btn" onclick="go(2)">Open Your Surprise 💌</button></section>
+
+<section class="step" id="s2">
+<div class="tree">🌳</div>
+<div class="hearts">💖 💕 💖</div>
+<h2>Under the heart tree…</h2>
+<p class="letter" id="msg1">Every leaf on this tree is a wish for your happiness.
+Today, they all bloom for you.</p>
+<button class="btn" onclick="go(3)">There's more ✨</button></section>
+
+<section class="step" id="s3">
+<h2>Memory cards 💕</h2>
+<div class="cards">
+<div class="mcard"><div class="e">🌸</div><p id="cap1">Your smile makes ordinary days bloom.</p></div>
+<div class="mcard"><div class="e">⭐</div><p id="cap2">You shine without even trying.</p></div>
+<div class="mcard"><div class="e">🎂</div><p id="cap3">Today we celebrate you.</p></div>
+</div>
+<button class="btn" onclick="go(6)">A big message for you 💌</button></section>
+
+<section class="step" id="s4">
+<h2>Tap the surprise ball!</h2>
+<div class="ball" id="ball"></div>
+<p>Something special is hiding inside…</p></section>
+
+<section class="step" id="s5">
+<h2>Happy Birthday, <span id="nm2">Cutie</span>! 🎂</h2>
+<div class="photo" id="photoBox">💖</div>
+<p class="letter" id="letter">May your year be filled with love, laughter,
+and every dream you quietly wished for. 💕</p>
+<p><i id="sign">— Someone who cares</i></p>
+<button class="btn" onclick="celebrate()">Celebrate 🎉</button></section>
+<section class="step" id="s6">
+<h2>For you, from my heart 💌</h2>
+<div style="background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);
+border-radius:26px;padding:1.6rem 1.4rem;backdrop-filter:blur(8px);text-align:left;
+max-height:52dvh;overflow-y:auto">
+<p class="letter" id="bigMsg">Happy birthday to the person who makes every day brighter
+just by being in it. 🎂<br><br>
+I hope this year gives you back even a little of the happiness you give to everyone
+around you — the laughter, the warmth, the way you make ordinary moments feel special.<br><br>
+May your dreams come closer, your worries grow smaller, and your smile stay exactly
+as it is today. You deserve a year as beautiful as your heart. 💖<br><br>
+Thank you for being you. Happy birthday, today and always. ✨</p>
+</div>
+<p><button class="btn" onclick="go(4)">Final surprise ⚡</button></p></section>
+</main>
+<script>
+for(var i=0;i<90;i++){var s=document.createElement('div');s.className='star';
+var z=1+Math.random()*2.5;s.style.width=z+'px';s.style.height=z+'px';
+s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';
+s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s);}
+function go(n){document.querySelectorAll('.step').forEach(function(e){e.classList.remove('active')});
+document.getElementById('s'+n).classList.add('active');}
+document.getElementById('ball').onclick=function(){this.classList.add('boom');
+setTimeout(function(){go(5);celebrate()},750);};
+function celebrate(){for(var i=0;i<110;i++){var c=document.createElement('div');
+c.className='confetti';c.textContent=['🎉','💗','✨','⭐','🎈'][i%5];
+c.style.left=Math.random()*100+'vw';c.style.fontSize=(14+Math.random()*20)+'px';
+c.style.animationDuration=(2.4+Math.random()*2.2)+'s';document.body.appendChild(c);}}
+var ctx=null,playing=false,timer=null;
+document.getElementById('musicBtn').onclick=function(){
+if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+if(playing){clearInterval(timer);playing=false;this.textContent='🎵';return;}
+playing=true;this.textContent='🔊';
+var notes=[523,659,784,659,880,784,659,587],i=0;
+timer=setInterval(function(){var o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=notes[i++%notes.length];o.type='sine';
+g.gain.setValueAtTime(.12,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.55);
+o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6);},560);};
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.kitty)return;
+var v=d.values||{},photos=d.photos||{};
+if(v.recipientName){document.getElementById('nm1').textContent=v.recipientName;
+document.getElementById('nm2').textContent=v.recipientName;}
+if(v.letterBody){document.getElementById('letter').textContent=v.letterBody;
+var bm=document.getElementById('bigMsg');if(bm)bm.textContent=v.letterBody;}
+if(v.fromName)document.getElementById('sign').textContent='— '+v.fromName;
+[1,2,3].forEach(function(n){var c=document.getElementById('cap'+n);
+if(c&&v['caption'+n])c.textContent=v['caption'+n];});
+if(photos[1]){var box=document.getElementById('photoBox');box.innerHTML='';
+var im=document.createElement('img');im.src=photos[1];box.appendChild(im);}});
+</script></body></html>
