@@ -98,4 +98,30 @@ setTimeout(function(){go(5)},700);}
 document.getElementById('blowBtn').onclick=blow;
 document.getElementById('cake').onclick=blow;
 document.getElementById('flame').onclick=blow;
+
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.kitty)return;
+var v=d.values||{},photos=d.photos||{};
+function set(sel,txt){var el=document.querySelector(sel);if(el&&txt)el.textContent=txt;}
+set('h1',v.title);
+var lt=document.getElementById('letter');
+if(lt){lt.innerHTML='';var b=document.createElement('b');
+b.textContent='Happy birthday, '+(v.recipientName||'Cutie')+'! 🥳🎂';
+lt.appendChild(b);lt.appendChild(document.createElement('br'));
+lt.appendChild(document.createElement('br'));
+lt.appendChild(document.createTextNode(v.letterBody||''));
+lt.appendChild(document.createElement('br'));lt.appendChild(document.createElement('br'));
+var i=document.createElement('i');i.textContent='— '+(v.fromName||'');lt.appendChild(i);}
+var imgs=[1,2,3].map(function(n){return photos[n]}).filter(Boolean);
+if(imgs.length){var strip=document.createElement('div');
+strip.style.cssText='display:flex;gap:.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap';
+imgs.forEach(function(src,n){var fig=document.createElement('figure');
+fig.style.cssText='margin:0;width:30%;min-width:90px';
+var im=document.createElement('img');im.src=src;
+im.style.cssText='width:100%;height:110px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.18)';
+var cap=document.createElement('figcaption');cap.textContent=v['caption'+(n+1)]||'';
+cap.style.cssText='font-size:.78rem;margin-top:.3rem';
+fig.appendChild(im);fig.appendChild(cap);strip.appendChild(fig);});
+var host=document.querySelector('#s5 .glass,#s5 .card,#s4 .card,main section:last-child .card');
+if(host)host.appendChild(strip);}
+});
 </script></body></html>
