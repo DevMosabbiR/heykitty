@@ -1601,6 +1601,27 @@
   }
 
   /* ---------- Router ---------- */
+
+  function payApprovePage() {
+    var q = new URLSearchParams(location.hash.split("?")[1] || "");
+    app.innerHTML = '<section class="section"><div class="auth-card" style="text-align:center">' +
+      '<div style="font-size:3rem">🐱</div><h1>Working…</h1><p class="muted">Please wait a moment.</p></div></section>';
+    var url = "https://ycorjbfckivyuqucyegr.supabase.co/functions/v1/smart-service?action=" +
+      encodeURIComponent(q.get("action") || "") + "&id=" + encodeURIComponent(q.get("id") || "") +
+      "&token=" + encodeURIComponent(q.get("token") || "");
+    fetch(url).then(function (r) { return r.text(); }).then(function (t) {
+      var title = (t.match(/<h1>([^<]*)<\/h1>/) || [])[1] || "Done";
+      var body = (t.match(/<p>([^<]*)<\/p>/) || [])[1] || "";
+      app.innerHTML = '<section class="section"><div class="auth-card" style="text-align:center">' +
+        '<div style="font-size:3rem">🐱</div><h1>' + title + '</h1><p class="muted">' + body + '</p>' +
+        '<a class="btn btn-primary" href="#/admin">Open admin panel</a></div></section>';
+    }).catch(function () {
+      app.innerHTML = '<section class="section"><div class="auth-card" style="text-align:center">' +
+        '<h1>Something went wrong</h1><p class="muted">Please approve from the admin panel instead.</p>' +
+        '<a class="btn btn-primary" href="#/admin">Open admin panel</a></div></section>';
+    });
+  }
+
   function route() {
     renderChrome();
     var hash = location.hash || "#/";
@@ -1634,6 +1655,7 @@
     else if (page === "signup") authPage("signup");
     else if (page === "account") accountPage();
     else if (page === "admin") adminPage();
+    else if (page === "pay-approve") payApprovePage();
     else if (page === "flowers") {
       requireCreate().then(function (ok) { if (ok) flowersPage(); });
     }
