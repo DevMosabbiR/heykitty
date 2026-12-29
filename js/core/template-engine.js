@@ -230,7 +230,7 @@ TL.renderTemplate = function (container, tpl, values, opts) {
   var body = container.querySelector("#sceneBody");
   var dots = container.querySelector("#sceneDots");
 
-  var scenes = tpl.experience ? ["moment", "final"]
+  var scenes = tpl.experience ? ["moment"]
     : ["landing", "letter", "moment", "photos"];
   if (tpl.music) scenes.push("songs");
   if (tpl.countdown) scenes.push("countdown");
@@ -260,7 +260,7 @@ TL.renderTemplate = function (container, tpl, values, opts) {
     body.classList.add("scene-in");
 
     if (tpl.customRender && scene === "moment") {
-      body.innerHTML = '<div class="custom-scene"></div>' + nextBtn("Continue →");
+      body.innerHTML = '<div class="custom-scene"></div>';
       try {
         tpl.customRender(body.querySelector(".custom-scene"), v,
           { esc: TL.esc, template: tpl, photos: rawPhotos });
@@ -345,14 +345,7 @@ TL.renderTemplate = function (container, tpl, values, opts) {
         '<p class="scene-text">' + TL.esc(v.finalBody) + "</p>" +
         '<p class="scene-sign">— ' + TL.esc(v.fromName) + "</p>" +
         TL.socialIconsHTML(TL.socialFromValues(v)) +
-        (opts.recipient
-          ? '<div class="reply-box"><label>Send a reply 💌</label>' +
-            '<textarea id="replyText" rows="3" placeholder="Write something sweet…"></textarea>' +
-            '<div class="reply-actions">' +
-              '<button class="scene-btn small" id="replyWhats">Reply on WhatsApp</button>' +
-              '<button class="scene-btn small ghost" id="replySave">Save reply</button>' +
-            "</div></div>"
-          : '<button class="scene-btn" data-restart>↺ Replay</button>');
+        '<button class="scene-btn" data-restart>↺ Replay</button>';
       var restart = body.querySelector("[data-restart]");
       if (restart) restart.addEventListener("click", function () { go(0); });
       var wa = body.querySelector("#replyWhats");
