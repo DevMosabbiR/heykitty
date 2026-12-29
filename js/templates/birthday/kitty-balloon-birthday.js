@@ -1,5 +1,5 @@
 /* Kitty Balloon Birthday — balloons, letter envelope, cake wish */
-TL.registerTemplate({
+registerTemplate({
   id: "kitty-balloon-birthday",
   name: "Kitty Balloon Birthday 🎈",
   category: "birthday",

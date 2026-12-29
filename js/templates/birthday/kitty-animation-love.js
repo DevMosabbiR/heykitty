@@ -1,5 +1,5 @@
 /* Kitty Animation Love — animated birthday surprise page */
-TL.registerTemplate({
+registerTemplate({
   id: "kitty-animation-love",
   name: "Kitty Animation Love 💝",
   category: "birthday",
