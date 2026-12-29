@@ -63,237 +63,296 @@ registerTemplate({
   ],
   customRender: function (el, v, ctx) {
     var esc = ctx.esc, photos = ctx.photos || {};
-    var stage = 0, progress = 0, taps = 0, photoIdx = 1, ball = 0;
-    var TOTAL = 9;
-    function dots() {
-      var h = '<div class="sg-dots">';
-      for (var i = 0; i < TOTAL; i++)
-        h += '<span class="' + (i <= stage ? "on" : "") + '"></span>';
-      return h + "</div>";
+    el.innerHTML = '<div class="sg3-wrap"><div class="sg-dots" id="sgDots"></div>' +
+      '<h3 class="sg-title" id="sgTitle"></h3><p class="sg-sub" id="sgHint"></p>' +
+      '<div class="sg3-stage" id="sgStage"><div class="sg3-frost" id="sgFrost">' +
+      esc(v.recipientName) + '</div><div class="sg3-overlay" id="sgOverlay"></div></div>' +
+      '<div class="sg-bar"><i id="sgBar"></i><b>❄️</b></div>' +
+      '<button class="sg-btn" id="sgBtn"></button></div>';
+    var stageEl = el.querySelector('#sgStage'), overlay = el.querySelector('#sgOverlay'),
+      frost = el.querySelector('#sgFrost'), title = el.querySelector('#sgTitle'),
+      hint = el.querySelector('#sgHint'), btn = el.querySelector('#sgBtn'),
+      bar = el.querySelector('#sgBar'), dots = el.querySelector('#sgDots');
+    var stages = [
+      [v.title, 'Wipe the frost with your finger', 'Do it for me'],
+      ['Shake the globe!', 'Drag side to side — make it snow', 'Shake it for me'],
+      ["Let's make a friend", 'Drag to roll the snowball', 'Build the snow-cat'],
+      ['Make a wish, ' + v.recipientName, 'Hold the button to blow the candles', '💨 Hold to blow'],
+      ['Paint the sky', 'Drag across the stars', 'Paint it for me'],
+      ['Frozen memories', 'Tap the ice to break it', 'Next one'],
+      ['A letter for you', 'Pull the yarn to undo the knitting', 'Do it for me'],
+      ['Happy Birthday, ' + v.recipientName + '!', 'Tap the globe for fireworks', '↺ Play again']
+    ];
+    var idx = 0, progress = 0, last = null, photoIdx = 1, taps = 0, hold = null;
+    var three = null;
+    function dotsDraw() {
+      dots.innerHTML = stages.map(function (_, i) {
+        return '<span class="' + (i <= idx ? 'on' : '') + '"></span>';
+      }).join('');
     }
-    function bar() {
-      return '<div class="sg-bar"><i style="width:' + Math.min(100, progress) +
-        '%"></i><b>❄️</b></div>';
+    function setProgress(p) {
+      progress = Math.max(0, Math.min(100, p));
+      bar.style.width = progress + '%';
+      if (idx === 0) frost.style.opacity = 1 - progress / 100;
+      if (three) three.onProgress(idx, progress);
+      if (progress >= 100 && idx !== 3 && idx !== 5 && idx !== 7) go(idx + 1);
     }
-
-    function sceneSVG() {
-      var stars = "";
-      for (var i = 0; i < 42; i++) {
-        var x = (i * 67) % 300, y = (i * 37) % 150;
-        stars += '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 3 ? 1.2 : 2) +
-          '" fill="#fef9c3" opacity="' + (0.45 + (i % 5) / 10) + '"/>';
-      }
-      return '<svg class="sg-svg" viewBox="0 0 300 300" aria-hidden="true">' +
-        '<defs><linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#171233"/><stop offset=".55" stop-color="#3730a3"/>' +
-        '<stop offset="1" stop-color="#7c3aed"/></linearGradient>' +
-        '<linearGradient id="sgAur" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>' +
-        '<stop offset=".35" stop-color="#2dd4bf"/><stop offset=".65" stop-color="#a78bfa"/>' +
-        '<stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>' +
-        '<radialGradient id="sgGlow"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/>' +
-        '<stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs>' +
-        '<rect width="300" height="300" fill="url(#sgSky)"/>' + stars +
-        '<path class="sg-aurora-path" d="M-10 78 C60 30 120 96 190 52 C240 24 285 52 315 34 L315 78 C250 108 205 70 140 104 C80 134 30 104 -10 122 Z" fill="url(#sgAur)" opacity=".55"/>' +
-        '<circle cx="248" cy="52" r="19" fill="#fef3c7"/><circle cx="240" cy="46" r="16" fill="#2e2a72" opacity=".28"/>' +
-        '<g><path d="M28 196 L78 156 L128 196 Z" fill="#7f1d1d"/><path d="M22 198 L78 150 L134 198 L124 198 L78 160 L32 198Z" fill="#fff"/>' +
-        '<rect x="42" y="194" width="72" height="58" rx="7" fill="#92400e"/>' +
-        '<rect x="54" y="208" width="18" height="20" rx="3" fill="#fbbf24"/><rect x="86" y="208" width="18" height="20" rx="3" fill="#fde68a"/>' +
-        '<rect x="70" y="222" width="17" height="30" rx="8" fill="#451a03"/><circle cx="78" cy="190" r="7" fill="#fbbf24"/></g>' +
-        '<g fill="#14532d"><path d="M196 252 L220 178 L244 252Z"/><path d="M228 252 L250 190 L272 252Z"/><path d="M176 252 L194 202 L212 252Z"/></g>' +
-        '<g fill="#fff" opacity=".9"><path d="M208 204 L220 178 L232 204Z"/><path d="M240 212 L250 190 L260 212Z"/></g>' +
-        '<circle cx="158" cy="206" r="30" fill="url(#sgGlow)"/><rect x="155" y="204" width="6" height="48" fill="#1f2937"/>' +
-        '<circle cx="158" cy="198" r="9" fill="#fbbf24"/><path d="M148 192 L158 180 L168 192Z" fill="#111827"/>' +
-        '<ellipse cx="150" cy="292" rx="190" ry="58" fill="#fff"/><ellipse cx="70" cy="272" rx="90" ry="28" fill="#e0f2fe"/>' +
-        '</svg>';
-    }
-    function catSVG(cls) {
-      return '<svg class="sg-cat-svg ' + (cls || "") + '" viewBox="0 0 140 150" aria-hidden="true">' +
-        '<ellipse cx="70" cy="112" rx="46" ry="34" fill="#fff"/>' +
-        '<circle cx="70" cy="62" r="40" fill="#fff"/>' +
-        '<path d="M38 40 L30 8 L58 28Z" fill="#fff"/><path d="M102 40 L110 8 L82 28Z" fill="#fff"/>' +
-        '<path d="M41 34 L37 18 L52 29Z" fill="#f9a8d4"/><path d="M99 34 L103 18 L88 29Z" fill="#f9a8d4"/>' +
-        '<circle cx="54" cy="60" r="5" fill="#1f2937"/><circle cx="86" cy="60" r="5" fill="#1f2937"/>' +
-        '<path d="M65 72 Q70 76 75 72" stroke="#be185d" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-        '<circle cx="42" cy="74" r="8" fill="#fbcfe8"/><circle cx="98" cy="74" r="8" fill="#fbcfe8"/>' +
-        '<path d="M34 94 Q70 112 106 94 L102 112 Q70 126 38 112Z" fill="#dc2626"/>' +
-        '<rect x="92" y="104" width="16" height="34" rx="7" fill="#b91c1c"/>' +
-        '<circle cx="70" cy="116" r="4" fill="#1f2937"/><circle cx="70" cy="130" r="4" fill="#1f2937"/></svg>';
-    }
-    function cakeSVG() {
-      return '<svg class="sg-cake-svg" viewBox="0 0 150 130" aria-hidden="true">' +
-        '<g id="sgFlamesSvg"><ellipse cx="45" cy="18" rx="6" ry="11" fill="#fbbf24"/>' +
-        '<ellipse cx="75" cy="12" rx="6" ry="12" fill="#f59e0b"/><ellipse cx="105" cy="18" rx="6" ry="11" fill="#fbbf24"/></g>' +
-        '<rect x="42" y="28" width="6" height="24" fill="#f472b6"/><rect x="72" y="24" width="6" height="28" fill="#38bdf8"/>' +
-        '<rect x="102" y="28" width="6" height="24" fill="#a78bfa"/>' +
-        '<rect x="28" y="52" width="94" height="24" rx="8" fill="#fff"/><path d="M28 60 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 22 0 v-8 H28Z" fill="#f9a8d4"/>' +
-        '<rect x="18" y="76" width="114" height="30" rx="9" fill="#ec4899"/><path d="M18 84 q14 13 28 0 q14 13 28 0 q14 13 28 0 q14 13 30 0 v-8 H18Z" fill="#fff"/>' +
-        '<ellipse cx="75" cy="112" rx="66" ry="9" fill="#e5e7eb"/></svg>';
-    }
-    function village(extra) {
-      return '<div class="sg-globe">' + sceneSVG() +
-        '<div class="sg-snowfall">' + "❄ ❅ ❄ ❅ ❄ ❅ ❄".split(" ").map(function (c) { return "<span>" + c + "</span>"; }).join("") + "</div>" + (extra || "") + "</div>" +
-        '<div class="sg-base"><span>' + esc(v.recipientName) + "</span></div>";
-    }
-    function head(t, sub) {
-      return dots() + '<h3 class="sg-title">' + esc(t) + "</h3>" +
-        (sub ? '<p class="sg-sub">' + esc(sub) + "</p>" : "");
-    }
-    function drag(area, need, done) {
-      var last = null;
-      function move(e) {
-        var x = e.touches ? e.touches[0].clientX : e.clientX;
-        var y = e.touches ? e.touches[0].clientY : e.clientY;
-        if (last) {
-          progress += (Math.abs(x - last[0]) + Math.abs(y - last[1])) / need * 100;
-          var b = el.querySelector(".sg-bar i");
-          if (b) b.style.width = Math.min(100, progress) + "%";
-          var f = el.querySelector(".sg-frost");
-          if (f) f.style.opacity = Math.max(0, 1 - progress / 100);
-          var a = el.querySelector(".sg-aurora");
-          if (a) a.style.opacity = Math.min(1, progress / 100);
-          if (progress >= 100) { cleanup(); done(); }
-        }
-        last = [x, y];
-      }
-      function up() { last = null; }
-      function cleanup() {
-        area.removeEventListener("pointermove", move);
-        area.removeEventListener("pointerup", up);
-      }
-      area.addEventListener("pointerdown", function (e) {
-        last = [e.clientX, e.clientY]; e.preventDefault();
+    function photoHTML() {
+      var p = photoIdx;
+      overlay.innerHTML = '<div class="sg-photo" id="sgPhoto">' +
+        (photos[p] ? '<img src="' + photos[p] + '" alt="">'
+                   : '<div class="sg-photo-ph">🐱</div>') +
+        '<div class="sg-ice" id="sgIce">❄️</div><figcaption>' +
+        esc(v['caption' + p] || '') + '</figcaption></div>';
+      overlay.querySelector('#sgPhoto').addEventListener('click', function () {
+        taps++;
+        var ice = overlay.querySelector('#sgIce');
+        if (!ice) return;
+        if (taps === 1) ice.textContent = '🧊';
+        if (taps === 2) { ice.textContent = '💥'; ice.style.opacity = '.5'; }
+        if (taps >= 3) { ice.remove(); btn.style.display = ''; }
       });
-      area.addEventListener("pointermove", move);
-      area.addEventListener("pointerup", up);
-      area.style.touchAction = "none";
     }
-    function go(n) { stage = n; progress = 0; taps = 0; render(); }
-    function fallback(label, fn) {
-      return '<button class="sg-link" data-fb>' + label + "</button>";
+    function go(n) {
+      idx = n; progress = 0; taps = 0; bar.style.width = '0'; dotsDraw();
+      title.textContent = stages[n][0]; hint.textContent = stages[n][1];
+      btn.textContent = stages[n][2]; btn.style.display = '';
+      frost.style.display = n === 0 ? 'flex' : 'none'; frost.style.opacity = 1;
+      overlay.innerHTML = '';
+      if (n === 2 && three) three.showCat(false);
+      if (n === 5) { photoIdx = 1; photoHTML(); btn.style.display = 'none'; }
+      if (n === 6) overlay.innerHTML = '<div class="sg-knit" id="sgKnit">🧶<br>' +
+        esc(v.recipientName) + ' 💖 ❄️ 💖</div>';
+      if (n === 7) overlay.innerHTML = '<div class="sg-letter"><h4>' +
+        esc(v.letterTitle) + '</h4><p>' + esc(v.letterBody).replace(/\n/g, '<br>') +
+        '</p><p class="sg-sign">— ' + esc(v.fromName) + '</p></div>';
+      if (three) three.onStage(n);
     }
-    function bindFallback(fn) {
-      var b = el.querySelector("[data-fb]");
-      if (b) b.addEventListener("click", fn);
-    }
-    function render() {
-      if (stage === 0) { /* frost */
-        el.innerHTML = head(v.title, v.subtitle) +
-          '<div class="sg-stage" id="sgArea">' + village() +
-          '<div class="sg-frost"><span class="sg-name">' + esc(v.recipientName) +
-          "</span></div></div>" + bar() +
-          '<p class="sg-hint">👆 Wipe the frost with your finger</p>' +
-          fallback("do it for me");
-        drag(el.querySelector("#sgArea"), 900, function () { go(1); });
-        bindFallback(function () { go(1); });
-      } else if (stage === 1) { /* shake */
-        el.innerHTML = head("Shake the globe!", "Drag side to side — make it snow") +
-          '<div class="sg-stage sg-shake" id="sgArea">' + village() + "</div>" + bar();
-        drag(el.querySelector("#sgArea"), 1100, function () { go(2); });
-      } else if (stage === 2) { /* snowball */
-        el.innerHTML = head(ball === 0 ? "Roll a snowball" : "Now a smaller one for the head",
-          "Drag left and right to roll it bigger") +
-          '<div class="sg-stage" id="sgArea">' + village(
-            '<div class="sg-ball" id="sgBall">' + (ball ? "⚪" : "⚪") + "</div>") +
-          "</div>" + bar();
-        var area = el.querySelector("#sgArea");
-        drag(area, 800, function () {
-          if (ball === 0) { ball = 1; progress = 0; render(); }
-          else go(3);
-        });
-        area.addEventListener("pointermove", function () {
-          var b = el.querySelector("#sgBall");
-          if (b) b.style.fontSize = (44 + progress * 0.7) + "px";
-        });
-      } else if (stage === 3) { /* snow-cat dialogue */
-        el.innerHTML = head("Look who you made!") +
-          '<div class="sg-stage">' + village(
-            catSVG() +
-            '<div class="sg-bubble">Hi ' + esc(v.recipientName) +
-            "! Is that really you? 🎉</div>") + "</div>" +
-          '<button class="sg-btn" data-go>Yes, it\'s me! 💖</button>';
-        el.querySelector("[data-go]").addEventListener("click", function () { go(4); });
-      } else if (stage === 4) { /* candles */
-        el.innerHTML = head("Make a wish…", "Hold the button to blow out the candles") +
-          '<div class="sg-stage">' + village(
-            '<div class="sg-cake">' + cakeSVG() + '</div>' + catSVG('small')) + "</div>" + bar() +
-          '<button class="sg-btn" id="sgBlow">💨 Hold to blow</button>';
-        var hold = null;
-        var btn = el.querySelector("#sgBlow");
-        function start(e) {
-          e.preventDefault();
-          hold = setInterval(function () {
-            progress += 4;
-            var b = el.querySelector(".sg-bar i");
-            if (b) b.style.width = Math.min(100, progress) + "%";
-            if (progress > 45) { var f1 = el.querySelectorAll("#sgFlamesSvg ellipse"); if (f1[2]) f1[2].style.opacity = 0; }
-            if (progress > 75) { var f2 = el.querySelectorAll("#sgFlamesSvg ellipse"); if (f2[1]) f2[1].style.opacity = 0; if (f2[0]) f2[0].style.opacity = .35; }
-            if (progress >= 100) { clearInterval(hold); go(5); }
-          }, 50);
-        }
-        function stop() { if (hold) clearInterval(hold); }
-        btn.addEventListener("pointerdown", start);
-        btn.addEventListener("pointerup", stop);
-        btn.addEventListener("pointerleave", stop);
-      } else if (stage === 5) { /* aurora */
-        el.innerHTML = head("Paint the sky", "Drag across the sky to paint the aurora") +
-          '<div class="sg-stage" id="sgArea">' + village() + "</div>" + bar() +
-          fallback("do it for me");
-        drag(el.querySelector("#sgArea"), 1000, function () { go(6); });
-        bindFallback(function () { go(6); });
-      } else if (stage === 6) { /* frozen photos */
-        var p = photoIdx;
-        el.innerHTML = head("Frozen memories", "Tap the ice to crack it open (" + p + " / 3)") +
-          '<div class="sg-photo" id="sgPhoto">' +
-          (photos[p] ? '<img src="' + photos[p] + '" alt="">'
-                     : '<div class="sg-photo-ph">🐱</div>') +
-          '<div class="sg-ice" id="sgIce">❄️</div>' +
-          "<figcaption>" + esc(v["caption" + p] || "") + "</figcaption></div>" +
-          '<div id="sgNext"></div>';
-        el.querySelector("#sgPhoto").addEventListener("click", function () {
-          taps++;
-          var ice = el.querySelector("#sgIce");
-          if (taps === 1) ice.textContent = "🧊";
-          if (taps === 2) { ice.textContent = "💥"; ice.style.opacity = ".55"; }
-          if (taps >= 3) {
-            ice.remove();
-            el.querySelector("#sgNext").innerHTML =
-              '<button class="sg-btn" data-go>' +
-              (p < 3 ? "Next memory →" : "One last thing 💌") + "</button>";
-            el.querySelector("[data-go]").addEventListener("click", function () {
-              if (p < 3) { photoIdx++; taps = 0; render(); } else go(7);
-            });
-          }
-        });
-      } else if (stage === 7) { /* yarn letter gate */
-        el.innerHTML = head("Unravel the letter", "Drag the yarn to open it") +
-          '<div class="sg-stage" id="sgArea"><div class="sg-knit">🧶<br>' +
-          esc(v.recipientName) + " 💖 ❄️ 💖</div></div>" + bar() +
-          fallback("do it for me");
-        drag(el.querySelector("#sgArea"), 800, function () { go(8); });
-        bindFallback(function () { go(8); });
-      } else { /* letter + finale */
-        el.innerHTML = head(v.letterTitle) +
-          '<div class="sg-letter"><p>' +
-          esc(v.letterBody).replace(/\n/g, "<br>") + "</p>" +
-          '<p class="sg-sign">— ' + esc(v.fromName) + "</p></div>" +
-          '<div class="sg-stage">' + village(
-            catSVG('small') + '<div class="sg-cake small">' + cakeSVG() + '</div>') +
-          "</div>" +
-          '<p class="sg-hint">Tap the globe for fireworks ✨ then Continue below</p>' +
-          '<button class="sg-btn ghost" data-replay>↺ Play again</button>';
-        el.querySelector(".sg-stage").addEventListener("click", function (e) {
-          var s = document.createElement("span");
-          s.className = "sg-firework"; s.textContent = "🎆";
-          s.style.left = (e.offsetX || 60) + "px";
-          s.style.top = (e.offsetY || 40) + "px";
-          e.currentTarget.appendChild(s);
-          setTimeout(function () { s.remove(); }, 900);
-        });
-        el.querySelector("[data-replay]").addEventListener("click", function () {
-          ball = 0; photoIdx = 1; go(0);
-        });
+    btn.addEventListener('click', function () {
+      if (idx === 3) return;
+      if (idx === 5) {
+        if (photoIdx < 3) { photoIdx++; taps = 0; photoHTML(); btn.style.display = 'none';
+          btn.textContent = photoIdx < 3 ? 'Next one' : "There's a letter too"; }
+        else go(6);
+        return;
       }
+      if (idx === 7) { go(0); return; }
+      go(idx + 1);
+    });
+    btn.addEventListener('pointerdown', function (e) {
+      if (idx !== 3) return; e.preventDefault();
+      hold = setInterval(function () {
+        setProgress(progress + 4);
+        if (progress >= 100) { clearInterval(hold); go(4); }
+      }, 50);
+    });
+    ['pointerup', 'pointerleave'].forEach(function (ev) {
+      btn.addEventListener(ev, function () { if (hold) clearInterval(hold); });
+    });
+    stageEl.addEventListener('pointerdown', function (e) {
+      last = [e.clientX, e.clientY];
+      if (idx === 7 && three) three.burst();
+    });
+    stageEl.addEventListener('pointermove', function (e) {
+      if (!last) return;
+      var d = Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]);
+      if (three) three.rotate((e.clientX - last[0]) * 0.004);
+      last = [e.clientX, e.clientY];
+      if (idx !== 3 && idx !== 5 && idx !== 7) setProgress(progress + d / 7);
+    });
+    stageEl.addEventListener('pointerup', function () { last = null; });
+    stageEl.style.touchAction = 'none';
+    go(0);
+    function init3D() {
+      var T = window.THREE; if (!T) return;
+      var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      stageEl.insertBefore(renderer.domElement, frost);
+      var scene = new T.Scene();
+      var camera = new T.PerspectiveCamera(45, 1, .1, 100);
+      camera.position.set(0, 3.4, 13);
+      scene.add(new T.AmbientLight(0xffffff, .78));
+      var sun = new T.DirectionalLight(0xffe4b5, 1.1);
+      sun.position.set(5, 9, 6); scene.add(sun);
+      var lampLight = new T.PointLight(0xfbbf24, 1.6, 7);
+      lampLight.position.set(1.7, 1.7, 1.6); scene.add(lampLight);
+      function M(c, r) { return new T.MeshStandardMaterial({ color: c, roughness: r || .75 }); }
+      var world = new T.Group(); scene.add(world);
+      var ground = new T.Mesh(new T.SphereGeometry(4.4, 48, 24), M(0xffffff, .95));
+      ground.scale.y = .28; ground.position.y = -2.15; world.add(ground);
+      var globe = new T.Mesh(new T.SphereGeometry(4.55, 64, 40),
+        new T.MeshPhysicalMaterial({ color: 0xbfdbfe, transparent: true, opacity: .13,
+          roughness: .05, side: T.DoubleSide }));
+      globe.position.y = .25; world.add(globe);
+      var base = new T.Mesh(new T.CylinderGeometry(2.7, 3.15, .85, 48), M(0x78350f, .6));
+      base.position.y = -3.05; world.add(base);
+      var plaque = new T.Mesh(new T.BoxGeometry(1.7, .42, .08), M(0xf59e0b, .35));
+      plaque.position.set(0, -3, 2.82); world.add(plaque);
+      var house = new T.Group(); house.position.set(-1.75, -1.25, -.7); world.add(house);
+      house.add(new T.Mesh(new T.BoxGeometry(2.1, 1.55, 1.7), M(0x92400e)));
+      var roof = new T.Mesh(new T.ConeGeometry(1.85, 1.25, 4), M(0x991b1b));
+      roof.position.y = 1.35; roof.rotation.y = Math.PI / 4; house.add(roof);
+      var snowRoof = new T.Mesh(new T.ConeGeometry(1.92, .55, 4), M(0xffffff, .95));
+      snowRoof.position.y = 1.72; snowRoof.rotation.y = Math.PI / 4; house.add(snowRoof);
+      [-.55, .55].forEach(function (x) {
+        var w = new T.Mesh(new T.BoxGeometry(.42, .5, .05),
+          new T.MeshBasicMaterial({ color: 0xfbbf24 }));
+        w.position.set(x, .12, .88); house.add(w);
+      });
+      var door = new T.Mesh(new T.BoxGeometry(.45, .85, .05), M(0x451a03));
+      door.position.set(0, -.34, .88); house.add(door);
+      function tree(x, z, s) {
+        var g = new T.Group(); g.position.set(x, -1.35, z); g.scale.setScalar(s);
+        var trunk = new T.Mesh(new T.CylinderGeometry(.11, .14, .55), M(0x78350f));
+        trunk.position.y = .25; g.add(trunk);
+        [1.05, .78, .52].forEach(function (r, i) {
+          var c = new T.Mesh(new T.ConeGeometry(r, 1.25, 10), M(0x166534));
+          c.position.y = .95 + i * .62; g.add(c);
+          var sn = new T.Mesh(new T.ConeGeometry(r * .55, .42, 10), M(0xffffff, .95));
+          sn.position.y = 1.32 + i * .62; g.add(sn);
+        });
+        world.add(g);
+      }
+      tree(2.45, -1.1, 1.05); tree(3.05, -.2, .8); tree(1.75, -1.7, .7); tree(-3.25, -.5, .75);
+      var pole = new T.Mesh(new T.CylinderGeometry(.05, .05, 1.65), M(0x1f2937));
+      pole.position.set(1.7, -.55, 1.55); world.add(pole);
+      var lamp = new T.Mesh(new T.SphereGeometry(.24, 20, 16),
+        new T.MeshBasicMaterial({ color: 0xfde68a }));
+      lamp.position.set(1.7, .42, 1.55); world.add(lamp);
+      var ball = new T.Mesh(new T.SphereGeometry(.55, 28, 20), M(0xffffff, .95));
+      ball.position.set(.25, -1.6, 1.35); ball.visible = false; world.add(ball);
+      var cat = new T.Group(); cat.position.set(.25, -1.55, 1.35);
+      cat.visible = false; world.add(cat);
+      var cbody = new T.Mesh(new T.SphereGeometry(.78, 32, 24), M(0xffffff, .95));
+      cbody.scale.y = .82; cbody.position.y = .55; cat.add(cbody);
+      var chead = new T.Mesh(new T.SphereGeometry(.62, 32, 24), M(0xffffff, .95));
+      chead.position.y = 1.45; cat.add(chead);
+      [-.36, .36].forEach(function (x) {
+        var ear = new T.Mesh(new T.ConeGeometry(.24, .5, 4), M(0xffffff, .95));
+        ear.position.set(x, 2.02, 0); cat.add(ear);
+        var eye = new T.Mesh(new T.SphereGeometry(.065, 12, 10), M(0x111827, .3));
+        eye.position.set(x * .55, 1.52, .57); cat.add(eye);
+        var cheek = new T.Mesh(new T.SphereGeometry(.13, 14, 10), M(0xf9a8d4, .9));
+        cheek.scale.z = .35; cheek.position.set(x * 1.25, 1.34, .54); cat.add(cheek);
+      });
+      var scarf = new T.Mesh(new T.TorusGeometry(.48, .14, 14, 32), M(0xdc2626, .85));
+      scarf.rotation.x = Math.PI / 2; scarf.position.y = 1.02; cat.add(scarf);
+      var scarfTail = new T.Mesh(new T.BoxGeometry(.28, .72, .12), M(0xb91c1c, .85));
+      scarfTail.position.set(.48, .62, .48); scarfTail.rotation.z = -.18; cat.add(scarfTail);
+      var cake = new T.Group(); cake.position.set(2.05, -1.75, 1.25);
+      cake.visible = false; world.add(cake);
+      [[.95, .48, 0xec4899, .24], [.72, .42, 0xffffff, .68], [.5, .36, 0xf9a8d4, 1.05]]
+        .forEach(function (a) {
+          var layer = new T.Mesh(new T.CylinderGeometry(a[0], a[0], a[1], 36), M(a[2], .65));
+          layer.position.y = a[3]; cake.add(layer);
+        });
+      var flames = [];
+      [-.32, 0, .32].forEach(function (x, i) {
+        var c = new T.Mesh(new T.CylinderGeometry(.045, .045, .42),
+          M([0xf472b6, 0x38bdf8, 0xa78bfa][i]));
+        c.position.set(x, 1.42, 0); cake.add(c);
+        var f = new T.Mesh(new T.SphereGeometry(.11, 14, 12),
+          new T.MeshBasicMaterial({ color: 0xfbbf24 }));
+        f.scale.y = 1.7; f.position.set(x, 1.74, 0); cake.add(f); flames.push(f);
+      });
+      function points(n, size, color, area) {
+        var pos = new Float32Array(n * 3);
+        for (var i = 0; i < n; i++) {
+          pos[i * 3] = (Math.random() - .5) * area[0];
+          pos[i * 3 + 1] = Math.random() * area[1] + area[2];
+          pos[i * 3 + 2] = (Math.random() - .5) * area[0];
+        }
+        var g = new T.BufferGeometry();
+        g.setAttribute('position', new T.BufferAttribute(pos, 3));
+        var p = new T.Points(g, new T.PointsMaterial(
+          { color: color, size: size, transparent: true, opacity: .9 }));
+        scene.add(p); return p;
+      }
+      points(260, .045, 0xfef9c3, [26, 12, 2]);
+      var snow = points(900, .055, 0xffffff, [8.4, 8, -3]);
+      var aurora = new T.Group(); scene.add(aurora);
+      [[0x2dd4bf, 5.2], [0xa78bfa, 5.75], [0xf472b6, 6.3]].forEach(function (a) {
+        var pts = [];
+        for (var i = 0; i <= 60; i++)
+          pts.push(new T.Vector3(-9 + i * .3, a[1] + Math.sin(i * .32) * .55, -6));
+        aurora.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),
+          new T.LineBasicMaterial({ color: a[0], transparent: true, opacity: 0 })));
+      });
+      var moon = new T.Mesh(new T.SphereGeometry(.55, 24, 18),
+        new T.MeshBasicMaterial({ color: 0xfef3c7 }));
+      moon.position.set(5.6, 5.4, -6); scene.add(moon);
+      var sparks = [];
+      function resize() {
+        var w = stageEl.clientWidth || 320, h = stageEl.clientHeight || 360;
+        renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+      }
+      resize(); window.addEventListener('resize', resize);
+      var t0 = Date.now();
+      (function animate() {
+        if (!document.body.contains(renderer.domElement)) return;
+        requestAnimationFrame(animate);
+        var t = (Date.now() - t0) / 1000;
+        world.rotation.y += idx === 1 ? .006 : .0015;
+        cat.position.y = -1.55 + Math.sin(t * 2.4) * .06;
+        flames.forEach(function (f, i) {
+          if (f.visible) f.scale.x = 1 + Math.sin(t * 11 + i) * .18;
+        });
+        var p = snow.geometry.attributes.position;
+        for (var i = 0; i < p.count; i++) {
+          var y = p.getY(i) - (idx === 1 ? .05 : .018);
+          if (y < -3) y = 5; p.setY(i, y);
+        }
+        p.needsUpdate = true;
+        sparks = sparks.filter(function (s) {
+          s.position.add(s.userData.v); s.userData.v.y -= .006;
+          if (s.position.y < -2) { scene.remove(s); return false; } return true;
+        });
+        camera.lookAt(0, .2, 0); renderer.render(scene, camera);
+      })();
+      three = {
+        rotate: function (d) { world.rotation.y += d; },
+        showCat: function (on) { cat.visible = on; },
+        burst: function () {
+          for (var i = 0; i < 70; i++) {
+            var s = new T.Mesh(new T.SphereGeometry(.045, 8, 6),
+              new T.MeshBasicMaterial({ color: [0xfbbf24, 0xec4899, 0x38bdf8][i % 3] }));
+            s.position.set(0, 2.6, 2);
+            s.userData.v = new T.Vector3((Math.random() - .5) * .22,
+              Math.random() * .2, (Math.random() - .5) * .1);
+            scene.add(s); sparks.push(s);
+          }
+        },
+        onStage: function (n) {
+          ball.visible = n === 2;
+          cat.visible = n >= 3;
+          cake.visible = n >= 3;
+          if (n === 3) flames.forEach(function (f) { f.visible = true; f.scale.y = 1.7; });
+          aurora.children.forEach(function (l) { l.material.opacity = n >= 5 ? .85 : 0; });
+          camera.position.z = n === 2 ? 10.5 : 13;
+          resize();
+        },
+        onProgress: function (n, p) {
+          if (n === 2) { var s = .7 + p / 90; ball.scale.setScalar(s); }
+          if (n === 3) flames.forEach(function (f, i) {
+            f.scale.y = Math.max(.01, 1.7 - p / 65);
+            f.visible = p < 55 + i * 22;
+          });
+          if (n === 4) aurora.children.forEach(function (l) {
+            l.material.opacity = Math.min(.9, p / 110);
+          });
+          if (n === 6) {
+            var k = overlay.querySelector('#sgKnit');
+            if (k) k.style.opacity = 1 - p / 130;
+          }
+        }
+      };
+      three.onStage(idx);
     }
-    render();
+    if (window.THREE) init3D();
+    else {
+      var sc = document.createElement('script');
+      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      sc.onload = init3D; document.head.appendChild(sc);
+    }
   }
 });
