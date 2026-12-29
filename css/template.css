@@ -220,3 +220,14 @@
 .sg3-overlay{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:1rem}
 .sg3-overlay .sg-photo,.sg3-overlay .sg-knit,.sg3-overlay .sg-letter{pointer-events:auto}
 .sg3-overlay .sg-letter{max-height:92%;overflow:auto}
+/* ★ Template = normal mobile website, no phone frame */
+.phone-frame{width:min(560px,100%);margin:0 auto;background:transparent;border:0;
+  box-shadow:none;padding:0;border-radius:0}
+.phone-notch{display:none}
+.phone-scene{height:auto;min-height:min(720px,100dvh);border-radius:28px}
+.custom-scene iframe{height:min(720px,100dvh)!important;border-radius:28px!important}
+@media (max-width:640px){
+  .phone-frame{width:100%}
+  .phone-scene{border-radius:0;min-height:100dvh}
+  .custom-scene iframe{height:100dvh!important;border-radius:0!important}
+}
