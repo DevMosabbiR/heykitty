@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Forgive Me? 🥺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Kalam:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand&family=Shrikhand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cherry: #d92843;
+      --deep: #a3142f;
+      --cream: #fffaf0;
+      --blush: #ffdadd;
+      --sun: #ffd75a;
+      --sky: #bfe6ff;
+      --denim: #2b6fd0;
+      --mint: #bfe8d6;
+      --plum: #4a1030;
+      --ink: #4a1424;
+      --gingham:
+        linear-gradient(90deg, rgba(217, 40, 67, 0.42) 50%, transparent 50%),
+        linear-gradient(rgba(217, 40, 67, 0.42) 50%, transparent 50%);
+      --head: "Shrikhand", "Baloo 2", Georgia, serif;
+      --body: "Nunito Sans", system-ui, -apple-system, sans-serif;
+      --pen: "Kalam", "Patrick Hand", cursive;
+      --ease: cubic-bezier(0.2, 0.9, 0.25, 1.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--cream);
+      user-select: none;
+    }
+
+    /* Keyframes matching original template */
+    @keyframes breathe {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.07) rotate(-2deg); }
+    }
+
+    @keyframes turn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(46px); }
+    }
+
+    @keyframes driftRev {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-38px); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2.6deg); }
+      50% { transform: rotate(2.6deg); }
+    }
+
+    @keyframes put {
+      0% { transform: translateY(130px) scale(0.5) rotate(-60deg); opacity: 0; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.04); }
+      60% { transform: scale(0.98); }
+    }
+
+    @keyframes bowBeat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      30% { transform: translate(-50%, -50%) scale(1.07); }
+      60% { transform: translate(-50%, -50%) scale(0.97); }
+    }
+
+    @keyframes bobCenter {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    @keyframes slam {
+      0% { transform: translateX(-50%) rotate(14deg) scale(3.4); opacity: 0; }
+      70% { transform: translateX(-50%) rotate(-8deg) scale(0.95); opacity: 1; }
+      100% { transform: translateX(-50%) rotate(-6deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(80px) rotate(8deg); opacity: 0; }
+      100% { transform: translateY(0) rotate(var(--rot, -2deg)); opacity: 1; }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85) rotate(-6deg); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(-115vh) scale(1.1) rotate(12deg); opacity: 0; }
+    }
+
+    @keyframes dropBow {
+      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+      35% { transform: translate(-50%, -62%) scale(1.15) rotate(-8deg); opacity: 1; }
+      100% { transform: translate(-50%, 260%) scale(0.65) rotate(32deg); opacity: 0; }
+    }
+
+    @keyframes teardrop {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(44px) scale(1.05); opacity: 0; }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(0.6); opacity: 0; }
+    }
+
+    /* Screens Container */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Shared Pill Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--body);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background 0.2s ease;
+      outline: none;
+      z-index: 5;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 999px;
+      border: 2px dashed currentColor;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn:active {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    .btn-cream {
+      background: var(--cream);
+      color: var(--cherry);
+      box-shadow: 0 5px 0 var(--deep), 0 10px 22px rgba(74, 16, 48, 0.22);
+    }
+
+    .btn-cream:active {
+      box-shadow: 0 2px 0 var(--deep), 0 4px 10px rgba(74, 16, 48, 0.2);
+    }
+
+    .btn-crimson {
+      background: var(--cherry);
+      color: var(--cream);
+      box-shadow: 0 5px 0 var(--deep), 0 10px 22px rgba(163, 20, 47, 0.26);
+    }
+
+    .btn-crimson::after {
+      border-color: rgba(255, 250, 240, 0.8);
+    }
+
+    .btn-crimson:active {
+      box-shadow: 0 2px 0 var(--deep), 0 4px 10px rgba(163, 20, 47, 0.24);
+    }
+
+    .btn-yellow {
+      background: var(--sun);
+      color: var(--ink);
+      box-shadow: 0 5px 0 #c79a12, 0 10px 22px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-yellow::after {
+      border-color: rgba(74, 20, 36, 0.5);
+    }
+
+    .btn-yellow:active {
+      box-shadow: 0 2px 0 #c79a12;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 2.5px dashed rgba(255, 250, 240, 0.85);
+      box-shadow: none;
+      padding: 11px 24px;
+    }
+
+    .btn-ghost::after {
+      display: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Confetti Layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 1.15s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    /* ===========================
+       STAGE 1: ENVELOPE INTRO
+    =========================== */
+    .s-env {
+      background-color: var(--cream);
+      background-image: var(--gingham);
+      background-size: 56px 56px;
+      justify-content: flex-start;
+      padding-top: 0;
+    }
+
+    .env-banner {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: var(--cherry);
+      color: var(--cream);
+      text-align: center;
+      padding: 14px 20px 22px;
+      box-shadow: 0 6px 0 rgba(163, 20, 47, 0.28);
+      z-index: 5;
+    }
+
+    .env-banner-inner {
+      border: 2px dashed rgba(255, 250, 240, 0.72);
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+
+    .env-banner h1 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      line-height: 1.15;
+      text-shadow: 0 3px 0 var(--deep);
+    }
+
+    .env-scallop {
+      position: absolute;
+      left: 0;
+      bottom: -14px;
+      width: 100%;
+      height: 16px;
+      overflow: hidden;
+    }
+
+    .env-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 20px 0 32px;
+      position: relative;
+    }
+
+    .doily-wrap {
+      position: relative;
+      width: min(360px, 88vw);
+      height: min(360px, 88vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .doily-bg {
+      position: absolute;
+      inset: 0;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    .kitty-peek {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 112px;
+      object-fit: contain;
+      z-index: 3;
+      animation: bobCenter 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(74, 20, 36, 0.16));
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(292px, 76vw);
+      height: 194px;
+      margin-top: 64px;
+      background: var(--cream);
+      border-radius: 14px;
+      border: 3px solid #f0d7d9;
+      box-shadow: 0 12px 0 rgba(163, 20, 47, 0.16), 0 18px 34px rgba(74, 20, 36, 0.22);
+      overflow: visible;
+      z-index: 4;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 106px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: -3px;
+      right: -3px;
+      height: 22px;
+      transform: translateY(-50%);
+      background: var(--cherry);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 0 var(--deep);
+      z-index: 3;
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+
+    .ribbon-v {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: var(--cherry);
+      box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 var(--deep);
+      z-index: 3;
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+
+    .bow-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 112px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      animation: bowBeat 2.1s ease-in-out infinite;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .bow-btn:hover {
+      transform: translate(-50%, -50%) scale(1.09);
+    }
+
+    .bow-btn.untied {
+      animation: dropBow 0.65s cubic-bezier(0.32, 0.01, 0.72, 1.02) forwards;
+      pointer-events: none;
+    }
+
+    .envelope-box.opened .ribbon-h,
+    .envelope-box.opened .ribbon-v {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .env-prompt {
+      margin-top: 26px;
+      background: var(--cherry);
+      color: var(--cream);
+      border: 2px dashed rgba(255, 250, 240, 0.75);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 5px 0 var(--deep);
+      animation: gentleBob 2.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    /* ===========================
+       STAGE 2: HEYY GREETING
+    =========================== */
+    .s-hey {
+      background: var(--cherry);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .sunburst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 190vmax;
+      height: 190vmax;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.08) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+      animation: turn 55s linear infinite;
+      pointer-events: none;
+    }
+
+    .hey-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .hey-avatar {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: var(--sun);
+      border: 9px solid #f2b705;
+      box-shadow: 0 10px 0 var(--deep), 0 18px 34px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 24px;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .hey-avatar img {
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
+    }
+
+    .hey-card h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(2.3rem, 7vw, 3.2rem);
+      color: var(--cream);
+      text-shadow: 0 4px 0 var(--deep);
+      margin-bottom: 14px;
+    }
+
+    .hey-card p {
+      font-size: clamp(1.05rem, 2.8vw, 1.18rem);
+      line-height: 1.55;
+      font-weight: 600;
+      color: rgba(255, 250, 240, 0.96);
+      margin-bottom: 28px;
+      max-width: 340px;
+    }
+
+    /* ===========================
+       STAGE 3: HEARTFELT LETTER
+    =========================== */
+    .s-letter {
+      background-color: var(--blush);
+      background-image: radial-gradient(rgba(217, 40, 67, 0.22) 2.2px, transparent 2.2px);
+      background-size: 24px 24px;
+    }
+
+    .letter-shell {
+      position: relative;
+      width: min(440px, 92vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .letter-top-bow {
+      position: relative;
+      z-index: 4;
+      margin-bottom: -24px;
+      filter: drop-shadow(0 4px 6px rgba(163, 20, 47, 0.25));
+      animation: beat 2.8s ease-in-out infinite;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      background: #fff;
+      border-radius: 22px;
+      padding: 40px 28px 30px;
+      box-shadow: 0 10px 0 rgba(217, 40, 67, 0.16), 0 18px 36px rgba(74, 20, 36, 0.14);
+      border: 4px solid #fff;
+      outline: 3px dashed rgba(217, 40, 67, 0.35);
+      outline-offset: -12px;
+    }
+
+    .letter-card h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 5.5vw, 2.35rem);
+      color: var(--cherry);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .letter-sub {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #b45569;
+      margin-top: 4px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .letter-body {
+      font-family: var(--pen);
+      font-size: clamp(1.12rem, 3.2vw, 1.24rem);
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .letter-body .greeting {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--cherry);
+      margin-bottom: 10px;
+    }
+
+    .letter-body p {
+      margin-bottom: 12px;
+    }
+
+    .letter-sign {
+      text-align: right;
+      margin-top: 14px;
+      font-family: var(--pen);
+      font-size: 1.2rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .letter-sign strong {
+      font-weight: 700;
+      color: var(--cherry);
+      font-size: 1.3rem;
+    }
+
+    .letter-cta {
+      margin-top: 24px;
+    }
+
+    /* ===========================
+       STAGE 4: POLAROID CLOTHESLINE
+    =========================== */
+    .s-line {
+      background: linear-gradient(180deg, #b6e3ff 0%, #d9f2ff 68%, #9be09e 68%, #77ca7c 100%);
+      justify-content: flex-start;
+      padding-top: 28px;
+    }
+
+    .cloud {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.94;
+      z-index: 1;
+    }
+
+    .cloud-left {
+      top: 42px;
+      left: -18px;
+      animation: drift 11s ease-in-out infinite;
+    }
+
+    .cloud-right {
+      top: 78px;
+      right: -20px;
+      animation: driftRev 13s ease-in-out infinite;
+    }
+
+    .hills-svg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 155px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .line-header {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .line-header h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 5.8vw, 2.65rem);
+      color: var(--cherry);
+      line-height: 1.08;
+      text-shadow: 0 3px 0 #fff;
+    }
+
+    .line-header p {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #2c5b82;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .clothesline-area {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 780px;
+      margin-top: 10px;
+      padding-top: 22px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .rope-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .polaroid-track {
+      display: flex;
+      gap: 20px;
+      padding: 18px 20px 26px;
+      transition: transform 0.4s var(--ease);
+      cursor: grab;
+      justify-content: center;
+    }
+
+    .polaroid-track:active {
+      cursor: grabbing;
+    }
+
+    .polaroid-item {
+      position: relative;
+      flex: 0 0 212px;
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      box-shadow: 0 10px 22px rgba(26, 65, 92, 0.2);
+      transform-origin: top center;
+      animation: sway 4.2s ease-in-out infinite;
+    }
+
+    .polaroid-item:nth-child(2) {
+      animation-delay: -1.4s;
+      margin-top: 8px;
+    }
+
+    .polaroid-item:nth-child(3) {
+      animation-delay: -2.6s;
+    }
+
+    .clothespin {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #fff4f5;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-caption {
+      font-family: var(--pen);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.2;
+    }
+
+    .line-dots {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
+    .line-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--cherry);
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .line-dot.active {
+      background: var(--cherry);
+      transform: scale(1.22);
+    }
+
+    .line-cta {
+      position: relative;
+      z-index: 4;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .polaroid-track {
+        justify-content: flex-start;
+        padding-left: calc(50% - 110px);
+        padding-right: calc(50% - 110px);
+      }
+      .polaroid-item {
+        flex: 0 0 220px;
+      }
+    }
+
+    /* ===========================
+       STAGE 5: FRIDGE STICKY NOTES
+    =========================== */
+    .s-fridge {
+      background-color: #ffe999;
+      background-image: radial-gradient(rgba(255, 250, 240, 0.75) 3px, transparent 3px);
+      background-size: 28px 28px;
+      justify-content: flex-end;
+      padding-bottom: 0;
+    }
+
+    .fridge-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(45deg, var(--cherry) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--cherry) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--cherry) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--cherry) 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+      border-top: 5px solid var(--deep);
+      opacity: 0.92;
+      z-index: 1;
+    }
+
+    .fridge-body {
+      position: relative;
+      z-index: 3;
+      width: min(360px, 90vw);
+      background: var(--mint);
+      border: 5px solid #68b89a;
+      border-radius: 34px 34px 16px 16px;
+      box-shadow:
+        inset -10px -10px 0 rgba(81, 158, 129, 0.25),
+        inset 10px 10px 0 rgba(255, 255, 255, 0.45),
+        0 14px 28px rgba(74, 20, 36, 0.24);
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fridge-handle {
+      position: absolute;
+      right: 14px;
+      width: 12px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #fff 0%, #c9d6dc 55%, #8fa3ad 100%);
+      box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .fridge-handle.top {
+      top: 26px;
+      height: 52px;
+    }
+
+    .fridge-handle.bottom {
+      top: 150px;
+      height: 92px;
+    }
+
+    .fridge-freezer {
+      padding: 20px 34px 16px 22px;
+      border-bottom: 5px solid #68b89a;
+    }
+
+    .fridge-freezer h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(1.38rem, 4.4vw, 1.7rem);
+      color: #1c5f48;
+      line-height: 1.15;
+    }
+
+    .fridge-door {
+      padding: 20px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .note-slot {
+      perspective: 700px;
+      height: 118px;
+    }
+
+    .note-slot:nth-child(3) {
+      grid-column: 1 / -1;
+      max-width: 190px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .sticky-note {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transform: rotate(var(--tilt, -3deg));
+    }
+
+    .sticky-note.flipped {
+      transform: rotate(0deg) rotateY(180deg);
+    }
+
+    .note-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 6px 6px 14px 6px;
+      padding: 18px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(28, 95, 72, 0.22);
+      font-family: var(--pen);
+      line-height: 1.25;
+    }
+
+    .note-back {
+      transform: rotateY(180deg);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .note-front {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .note-tap {
+      font-family: var(--body);
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.6;
+      margin-top: 6px;
+    }
+
+    .note-magnet {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22));
+    }
+
+    .note-1 .note-front { background: #ffffff; }
+    .note-1 .note-back { background: var(--blush); }
+    .note-2 .note-front { background: #fff08a; }
+    .note-2 .note-back { background: var(--cream); }
+    .note-3 .note-front { background: #ffc7d0; }
+    .note-3 .note-back { background: #ffffff; }
+
+    .fridge-feet {
+      position: absolute;
+      bottom: -16px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .fridge-foot {
+      width: 34px;
+      height: 18px;
+      border-radius: 0 0 10px 10px;
+      background: #4e9c7f;
+    }
+
+    /* ===========================
+       STAGE 6: PLAYLIST RECORD PLAYER
+    =========================== */
+    .s-play {
+      background-color: var(--denim);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.07) 0px,
+        rgba(255, 255, 255, 0.07) 10px,
+        transparent 10px,
+        transparent 22px
+      );
+      color: var(--cream);
+    }
+
+    .play-frame {
+      width: min(460px, 94vw);
+      border: 3px dashed var(--sun);
+      border-radius: 26px;
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: rgba(20, 56, 118, 0.22);
+    }
+
+    .play-frame h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 5.5vw, 2.5rem);
+      color: var(--sun);
+      text-shadow: 0 4px 0 rgba(16, 44, 96, 0.7);
+      line-height: 1.08;
+    }
+
+    .play-sub {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: rgba(255, 250, 240, 0.9);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .turntable {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 9px 0 #7b4b2a, 0 16px 32px rgba(0, 0, 0, 0.34);
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .turntable-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 184px;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #1c1c1e 0px,
+          #1c1c1e 3px,
+          #2c2c30 4px,
+          #18181b 5px
+        );
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: turn 5s linear infinite;
+    }
+
+    .vinyl-disc.paused {
+      animation-play-state: paused;
+    }
+
+    .vinyl-label {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--sun);
+      position: relative;
+      background: var(--cherry);
+    }
+
+    .vinyl-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vinyl-spindle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid #333;
+    }
+
+    .tonearm-wrap {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 56px;
+      height: 122px;
+      transform-origin: 42px 16px;
+      transform: rotate(22deg);
+      transition: transform 0.45s var(--ease);
+      pointer-events: none;
+    }
+
+    .tonearm-wrap.lifted {
+      transform: rotate(-8deg);
+    }
+
+    .player-knobs {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .knob-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(74, 20, 36, 0.25);
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .knob-yellow { background: var(--sun); }
+    .knob-red { background: var(--cherry); color: #fff; }
+
+    .now-playing {
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .track-title {
+      font-family: var(--head);
+      font-size: 1.15rem;
+      color: var(--cherry);
+      line-height: 1.2;
+    }
+
+    .track-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #6b4350;
+      margin-top: 2px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e8dcc8;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 28%;
+      background: var(--sun);
+      border-radius: 99px;
+      transition: width 0.25s linear;
+    }
+
+    .sleeves-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: 18px;
+    }
+
+    .sleeve-btn {
+      background: var(--cream);
+      border: 3px solid transparent;
+      border-radius: 12px;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 5px 0 rgba(16, 44, 96, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sleeve-btn.active {
+      border-color: var(--sun);
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 8px 0 rgba(16, 44, 96, 0.52);
+    }
+
+    .sleeve-btn img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .sleeve-name {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ===========================
+       STAGE 7: MEND THE HEART
+    =========================== */
+    .s-mend {
+      background: radial-gradient(circle at 50% 44%, #7a1f52 0%, var(--plum) 62%, #2c081c 100%);
+      color: var(--blush);
+      text-align: center;
+    }
+
+    .mend-header {
+      position: relative;
+      z-index: 4;
+      margin-bottom: 10px;
+      max-width: 380px;
+    }
+
+    .mend-header h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      color: #ffbfd0;
+      line-height: 1.08;
+      text-shadow: 0 4px 0 #260618;
+    }
+
+    .mend-header p {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: rgba(255, 218, 221, 0.92);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .mend-counter {
+      position: relative;
+      z-index: 4;
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 250, 240, 0.14);
+      border: 2px dashed rgba(255, 215, 90, 0.8);
+      color: var(--sun);
+      font-family: var(--head);
+      font-size: 1.2rem;
+      padding: 4px 18px;
+      border-radius: 999px;
+    }
+
+    .heart-arena {
+      position: relative;
+      width: min(320px, 86vw);
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      margin: 6px 0 10px;
+    }
+
+    .big-heart-svg {
+      width: 228px;
+      height: 212px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+      animation: beat 2.6s ease-in-out infinite;
+    }
+
+    .heart-stitch {
+      opacity: 0;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .heart-stitch.shown {
+      opacity: 1;
+    }
+
+    .tear-drop {
+      animation: teardrop 1.8s ease-in infinite;
+    }
+
+    .tear-drop.delay {
+      animation-delay: 0.85s;
+    }
+
+    .hearts-spawner {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .floating-catch {
+      position: absolute;
+      bottom: -70px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      padding: 6px;
+      transition: transform 0.15s ease;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+    }
+
+    .floating-catch:hover {
+      transform: scale(1.22);
+    }
+
+    .floating-catch img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .mend-next-wrap {
+      position: relative;
+      z-index: 5;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===========================
+       STAGE 8: FINAL QUESTION & CELEBRATION
+    =========================== */
+    .s-ask {
+      background-color: var(--cherry);
+      background-image: radial-gradient(rgba(255, 218, 221, 0.28) 3px, transparent 3px);
+      background-size: 28px 28px;
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .ask-state, .yay-state {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .ask-state.hidden, .yay-state.hidden {
+      display: none;
+    }
+
+    .ask-kitty {
+      width: 170px;
+      height: 158px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 10px 18px rgba(74, 16, 48, 0.28));
+      animation: gentleBob 2.6s ease-in-out infinite;
+    }
+
+    .ask-state h2, .yay-state h2 {
+      font-family: var(--head);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 6.8vw, 3.2rem);
+      color: var(--cream);
+      line-height: 1.06;
+      text-shadow: 0 4px 0 var(--deep);
+      margin-bottom: 12px;
+    }
+
+    .ask-state p, .yay-state p {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: rgba(255, 250, 240, 0.96);
+      margin-bottom: 24px;
+      max-width: 340px;
+    }
+
+    .ask-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 68px;
+      position: relative;
+      width: 100%;
+    }
+
+    .no-btn {
+      transition: transform 0.28s var(--ease);
+    }
+
+    .yay-polaroid-wrap {
+      position: relative;
+      margin-bottom: 22px;
+      --rot: -3deg;
+      animation: rise 0.7s var(--ease) both;
+    }
+
+    .yay-polaroid {
+      width: 214px;
+      background: #fff;
+      padding: 12px 12px 26px;
+      border-radius: 6px;
+      box-shadow: 0 14px 28px rgba(74, 16, 48, 0.34);
+      transform: rotate(-3deg);
+    }
+
+    .yay-polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .forgiven-stamp {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-6deg);
+      background: var(--sun);
+      color: var(--ink);
+      font-family: var(--head);
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 3px dashed var(--cherry);
+      white-space: nowrap;
+      box-shadow: 0 5px 0 rgba(163, 20, 47, 0.36);
+      animation: slam 0.65s var(--ease) 0.2s both;
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <main class="stage-wrap">
+    <!-- ==================== STAGE 1: ENVELOPE INTRO ==================== -->
+    <section class="screen s-env active" id="stage1" aria-label="Envelope Intro">
+      <header class="env-banner">
+        <div class="env-banner-inner">
+          <h1>I owe you a sorry</h1>
+          <span class="sr-only">a letter for you</span>
+        </div>
+        <svg class="env-scallop" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L600,0 L600,4 Q585,16 570,4 Q555,16 540,4 Q525,16 510,4 Q495,16 480,4 Q465,16 450,4 Q435,16 420,4 Q405,16 390,4 Q375,16 360,4 Q345,16 330,4 Q315,16 300,4 Q285,16 270,4 Q255,16 240,4 Q225,16 210,4 Q195,16 180,4 Q165,16 150,4 Q135,16 120,4 Q105,16 90,4 Q75,16 60,4 Q45,16 30,4 Q15,16 0,4 Z" fill="#d92843" />
+        </svg>
+      </header>
+
+      <div class="env-center">
+        <div class="doily-wrap">
+          <!-- Scalloped lace doily SVG -->
+          <svg class="doily-bg" viewBox="0 0 360 360" aria-hidden="true">
+            <g transform="translate(180 180)">
+              <circle r="158" fill="#fffaf0" />
+              <circle r="158" fill="none" stroke="#fffaf0" stroke-width="26" stroke-dasharray="1 24.8" stroke-linecap="round" />
+              <circle r="142" fill="none" stroke="#ffdadd" stroke-width="4" stroke-dasharray="6 10" />
+              <circle r="126" fill="none" stroke="#d92843" stroke-width="2" stroke-dasharray="5 9" opacity="0.35" />
+            </g>
+          </svg>
+
+          <!-- Peeking Hello Kitty GIF -->
+          <img
+            class="kitty-peek"
+            src="https://meowpages.site/cdn/template-seeds/apology-site/mw-890d768890f9.gif"
+            alt="Hello Kitty peeking behind the envelope"
+          />
+
+          <!-- Cream Envelope with Red Ribbons & Clickable Bow -->
+          <div class="envelope-box" id="envelopeBox">
+            <svg class="envelope-flap" viewBox="0 0 292 106" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,0 L292,0 L146,102 Z" fill="#fff3e2" stroke="#ebd1d4" stroke-width="2" />
+            </svg>
+            <div class="ribbon-h"></div>
+            <div class="ribbon-v"></div>
+            <button class="bow-btn" id="bowBtn" type="button" aria-label="Tap the bow to untie it">
+              <svg width="108" height="84" viewBox="0 0 108 84" aria-hidden="true">
+                <!-- Bow tails -->
+                <path d="M46,44 L26,76 L40,72 L46,80 L54,48 Z" fill="#a3142f" />
+                <path d="M62,44 L82,76 L68,72 L62,80 L54,48 Z" fill="#a3142f" />
+                <!-- Left loop -->
+                <path d="M52,38 C32,12 6,16 10,40 C14,62 36,56 52,44 Z" fill="#d92843" stroke="#a3142f" stroke-width="3" />
+                <path d="M46,38 C32,22 16,26 19,40 C22,50 36,48 46,42 Z" fill="#ff5a73" opacity="0.55" />
+                <!-- Right loop -->
+                <path d="M56,38 C76,12 102,16 98,40 C94,62 72,56 56,44 Z" fill="#d92843" stroke="#a3142f" stroke-width="3" />
+                <path d="M62,38 C76,22 92,26 89,40 C86,50 72,48 62,42 Z" fill="#ff5a73" opacity="0.55" />
+                <!-- Center knot -->
+                <ellipse cx="54" cy="41" rx="11" ry="10" fill="#d92843" stroke="#a3142f" stroke-width="3" />
+                <ellipse cx="51" cy="38" rx="4" ry="3" fill="#ff94a4" opacity="0.7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="env-prompt" id="envPromptBtn" type="button">tap the bow to untie it</button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: HEYY GREETING ==================== -->
+    <section class="screen s-hey" id="stage2" aria-label="Heyy Greeting">
+      <div class="sunburst" aria-hidden="true"></div>
+      <div class="hey-card">
+        <div class="hey-avatar">
+          <img
+            src="https://meowpages.site/cdn/template-seeds/apology-site/mw-235416a713c6.gif"
+            alt="Hello Kitty waving"
+          />
+        </div>
+        <h2>Heyy, Love!</h2>
+        <p>I messed up, and a plain text felt too small. So I made you this little place instead.</p>
+        <button class="btn btn-cream" type="button" data-goto="3">I'm listening</button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: HEARTFELT LETTER ==================== -->
+    <section class="screen s-letter" id="stage3" aria-label="Heartfelt Letter">
+      <div class="letter-shell">
+        <svg class="letter-top-bow" width="76" height="52" viewBox="0 0 108 84" aria-hidden="true">
+          <path d="M52,38 C32,12 6,16 10,40 C14,62 36,56 52,44 Z" fill="#d92843" stroke="#a3142f" stroke-width="3" />
+          <path d="M56,38 C76,12 102,16 98,40 C94,62 72,56 56,44 Z" fill="#d92843" stroke="#a3142f" stroke-width="3" />
+          <ellipse cx="54" cy="41" rx="11" ry="10" fill="#d92843" stroke="#a3142f" stroke-width="3" />
+        </svg>
+
+        <article class="letter-card">
+          <h2>A letter for you</h2>
+          <p class="letter-sub">written from the heart</p>
+          <div class="letter-body">
+            <p class="greeting">Dear Love,</p>
+            <p>I am sorry. Not the quick kind you say to end a fight, but the real kind that kept me up all night.</p>
+            <p>You always bring a smile to my face, and I hate that I took yours away, even for one day. I hope this little surprise brings some of it back.</p>
+          </div>
+          <div class="letter-sign">
+            <div>Sincerely,</div>
+            <strong>Yours</strong>
+          </div>
+        </article>
+
+        <div class="letter-cta">
+          <button class="btn btn-crimson" type="button" data-goto="4">keep going</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: POLAROID CLOTHESLINE ==================== -->
+    <section class="screen s-line" id="stage4" aria-label="Polaroid Clothesline">
+      <!-- Drifting Clouds -->
+      <svg class="cloud cloud-left" width="130" height="62" viewBox="0 0 130 62" aria-hidden="true">
+        <path d="M22,52 H108 A18,18 0 0,0 105,16 A24,24 0 0,0 60,12 A20,20 0 0,0 24,22 A15,15 0 0,0 22,52 Z" fill="#ffffff" />
+      </svg>
+      <svg class="cloud cloud-right" width="142" height="66" viewBox="0 0 130 62" aria-hidden="true">
+        <path d="M22,52 H108 A18,18 0 0,0 105,16 A24,24 0 0,0 60,12 A20,20 0 0,0 24,22 A15,15 0 0,0 22,52 Z" fill="#ffffff" />
+      </svg>
+
+      <!-- Rolling Hills with Daisies -->
+      <svg class="hills-svg" viewBox="0 0 1000 155" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,78 Q220,20 480,76 T1000,66 L1000,155 L0,155 Z" fill="#6cc975" />
+        <path d="M0,112 Q300,58 640,106 T1000,90 L1000,155 L0,155 Z" fill="#4fb058" />
+        <!-- Daisies -->
+        <g fill="#ffffff">
+          <circle cx="110" cy="116" r="6" /><circle cx="116" cy="122" r="6" /><circle cx="104" cy="122" r="6" /><circle cx="110" cy="128" r="6" />
+          <circle cx="290" cy="128" r="5" /><circle cx="296" cy="133" r="5" /><circle cx="284" cy="133" r="5" /><circle cx="290" cy="138" r="5" />
+          <circle cx="720" cy="122" r="6" /><circle cx="726" cy="128" r="6" /><circle cx="714" cy="128" r="6" /><circle cx="720" cy="134" r="6" />
+          <circle cx="885" cy="110" r="5" /><circle cx="891" cy="115" r="5" /><circle cx="879" cy="115" r="5" /><circle cx="885" cy="120" r="5" />
+        </g>
+        <g fill="#ffd75a">
+          <circle cx="110" cy="122" r="4.5" />
+          <circle cx="290" cy="133" r="4" />
+          <circle cx="720" cy="128" r="4.5" />
+          <circle cx="885" cy="115" r="4" />
+        </g>
+      </svg>
+
+      <div class="line-header">
+        <h2>Remember<br />us like this?</h2>
+        <p>swipe along the line</p>
+      </div>
+
+      <div class="clothesline-area" id="clotheslineArea">
+        <svg class="rope-svg" viewBox="0 0 800 44" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,10 Q400,40 800,10" fill="none" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round" />
+        </svg>
+
+        <div class="polaroid-track" id="polaroidTrack">
+          <!-- Polaroid 1 -->
+          <div class="polaroid-item">
+            <svg class="clothespin" width="22" height="44" viewBox="0 0 22 44" aria-hidden="true">
+              <rect x="6" y="0" width="10" height="42" rx="3" fill="#d49e6a" stroke="#8a5a3c" stroke-width="2" />
+              <line x1="6" y1="20" x2="16" y2="20" stroke="#7a4c28" stroke-width="3" />
+            </svg>
+            <div class="polaroid-img-wrap">
+              <img src="https://meowpages.site/cdn/template-seeds/apology-site/mw-6b64d3f88078.gif" alt="Hello Kitty blowing OK heart bubble" />
+            </div>
+            <div class="polaroid-caption">thanks for always being there</div>
+          </div>
+
+          <!-- Polaroid 2 -->
+          <div class="polaroid-item">
+            <svg class="clothespin" width="22" height="44" viewBox="0 0 22 44" aria-hidden="true">
+              <rect x="6" y="0" width="10" height="42" rx="3" fill="#d49e6a" stroke="#8a5a3c" stroke-width="2" />
+              <line x1="6" y1="20" x2="16" y2="20" stroke="#7a4c28" stroke-width="3" />
+            </svg>
+            <div class="polaroid-img-wrap">
+              <img src="https://meowpages.site/cdn/template-seeds/apology-site/mw-3a66f78b1adb.gif" alt="Hello Kitty holding Love you card" />
+            </div>
+            <div class="polaroid-caption">you always make me smile</div>
+          </div>
+
+          <!-- Polaroid 3 -->
+          <div class="polaroid-item">
+            <svg class="clothespin" width="22" height="44" viewBox="0 0 22 44" aria-hidden="true">
+              <rect x="6" y="0" width="10" height="42" rx="3" fill="#d49e6a" stroke="#8a5a3c" stroke-width="2" />
+              <line x1="6" y1="20" x2="16" y2="20" stroke="#7a4c28" stroke-width="3" />
+            </svg>
+            <div class="polaroid-img-wrap">
+              <img src="https://meowpages.site/cdn/template-seeds/apology-site/meowpages-apology-site-photo-2.jpg" alt="Pixel art Spider-Man and Hello Kitty" />
+            </div>
+            <div class="polaroid-caption">hehe, us</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="line-dots" role="tablist" aria-label="Polaroid navigation">
+        <button class="line-dot active" type="button" data-slide="0" aria-label="Photo 1"></button>
+        <button class="line-dot" type="button" data-slide="1" aria-label="Photo 2"></button>
+        <button class="line-dot" type="button" data-slide="2" aria-label="Photo 3"></button>
+      </div>
+
+      <div class="line-cta">
+        <button class="btn btn-crimson" type="button" data-goto="5">what I promise</button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: FRIDGE STICKY NOTES ==================== -->
+    <section class="screen s-fridge" id="stage5" aria-label="Fridge Sticky Notes">
+      <div class="fridge-floor" aria-hidden="true"></div>
+
+      <div class="fridge-body">
+        <div class="fridge-handle top" aria-hidden="true"></div>
+        <div class="fridge-handle bottom" aria-hidden="true"></div>
+
+        <div class="fridge-freezer">
+          <h2>On the fridge, so I never forget</h2>
+        </div>
+
+        <div class="fridge-door">
+          <div class="notes-grid">
+            <!-- Note 1 -->
+            <div class="note-slot">
+              <button class="sticky-note note-1" type="button" style="--tilt: -4deg;" aria-label="Flip sticky note 1">
+                <span class="note-magnet">
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12,6 C6,6 5,13 12,21 C19,13 18,6 12,6 Z" fill="#d92843" stroke="#a3142f" stroke-width="1.5" />
+                    <path d="M8,6 Q12,1 16,6 Q12,8 8,6 Z" fill="#3da35d" />
+                    <circle cx="10" cy="12" r="1" fill="#ffd75a" />
+                    <circle cx="14" cy="12" r="1" fill="#ffd75a" />
+                    <circle cx="12" cy="16" r="1" fill="#ffd75a" />
+                  </svg>
+                </span>
+                <span class="note-face note-front">
+                  You make every day brighter
+                  <span class="note-tap">tap</span>
+                </span>
+                <span class="note-face note-back">
+                  So I will notice your days too, not only mine.
+                </span>
+              </button>
+            </div>
+
+            <!-- Note 2 -->
+            <div class="note-slot">
+              <button class="sticky-note note-2" type="button" style="--tilt: 3.5deg;" aria-label="Flip sticky note 2">
+                <span class="note-magnet">
+                  <svg width="28" height="20" viewBox="0 0 40 28" aria-hidden="true">
+                    <path d="M19,13 C11,3 2,5 3,14 C4,23 12,21 19,16 Z" fill="#2b6fd0" stroke="#184a94" stroke-width="2" />
+                    <path d="M21,13 C29,3 38,5 37,14 C36,23 28,21 21,16 Z" fill="#2b6fd0" stroke="#184a94" stroke-width="2" />
+                    <circle cx="20" cy="14" r="4.5" fill="#bfe6ff" stroke="#184a94" stroke-width="2" />
+                  </svg>
+                </span>
+                <span class="note-face note-front">
+                  You're my favorite person
+                  <span class="note-tap">tap</span>
+                </span>
+                <span class="note-face note-back">
+                  I will talk to you like it, even when I'm upset.
+                </span>
+              </button>
+            </div>
+
+            <!-- Note 3 -->
+            <div class="note-slot">
+              <button class="sticky-note note-3" type="button" style="--tilt: -2deg;" aria-label="Flip sticky note 3">
+                <span class="note-magnet">
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9,14 Q11,4 16,4" fill="none" stroke="#3da35d" stroke-width="2" />
+                    <path d="M16,14 Q15,7 16,4" fill="none" stroke="#3da35d" stroke-width="2" />
+                    <circle cx="8" cy="16" r="4.5" fill="#d92843" stroke="#a3142f" stroke-width="1.5" />
+                    <circle cx="16" cy="16" r="4.5" fill="#d92843" stroke="#a3142f" stroke-width="1.5" />
+                  </svg>
+                </span>
+                <span class="note-face note-front">
+                  I promise to do better
+                  <span class="note-tap">tap</span>
+                </span>
+                <span class="note-face note-back">
+                  Not perfect. Better, every single day.
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn-crimson" type="button" data-goto="6" style="margin-top: 6px;">play our songs</button>
+        </div>
+
+        <div class="fridge-feet" aria-hidden="true">
+          <div class="fridge-foot"></div>
+          <div class="fridge-foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: PLAYLIST RECORD PLAYER ==================== -->
+    <section class="screen s-play" id="stage6" aria-label="Playlist Record Player">
+      <div class="play-frame">
+        <h2>Playlist for you</h2>
+        <p class="play-sub">pick a record</p>
+
+        <div class="turntable">
+          <div class="turntable-top">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-label">
+                <img id="vinylArt" src="https://meowpages.site/cdn/template-seeds/apology-site/mw-873629c53e1a.jpg" alt="Active record cover" />
+              </div>
+              <div class="vinyl-spindle"></div>
+            </div>
+
+            <svg class="tonearm-wrap" id="tonearm" viewBox="0 0 56 122" aria-hidden="true">
+              <circle cx="42" cy="16" r="12" fill="#d4d8dd" stroke="#7c858e" stroke-width="2" />
+              <circle cx="42" cy="16" r="5" fill="#7c858e" />
+              <path d="M40,24 L26,90 L18,104" fill="none" stroke="#aeb6bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="8" y="98" width="16" height="18" rx="3" transform="rotate(24 16 107)" fill="#d92843" stroke="#a3142f" stroke-width="1.5" />
+            </svg>
+
+            <div class="player-knobs">
+              <button class="knob-btn knob-yellow" id="togglePlayBtn" type="button" aria-label="Play or pause vinyl">II</button>
+              <button class="knob-btn knob-red" id="toggleMuteBtn" type="button" aria-label="Toggle music box chime">♪</button>
+            </div>
+          </div>
+
+          <div class="now-playing">
+            <div class="track-title" id="trackTitle">Dil Cheeze Tujhe Dedi</div>
+            <div class="track-sub" id="trackSub">for the days you smiled at me</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sleeves-row">
+          <button class="sleeve-btn active" type="button" data-track="0">
+            <img src="https://meowpages.site/cdn/template-seeds/apology-site/mw-873629c53e1a.jpg" alt="Dil Cheeze Tujhe Dedi cover" />
+            <span class="sleeve-name">Dil Cheeze Tujhe Dedi</span>
+          </button>
+          <button class="sleeve-btn" type="button" data-track="1">
+            <img src="https://meowpages.site/cdn/template-seeds/apology-site/mw-f173407e2f23.jpg" alt="If The World Was Ending cover" />
+            <span class="sleeve-name">If The World Was Ending</span>
+          </button>
+          <button class="sleeve-btn" type="button" data-track="2">
+            <img src="https://meowpages.site/cdn/template-seeds/apology-site/meowpages-apology-site-photo-2.jpg" alt="Dil Ka Jo Haal Hai cover" />
+            <span class="sleeve-name">Dil Ka Jo Haal Hai</span>
+          </button>
+        </div>
+
+        <button class="btn btn-yellow" type="button" data-goto="7">one thing to fix</button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 7: MEND THE HEART ==================== -->
+    <section class="screen s-mend" id="stage7" aria-label="Mend the Heart Mini-Game">
+      <div class="hearts-spawner" id="heartsSpawner"></div>
+
+      <div class="mend-header">
+        <h2>Help me fix<br />this heart</h2>
+        <p id="mendSubtitle">Catch the floating hearts. Every one sews a stitch.</p>
+        <div class="mend-counter" id="mendCounter">0 / 10</div>
+      </div>
+
+      <div class="heart-arena">
+        <svg class="big-heart-svg" id="bigHeartSvg" viewBox="0 0 240 220" aria-label="Broken heart">
+          <!-- Heart base -->
+          <path
+            d="M120,202 C120,202 22,140 22,74 C22,38 50,16 80,16 C100,16 114,28 120,42 C126,28 140,16 160,16 C190,16 218,38 218,74 C218,140 120,202 120,202 Z"
+            fill="#ff7b9c"
+            stroke="#d92843"
+            stroke-width="6"
+          />
+          <!-- Jagged crack -->
+          <path
+            id="heartCrack"
+            d="M120,42 L106,74 L134,102 L108,134 L128,164 L120,200"
+            fill="none"
+            stroke="#4a1030"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- 6 yellow stitches across the crack -->
+          <g stroke="#ffd75a" stroke-width="5.5" stroke-linecap="round">
+            <line class="heart-stitch" id="stitch0" x1="100" y1="62" x2="124" y2="56" />
+            <line class="heart-stitch" id="stitch1" x1="102" y1="86" x2="132" y2="82" />
+            <line class="heart-stitch" id="stitch2" x1="114" y1="110" x2="138" y2="104" />
+            <line class="heart-stitch" id="stitch3" x1="100" y1="128" x2="126" y2="124" />
+            <line class="heart-stitch" id="stitch4" x1="108" y1="152" x2="136" y2="146" />
+            <line class="heart-stitch" id="stitch5" x1="112" y1="176" x2="132" y2="172" />
+          </g>
+
+          <!-- Crying Face (shown until 10/10) -->
+          <g id="sadFace">
+            <path d="M62,92 Q74,102 86,92" fill="none" stroke="#4a1030" stroke-width="5" stroke-linecap="round" />
+            <path d="M154,92 Q166,102 178,92" fill="none" stroke="#4a1030" stroke-width="5" stroke-linecap="round" />
+            <path d="M68,104 C68,104 62,116 68,120 C74,116 68,104 68,104 Z" fill="#8fd3ff" class="tear-drop" />
+            <path d="M172,104 C172,104 166,116 172,120 C178,116 172,104 172,104 Z" fill="#8fd3ff" class="tear-drop delay" />
+          </g>
+
+          <!-- Happy Face (shown at 10/10) -->
+          <g id="happyFace" style="display: none;">
+            <ellipse cx="58" cy="108" rx="14" ry="8" fill="#ff4d79" opacity="0.5" />
+            <ellipse cx="182" cy="108" rx="14" ry="8" fill="#ff4d79" opacity="0.5" />
+            <circle cx="74" cy="88" r="10" fill="#4a1030" />
+            <circle cx="71" cy="84" r="3.5" fill="#ffffff" />
+            <circle cx="166" cy="88" r="10" fill="#4a1030" />
+            <circle cx="163" cy="84" r="3.5" fill="#ffffff" />
+            <path d="M98,116 Q120,144 142,116 Z" fill="#a3142f" stroke="#4a1030" stroke-width="3" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="mend-next-wrap">
+        <button class="btn btn-yellow" id="mendDoneBtn" type="button" data-goto="8" style="display: none;">one last question</button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 8: FINAL QUESTION & CELEBRATION ==================== -->
+    <section class="screen s-ask" id="stage8" aria-label="Final Question">
+      <!-- Question State -->
+      <div class="ask-state" id="askState">
+        <img
+          class="ask-kitty"
+          src="https://meowpages.site/cdn/template-seeds/apology-site/mw-3a66f78b1adb.gif"
+          alt="Hello Kitty holding Love you card"
+        />
+        <h2>So...<br />forgive me?</h2>
+        <p>I will wait right here for your answer.</p>
+        <div class="ask-buttons">
+          <button class="btn btn-cream" id="yesBtn" type="button">Yes, I forgive you</button>
+          <button class="btn btn-ghost no-btn" id="noBtn" type="button">No</button>
+        </div>
+      </div>
+
+      <!-- Celebration State -->
+      <div class="yay-state hidden" id="yayState">
+        <div class="yay-polaroid-wrap">
+          <div class="yay-polaroid">
+            <img
+              src="https://meowpages.site/cdn/template-seeds/apology-site/meowpages-apology-site-photo-2.jpg"
+              alt="Celebration Spider-Man and Hello Kitty"
+            />
+          </div>
+          <div class="forgiven-stamp">officially forgiven</div>
+        </div>
+        <h2>Yayyy,<br />we're okay!</h2>
+        <p>Thank you. My heart is yours to keep, always. I promise to do better every day.</p>
+        <button class="btn btn-cream" id="replayBtn" type="button">read it again</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const screens = Array.from(document.querySelectorAll('.screen'));
+      const confettiLayer = document.getElementById('confettiLayer');
+      let currentStage = 1;
+      let spawnerTimer = null;
+      let caughtCount = 0;
+      const TARGET_HEARTS = 10;
+
+      // Confetti burst helper
+      function burstConfetti(cx, cy, count) {
+        const colors = ['#ffd75a', '#ffffff', '#ff7b9c', '#bfe6ff', '#bfe8d6', '#d92843'];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'confetti-piece';
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 60 + Math.random() * 170;
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+          el.style.setProperty('--ty', (Math.sin(angle) * dist - 40).toFixed(1) + 'px');
+          el.style.setProperty('--tr', ((Math.random() - 0.5) * 540).toFixed(0) + 'deg');
+          el.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
+          confettiLayer.appendChild(el);
+          setTimeout(() => el.remove(), 1200);
+        }
+      }
+
+      // Stage navigation
+      function goToStage(num) {
+        currentStage = num;
+        screens.forEach((s, idx) => {
+          s.classList.toggle('active', idx + 1 === num);
+        });
+
+        if (num === 7) {
+          startHeartSpawner();
+        } else {
+          stopHeartSpawner();
+        }
+
+        if (num !== 6 && audioPlaying) {
+          pauseSynth();
+        }
+      }
+
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-goto'));
+          goToStage(target);
+        });
+      });
+
+      // Stage 1: Bow untie
+      const bowBtn = document.getElementById('bowBtn');
+      const envPromptBtn = document.getElementById('envPromptBtn');
+      const envelopeBox = document.getElementById('envelopeBox');
+      let bowUntied = false;
+
+      function untieBow() {
+        if (bowUntied) return;
+        bowUntied = true;
+        bowBtn.classList.add('untied');
+        envelopeBox.classList.add('opened');
+        const rect = bowBtn.getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+        setTimeout(() => {
+          goToStage(2);
+        }, 620);
+      }
+
+      bowBtn.addEventListener('click', untieBow);
+      envPromptBtn.addEventListener('click', untieBow);
+
+      // Stage 4: Polaroid clothesline dots + swipe
+      const track = document.getElementById('polaroidTrack');
+      const dots = Array.from(document.querySelectorAll('.line-dot'));
+      const area = document.getElementById('clotheslineArea');
+      let activeSlide = 0;
+
+      function setSlide(index) {
+        activeSlide = Math.max(0, Math.min(2, index));
+        dots.forEach((d, i) => d.classList.toggle('active', i === activeSlide));
+        if (window.innerWidth <= 720) {
+          const offset = activeSlide * 240;
+          track.style.transform = 'translateX(-' + offset + 'px)';
+        } else {
+          track.style.transform = 'translateX(0px)';
+        }
+      }
+
+      dots.forEach((d) => {
+        d.addEventListener('click', () => {
+          setSlide(Number(d.getAttribute('data-slide')));
+        });
+      });
+
+      let startX = null;
+      area.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+      });
+      area.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 40) {
+          setSlide(dx < 0 ? activeSlide + 1 : activeSlide - 1);
+        }
+        startX = null;
+      });
+      window.addEventListener('resize', () => setSlide(activeSlide));
+
+      // Stage 5: Flip sticky notes
+      document.querySelectorAll('.sticky-note').forEach((note) => {
+        note.addEventListener('click', () => {
+          note.classList.toggle('flipped');
+        });
+      });
+
+      // Stage 6: Playlist Record Player + gentle Web Audio chime
+      const tracks = [
+        {
+          title: 'Dil Cheeze Tujhe Dedi',
+          sub: 'for the days you smiled at me',
+          art: 'https://meowpages.site/cdn/template-seeds/apology-site/mw-873629c53e1a.jpg',
+          notes: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63]
+        },
+        {
+          title: 'If The World Was Ending',
+          sub: 'I would still come over',
+          art: 'https://meowpages.site/cdn/template-seeds/apology-site/mw-f173407e2f23.jpg',
+          notes: [293.66, 349.23, 440.0, 523.25, 440.0, 349.23]
+        },
+        {
+          title: 'Dil Ka Jo Haal Hai',
+          sub: "everything I couldn't say",
+          art: 'https://meowpages.site/cdn/template-seeds/apology-site/meowpages-apology-site-photo-2.jpg',
+          notes: [246.94, 329.63, 392.0, 440.0, 392.0, 329.63]
+        }
+      ];
+
+      let activeTrack = 0;
+      let vinylPlaying = true;
+      let audioPlaying = false;
+      let muted = false;
+      let audioCtx = null;
+      let synthTimer = null;
+      let progressTimer = null;
+      let progressPct = 28;
+      let noteStep = 0;
+
+      const vinylDisc = document.getElementById('vinylDisc');
+      const vinylArt = document.getElementById('vinylArt');
+      const tonearm = document.getElementById('tonearm');
+      const trackTitle = document.getElementById('trackTitle');
+      const trackSub = document.getElementById('trackSub');
+      const progressFill = document.getElementById('progressFill');
+      const togglePlayBtn = document.getElementById('togglePlayBtn');
+      const toggleMuteBtn = document.getElementById('toggleMuteBtn');
+      const sleeveBtns = Array.from(document.querySelectorAll('.sleeve-btn'));
+
+      function playChimeNote(freq) {
+        if (muted) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.7);
+        } catch (err) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function startSynth() {
+        stopSynth();
+        audioPlaying = true;
+        synthTimer = setInterval(() => {
+          const seq = tracks[activeTrack].notes;
+          playChimeNote(seq[noteStep % seq.length]);
+          noteStep++;
+        }, 680);
+      }
+
+      function stopSynth() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        audioPlaying = false;
+      }
+
+      function pauseSynth() {
+        stopSynth();
+      }
+
+      function startProgress() {
+        if (progressTimer) clearInterval(progressTimer);
+        progressTimer = setInterval(() => {
+          if (!vinylPlaying) return;
+          progressPct = (progressPct + 0.7) % 100;
+          progressFill.style.width = progressPct.toFixed(1) + '%';
+        }, 300);
+      }
+      startProgress();
+
+      function selectTrack(idx, userTriggered) {
+        activeTrack = idx;
+        const t = tracks[idx];
+        trackTitle.textContent = t.title;
+        trackSub.textContent = t.sub;
+        vinylArt.src = t.art;
+        progressPct = 6;
+        progressFill.style.width = progressPct + '%';
+        vinylPlaying = true;
+        vinylDisc.classList.remove('paused');
+        tonearm.classList.remove('lifted');
+        togglePlayBtn.textContent = 'II';
+        sleeveBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        if (userTriggered) {
+          noteStep = 0;
+          startSynth();
+        }
+      }
+
+      sleeveBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          selectTrack(Number(b.getAttribute('data-track')), true);
+        });
+      });
+
+      togglePlayBtn.addEventListener('click', () => {
+        vinylPlaying = !vinylPlaying;
+        vinylDisc.classList.toggle('paused', !vinylPlaying);
+        tonearm.classList.toggle('lifted', !vinylPlaying);
+        togglePlayBtn.textContent = vinylPlaying ? 'II' : '▶';
+        if (vinylPlaying) {
+          startSynth();
+        } else {
+          stopSynth();
+        }
+      });
+
+      toggleMuteBtn.addEventListener('click', () => {
+        muted = !muted;
+        toggleMuteBtn.style.opacity = muted ? '0.45' : '1';
+      });
+
+      // Stage 7: Mend the Heart mini-game
+      const spawner = document.getElementById('heartsSpawner');
+      const mendCounter = document.getElementById('mendCounter');
+      const mendSubtitle = document.getElementById('mendSubtitle');
+      const mendDoneBtn = document.getElementById('mendDoneBtn');
+      const sadFace = document.getElementById('sadFace');
+      const happyFace = document.getElementById('happyFace');
+      const heartCrack = document.getElementById('heartCrack');
+      const stitches = Array.from({ length: 6 }, (_, i) => document.getElementById('stitch' + i));
+
+      function spawnFloatingHeart() {
+        if (currentStage !== 7 || caughtCount >= TARGET_HEARTS) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'floating-catch';
+        btn.setAttribute('aria-label', 'Catch it');
+        const leftPct = 8 + Math.random() * 82;
+        const dur = 4.2 + Math.random() * 2.4;
+        btn.style.left = leftPct + '%';
+        btn.style.animationDuration = dur + 's';
+
+        const isKitty = Math.random() < 0.22;
+        if (isKitty) {
+          const img = document.createElement('img');
+          img.src = 'https://meowpages.site/cdn/template-seeds/apology-site/mw-235416a713c6.gif';
+          img.alt = '';
+          btn.appendChild(img);
+        } else {
+          btn.innerHTML =
+            '<svg width="48" height="44" viewBox="0 0 48 44" aria-hidden="true">' +
+            '<path d="M24,40 C24,40 4,27 4,14 C4,7 9.5,2 16,2 C20,2 22.8,4.2 24,7 C25.2,4.2 28,2 32,2 C38.5,2 44,7 44,14 C44,27 24,40 24,40 Z" fill="' +
+            (Math.random() < 0.5 ? '#ff7b9c' : '#ffd75a') +
+            '" stroke="#ffffff" stroke-width="2.5"/></svg>';
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (caughtCount >= TARGET_HEARTS) return;
+          const rect = btn.getBoundingClientRect();
+          burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+          btn.remove();
+          caughtCount++;
+          updateHeartProgress();
+        });
+
+        spawner.appendChild(btn);
+        setTimeout(() => {
+          if (btn.parentNode) btn.remove();
+        }, dur * 1000 + 200);
+      }
+
+      function updateHeartProgress() {
+        mendCounter.textContent = caughtCount + ' / ' + TARGET_HEARTS;
+        const shownStitches = Math.min(6, Math.ceil((caughtCount / TARGET_HEARTS) * 6));
+        stitches.forEach((s, i) => {
+          s.classList.toggle('shown', i < shownStitches);
+        });
+
+        if (caughtCount >= TARGET_HEARTS) {
+          stopHeartSpawner();
+          spawner.innerHTML = '';
+          mendSubtitle.textContent = 'Good as new. Thank you for not giving up on it.';
+          sadFace.style.display = 'none';
+          happyFace.style.display = 'inline';
+          heartCrack.style.opacity = '0.25';
+          mendDoneBtn.style.display = 'inline-flex';
+          burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 42);
+        }
+      }
+
+      function startHeartSpawner() {
+        stopHeartSpawner();
+        if (caughtCount >= TARGET_HEARTS) return;
+        spawnFloatingHeart();
+        spawnFloatingHeart();
+        spawnerTimer = setInterval(spawnFloatingHeart, 850);
+      }
+
+      function stopHeartSpawner() {
+        if (spawnerTimer) {
+          clearInterval(spawnerTimer);
+          spawnerTimer = null;
+        }
+      }
+
+      // Stage 8: No button dodge + Yes celebration + Replay
+      const askState = document.getElementById('askState');
+      const yayState = document.getElementById('yayState');
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const noPhrases = [
+        'Are you sure?',
+        'Think once more?',
+        'Pretty please?',
+        'One more chance?',
+        'Okay fine... click Yes!'
+      ];
+      let noClicks = 0;
+
+      noBtn.addEventListener('click', () => {
+        noBtn.textContent = noPhrases[noClicks % noPhrases.length];
+        const dirX = noClicks % 2 === 0 ? 58 : -58;
+        const dirY = noClicks % 3 === 0 ? -18 : 18;
+        const rot = noClicks % 2 === 0 ? 8 : -8;
+        noBtn.style.transform = 'translate(' + dirX + 'px, ' + dirY + 'px) rotate(' + rot + 'deg)';
+        noClicks++;
+      });
+
+      yesBtn.addEventListener('click', () => {
+        askState.classList.add('hidden');
+        yayState.classList.remove('hidden');
+        burstConfetti(window.innerWidth / 2, window.innerHeight / 2 - 40, 56);
+        setTimeout(() => burstConfetti(window.innerWidth * 0.3, window.innerHeight * 0.4, 24), 260);
+        setTimeout(() => burstConfetti(window.innerWidth * 0.7, window.innerHeight * 0.4, 24), 420);
+      });
+
+      replayBtn.addEventListener('click', () => {
+        // Reset all interactive states cleanly
+        bowUntied = false;
+        bowBtn.classList.remove('untied');
+        envelopeBox.classList.remove('opened');
+        document.querySelectorAll('.sticky-note').forEach((n) => n.classList.remove('flipped'));
+        setSlide(0);
+        caughtCount = 0;
+        mendCounter.textContent = '0 / 10';
+        mendSubtitle.textContent = 'Catch the floating hearts. Every one sews a stitch.';
+        sadFace.style.display = 'inline';
+        happyFace.style.display = 'none';
+        heartCrack.style.opacity = '1';
+        stitches.forEach((s) => s.classList.remove('shown'));
+        mendDoneBtn.style.display = 'none';
+        spawner.innerHTML = '';
+        noClicks = 0;
+        noBtn.textContent = 'No';
+        noBtn.style.transform = '';
+        yayState.classList.add('hidden');
+        askState.classList.remove('hidden');
+        goToStage(1);
+      });
+    })();
+  </script>
+
+<div id="kittyOverlay" style="display:none;position:fixed;inset:auto 12px 12px 12px;z-index:9999;
+background:rgba(255,255,255,.96);border:3px solid #221d35;border-radius:20px;padding:16px;
+font-family:sans-serif;color:#221d35;box-shadow:6px 6px 0 #221d35;max-width:520px;margin:0 auto">
+<button onclick="document.getElementById('kittyOverlay').style.display='none'"
+style="float:right;border:0;background:none;font-size:20px;cursor:pointer">✕</button>
+<b id="koName"></b><p id="koLetter" style="white-space:pre-wrap"></p>
+<div id="koPhotos" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<script>
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.kitty)return;
+var v=d.values||{},photos=d.photos||{};
+if(v.recipientName)document.getElementById('koName').textContent='For '+v.recipientName+' 💗';
+if(v.letterBody)document.getElementById('koLetter').textContent=v.letterBody;
+var box=document.getElementById('koPhotos');box.innerHTML='';
+[1,2,3].forEach(function(n){if(photos[n]){var im=document.createElement('img');
+im.src=photos[n];im.style.cssText='width:30%;border-radius:12px;object-fit:cover';box.appendChild(im);}});
+if(v.recipientName||v.letterBody||photos[1])
+document.getElementById('kittyOverlay').style.display='block';});
+</script>
+
+<style>body{font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}</style>
+<script>
+document.querySelectorAll('img').forEach(function(im){
+  function fail(){var d=document.createElement('div');
+    d.textContent='🥺💗';d.style.cssText='display:flex;align-items:center;justify-content:center;'+
+    'font-size:64px;background:linear-gradient(160deg,#fbcfe8,#d8cff5);border-radius:16px;'+
+    'width:'+(im.clientWidth||220)+'px;height:'+(im.clientHeight||220)+'px;max-width:100%';
+    im.replaceWith(d);}
+  im.addEventListener('error',fail);
+  if(im.complete&&im.naturalWidth===0)fail();
+});
+</script>
+</body>
+</html>
