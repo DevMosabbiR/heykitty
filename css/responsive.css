@@ -331,3 +331,11 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
   .hero-app-art,.balloons{display:none}
 }
 @media (max-width:420px){.footer-grid{grid-template-columns:1fr 1fr}}
+/* search/sort height lock — iOS Safari flex bug fix */
+.gallery-tools .search-input,.gallery-tools .sort-select{
+  height:52px!important;min-height:52px!important;max-height:52px!important;
+  flex:0 0 auto!important;padding-top:0!important;padding-bottom:0!important}
+@media (max-width:640px){
+  .gallery-tools{flex-direction:column!important;align-items:stretch!important}
+  .gallery-tools .search-input,.gallery-tools .sort-select{width:100%!important}
+}
