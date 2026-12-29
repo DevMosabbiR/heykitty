@@ -7,7 +7,7 @@ registerTemplate({
   gradient: ["#f9a8d4", "#a855f7"],
   accent: "#ec4899",
   badges: ["new"],
-  photoCount: 3,
+  photoCount: 11,
   music: false,
   lock: false,
   countdown: false,
