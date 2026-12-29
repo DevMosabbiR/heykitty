@@ -253,3 +253,7 @@ body.standalone #app,body.standalone main{padding:0!important;margin:0!important
 .recipient-brand{position:fixed;left:0;right:0;bottom:0;z-index:19;
   padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));
   background:linear-gradient(transparent,rgba(255,247,250,.92) 45%)}
+/* Continue button never overlaps template buttons */
+.recipient-standalone .scene-btn{left:auto;right:1rem;transform:none;
+  top:calc(1rem + env(safe-area-inset-top));bottom:auto;padding:.6rem 1.1rem;font-size:.92rem}
+.recipient-standalone .scene-nav{display:none}

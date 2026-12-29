@@ -63,6 +63,10 @@ registerTemplate({
   ],
   customRender: function (el, v, ctx) {
     el.innerHTML = '<iframe src="snow-globe.html" title="Kitty Snow Globe" ' +
-      'style="width:100%;height:min(640px,82dvh);border:0;border-radius:24px;display:block"></iframe>';
+      'style="width:100%;height:100%;border:0;display:block"></iframe>';
+    var f = el.querySelector("iframe");
+    f.addEventListener("load", function () {
+      f.contentWindow.postMessage({ kitty: true, values: v, photos: (ctx && ctx.photos) || {} }, "*");
+    });
   }
 });

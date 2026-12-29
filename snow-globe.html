@@ -6386,5 +6386,30 @@ setTimeout(function () {
   frame();
 }, 0);
 </script>
+
+<script>
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.kitty)return;
+var v=d.values||{},photos=d.photos||{};
+var old=document.getElementById('kitty-snow-overlay');if(old)old.remove();
+var box=document.createElement('div');box.id='kitty-snow-overlay';
+box.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4.6rem;z-index:50;'+
+'width:min(420px,92vw);background:rgba(255,255,255,.94);border-radius:22px;padding:1rem 1.1rem;'+
+'box-shadow:0 18px 44px rgba(0,0,0,.3);font-family:Poppins,sans-serif;text-align:center;color:#312e81';
+var h=document.createElement('div');h.style.cssText='font-weight:800;font-size:1.05rem';
+h.textContent=(v.title||'Happy Birthday')+' '+(v.recipientName||'');
+box.appendChild(h);
+if(v.letterBody){var t=document.createElement('p');
+t.style.cssText='margin:.5rem 0;font-size:.92rem;line-height:1.55';t.textContent=v.letterBody;box.appendChild(t);}
+var imgs=[1,2,3].map(function(n){return photos[n]}).filter(Boolean);
+if(imgs.length){var row=document.createElement('div');
+row.style.cssText='display:flex;gap:.5rem;justify-content:center;margin-top:.6rem';
+imgs.forEach(function(src){var im=document.createElement('img');im.src=src;
+im.style.cssText='width:30%;height:84px;object-fit:cover;border-radius:14px';row.appendChild(im);});
+box.appendChild(row);}
+var btn=document.createElement('button');btn.textContent='✕';
+btn.style.cssText='position:absolute;top:.4rem;right:.6rem;border:0;background:none;font-size:1rem;cursor:pointer';
+btn.onclick=function(){box.remove()};box.appendChild(btn);
+document.body.appendChild(box);});
+</script>
 </body>
 </html>
