@@ -231,3 +231,12 @@
   .phone-scene{border-radius:0;min-height:100dvh}
   .custom-scene iframe{height:100dvh!important;border-radius:0!important}
 }
+/* ★ Standalone recipient landing page: only template + branding */
+body.standalone .site-header,body.standalone .site-footer,
+body.standalone .announce-bar{display:none!important}
+body.standalone{background:#fff7fa}
+.recipient-standalone{padding:0;margin:0}
+.recipient-standalone .phone-scene{border-radius:0;min-height:100dvh}
+.recipient-brand{text-align:center;padding:.9rem 1rem 1.2rem;margin:0;
+  font-size:.88rem;font-weight:700;color:#9d7b8f}
+.recipient-brand a{color:#db2777;text-decoration:none}

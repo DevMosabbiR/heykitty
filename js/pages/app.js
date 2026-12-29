@@ -632,11 +632,10 @@
       return;
     }
     app.innerHTML =
-      '<section class="section center recipient">' +
-      '<p class="eyebrow">Someone made this for you 💌</p>' +
-      '<div class="phone-frame"><div class="phone-notch"></div><div id="recipientMount"></div></div>' +
-      '<p class="muted small">Made with <a href="#/">' + esc(SITE_CONFIG.name) +
-      "</a> — make one back?</p></section>";
+      '<section class="recipient-standalone">' +
+      '<div id="recipientMount"></div>' +
+      '<p class="recipient-brand">🐱 Made with <a href="#/">' + esc(SITE_CONFIG.name) +
+      "</a> · heykitty.site</p></section>";
     var mount = document.getElementById("recipientMount");
     var opts = { recipient: true,
       pageId: page && page.id, ownerId: page && page.owner_id };
@@ -1608,6 +1607,8 @@
     if (hash === "#templates-gallery") { homePage(); return; }
     var parts = hash.replace(/^#\/?/, "").split("/");
     var page = parts[0] || "";
+    document.body.classList.toggle("standalone",
+      ["g", "t", "bouquet", "tree-view"].indexOf(page) >= 0);
     window.scrollTo(0, 0);
     if (page === "") homePage();
     else if (page === "templates") templatesPage();
