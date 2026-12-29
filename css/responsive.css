@@ -1,0 +1,229 @@
+/* ============================================================
+   KittyLove — css/responsive.css
+   সব media query (ছোট phone 360px সহ)। এই ফাইলটা সবার শেষে load হয়।
+   (index.html-এ load order: base → cards → home → template → app → responsive)
+   ============================================================ */
+/* responsive */
+@media (max-width:900px){
+  .editor-grid,.flowers-grid{grid-template-columns:1fr}
+  .editor-preview,.bouquet-preview{position:static}
+  .detail-grid{grid-template-columns:1fr;text-align:center}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .phone-scene{height:560px}
+}
+@media (max-width:560px){
+  .main-nav{gap:.7rem;font-size:.92rem}
+  .site-header{flex-direction:column;align-items:flex-start}
+  .share-link-box{flex-direction:column}
+  .tree-body{font-size:9.5rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+
+
+/* ছোট phone (360px) — কিছুই যেন ভেঙে না যায় */
+@media (max-width:420px){
+  .section{padding:1.6rem .9rem}
+  .banner{padding:1.5rem 1.1rem;margin:1.2rem .9rem}
+  .tpl-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+  .plan-card,.account-card{padding:1.4rem 1.1rem}
+  .bkash-number{font-size:1.3rem}
+  .card-phone{width:132px;height:238px}
+  .detail-mock .card-phone{width:min(230px,80vw);height:auto;aspect-ratio:230/410}
+  .search-input{min-width:0;flex:1 1 160px}
+  .sort-select{flex:1 1 130px;min-width:0}
+}
+@media (max-width:768px){
+  .plan-grid{grid-template-columns:1fr;max-width:460px}
+  .data-table{min-width:560px}
+}
+
+/* ============================================================
+   ★ তোমার নিজের custom template-এর CSS এখানে যোগ করো ★
+   (এই ফাইলটা সবার শেষে load হয়, তাই তোমার CSS আগের
+   সব নিয়মের উপর কাজ করবে)
+   উদাহরণ:
+   .my-scene { background: gold; border-radius: 20px; }
+   ============================================================ */
+
+/* MEOW-STYLE LOOK — motion safety + ছোট screen */
+@media (prefers-reduced-motion:reduce){
+  .sticker,.bounce,.balloon,.gift-box{animation:none!important}
+  html{scroll-behavior:auto}
+  .btn,.tpl-card,.category-card,.card-phone{transition:none}
+}
+@media (max-width:560px){
+  .hero{padding:2.6rem 1rem 2rem}
+  .sticker{width:44px;height:44px;font-size:1.3rem}
+  .sticker.s5,.sticker.s6{display:none}
+  .category-grid{grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr))}
+}
+
+/* Element mirror — phone proportion */
+@media(max-width:640px){
+  .season-promo{margin:.7rem .8rem 0;align-items:flex-start}
+  .season-promo-cta{display:none}
+  .hero{padding:2.2rem .9rem 1.6rem}
+  .hero h1{font-size:clamp(2.35rem,11vw,3.2rem)}
+  .hero-app-card{align-items:flex-start}
+  .hero-app-card>span:last-child{display:none}
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .category-card{min-height:118px;padding:.9rem .35rem;border-radius:20px}
+  .category-card span{font-size:2rem}
+  .category-card strong{font-size:.92rem}
+  .category-card small{font-size:.72rem}
+  .steps-grid{grid-template-columns:1fr}
+  .step-card{min-height:0}
+  .tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .tpl-card{border-radius:22px}
+  .tpl-thumb{padding:.8rem .45rem .4rem}
+  .card-phone{width:min(118px,100%)}
+  .tpl-card-body{padding:.75rem}
+  .tpl-card-body h3{font-size:1rem}
+  .tpl-actions{flex-direction:column}
+  .tpl-actions .btn{padding:.48rem .35rem}
+  .app-card{padding:1rem;border-radius:24px}
+  .app-card-art{font-size:2.7rem}
+  .app-card-copy strong{font-size:1.2rem}
+  .gallery-tools{flex-direction:column;align-items:stretch}
+  .search-input,.sort-select{width:100%}
+}
+@media(max-width:380px){
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tpl-grid{grid-template-columns:1fr}
+  .card-phone{width:min(150px,100%)}
+}
+
+/* ============================================================
+   ★ FULL MOBILE RESPONSIVE PASS (2026-12-29)
+   সব card / element / box / button — সব device-এ smooth।
+   এই block সবার শেষে, তাই আগের নিয়মের উপর কাজ করে।
+   ============================================================ */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video,iframe{max-width:100%}
+.btn,.chip,.share-soft-btn,.share-open-btn,button,a{-webkit-tap-highlight-color:transparent}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+input,select,textarea{font-size:16px} /* iPhone-এ auto-zoom বন্ধ */
+
+/* tablet */
+@media (max-width:900px){
+  .share-final-grid{grid-template-columns:1fr}
+  .share-qr-panel{max-width:420px;margin:0 auto;width:100%}
+  .guide-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+  .my-pages-grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+  .editor-grid{grid-template-columns:1fr}
+}
+/* phone */
+@media (max-width:640px){
+  .section{padding:1.6rem 1rem}
+  h1{font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.12}
+  h2{font-size:clamp(1.45rem,6.5vw,2rem)}
+  .site-header{padding:.7rem 1rem;gap:.5rem}
+  .main-nav{display:flex;flex-wrap:wrap;gap:.45rem .8rem;row-gap:.35rem}
+  .main-nav a,.main-nav button{padding:.35rem 0;min-height:36px;display:inline-flex;align-items:center}
+  .hero-cta,.center-actions,.detail-actions,.modal-actions{flex-direction:column;align-items:stretch}
+  .hero-cta .btn,.center-actions .btn,.detail-actions .btn,.modal-actions .btn{width:100%}
+  .hero-badges{justify-content:center}
+  .share-actions{gap:.55rem}
+  .share-actions .btn{flex:1 1 calc(50% - .55rem);min-width:0;padding:.7rem .4rem}
+  .share-big-row{flex-direction:column}
+  .share-big-row .btn,.share-big-row .share-soft-btn{min-width:0;width:100%}
+  .share-extra-card{gap:.7rem;padding:.85rem}
+  .share-extra-cta{padding:.45rem .8rem}
+  .share-link-pill{padding:.45rem .45rem .45rem .8rem}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .steps-grid,.guide-grid,.plan-grid,.app-duo{grid-template-columns:1fr}
+  .carousel{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .carousel-card{scroll-snap-align:start;flex:none}
+  .photo-grid{grid-template-columns:1fr 1fr;gap:.55rem}
+  .flower-picker{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+  .countdown-grid{gap:.45rem}
+  .cd-box{min-width:62px;padding:.55rem .35rem}
+  .keypad{grid-template-columns:repeat(3,minmax(0,72px));justify-content:center}
+  .phone-frame{width:min(380px,96vw)}
+  .phone-scene{height:min(600px,78vh)}
+  .modal{padding:1.25rem 1rem;border-radius:22px;max-height:92dvh;overflow-y:auto}
+  .qr-box{min-height:0;padding:10px}
+  .editor-create-bar{padding-bottom:calc(.6rem + env(safe-area-inset-bottom))}
+  .editor-create-bar .btn{width:100%}
+  .grant-form{flex-direction:column;align-items:stretch}
+  .grant-form .text-input,.grant-form select,.grant-form .btn{width:100%}
+  .admin-actions{gap:.4rem}
+  .admin-actions .btn{flex:1 1 auto}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.4rem}
+  .social-row{justify-content:center}
+  .site-footer .social-row{justify-content:flex-start}
+  .tl-toast{width:calc(100vw - 2rem);text-align:center}
+  .bkash-box,.pay-card,.auth-card,.form-card,.account-card,.plan-card{padding:1.25rem 1rem}
+  .tab-row,.chip-row{flex-wrap:wrap}
+  .wish-tree{max-width:94vw}
+  .tree-body{font-size:clamp(7rem,38vw,10rem)}
+}
+/* ছোট phone */
+@media (max-width:420px){
+  .section{padding:1.3rem .85rem}
+  .share-actions .btn{flex-basis:100%}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tpl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .share-extra-card{flex-wrap:wrap}
+  .share-extra-cta{width:100%;text-align:center}
+  .cd-box{min-width:54px}
+  .modal-backdrop{padding:.6rem}
+}
+@media (max-width:340px){
+  .tpl-grid,.category-grid,.stats-grid,.photo-grid{grid-template-columns:1fr}
+  .share-link-pill{flex-direction:column;align-items:stretch;text-align:center}
+  .share-link-pill span{white-space:normal;word-break:break-all}
+}
+
+/* ============================================================
+   ★ FINAL POLISH PASS (2026-12-29) — Dev-এর phone screenshot ধরে
+   Search/sort box-এর বাড়তি height, dark-mode-এ রঙ উল্টে যাওয়া,
+   আর সব box-এর padding/spacing এক মাপে আনা।
+   ============================================================ */
+:root{color-scheme:only light}
+body{background-color:#fff7fa;color:var(--ink)}
+input,select,textarea{background-color:#fff;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
+
+/* search + sort: সব device-এ ঠিক 52px height, বাড়তি padding নেই */
+.gallery-tools{align-items:center}
+.search-input,.sort-select{height:52px;min-height:52px;max-height:52px;
+  padding:0 1.1rem;line-height:52px;border-radius:999px;font-size:16px}
+.search-input{flex:1 1 220px;min-width:0}
+.sort-select{flex:0 1 190px;min-width:0}
+.chip{min-height:40px;padding:.5rem .95rem;font-size:.93rem;line-height:1.25;
+  display:inline-flex;align-items:center;gap:.35rem}
+
+/* column layout-এ flex:1 যেন height বাড়িয়ে না দেয় */
+@media (max-width:640px){
+  .gallery-tools{flex-direction:column;align-items:stretch;gap:.65rem}
+  .search-input,.sort-select{flex:none;width:100%;height:52px}
+  .share-link-box{flex-direction:column}
+  .share-link-box input{flex:none;width:100%;height:52px}
+  .modal-actions{flex-direction:column}
+  .modal-actions .btn{flex:none;width:100%}
+  .grant-form .text-input{flex:none}
+  .text-input{height:52px;padding:0 1rem}
+  textarea.text-input{height:auto;min-height:110px;padding:.85rem 1rem;line-height:1.5}
+  select.text-input{height:52px}
+  .btn{padding:.72rem 1.15rem;font-size:.98rem}
+  .btn-big{padding:.85rem 1.4rem;font-size:1.02rem}
+  /* card padding এক মাপে */
+  .tpl-card-body{padding:.85rem}
+  .category-card{padding:1rem .5rem}
+  .step-card,.guide-card,.plan-card,.account-card,.form-card,
+  .pay-card,.auth-card,.app-card,.faq,.banner,.cta-banner{padding:1.25rem 1.05rem}
+  .stats-grid div{padding:1rem .6rem}
+  .share-extra-card{padding:.9rem}
+  .share-qr-panel{padding:1rem}
+  .section{padding:1.5rem 1rem}
+  .hero{padding:2.2rem 1rem 1.7rem}
+  h1{margin:.25em 0 .35em}
+  h2{margin:1em 0 .35em}
+  .lead{font-size:1.05rem}
+}

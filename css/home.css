@@ -1,0 +1,138 @@
+/* ============================================================
+   KittyLove — css/home.css
+   Homepage: hero, section, banner, carousel, gallery layout, detail page।
+   (Card-এর design css/cards.css-এ)
+   (index.html-এ load order: base → cards → home → template → app → responsive)
+   ============================================================ */
+/* hero */
+.hero{text-align:center;padding:3.5rem 1.2rem 2rem;max-width:860px;margin:0 auto}
+.live-line{color:var(--pink-dark);font-weight:700}
+.hero-sub{font-size:1.2rem;color:var(--muted)}
+.hero-perfect{font-size:1.05rem}
+.hero-badges{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0}
+.hero-badges span{background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:.35rem 1rem;font-weight:600;font-size:.92rem}
+
+/* categories / steps / banners */
+.category-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-top:1.4rem}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.4rem}
+.banner{max-width:1120px;margin:2rem auto;padding:2.2rem;border-radius:28px;
+  display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.flowers-banner{background:linear-gradient(120deg,#dcfce7,#ffe4ec)}
+.cta-banner{background:linear-gradient(120deg,#ffe4ec,#ede9fe);flex-direction:column;
+  text-align:center;justify-content:center}
+.most-made{padding-left:1.4rem}
+.most-made li{padding:.45rem 0;border-bottom:1px dashed var(--line);
+  display:flex;justify-content:space-between;gap:1rem}
+.most-made span{color:var(--muted)}
+
+/* carousel */
+.carousel{display:flex;gap:1rem;overflow-x:auto;padding:1rem .2rem 1.4rem;
+  scroll-snap-type:x mandatory}
+
+/* template cards + gallery */
+.gallery-tools{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+.search-input{flex:1;min-width:220px;padding:.75rem 1.1rem;border:2px solid var(--line);
+  border-radius:999px;font:inherit;background:#fff}
+.search-input:focus{outline:none;border-color:var(--pink)}
+.sort-select{padding:.75rem 1rem;border:2px solid var(--line);border-radius:999px;
+  font:inherit;background:#fff;font-weight:600}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:1.3rem;margin:1.4rem 0}
+
+/* detail */
+.breadcrumb{color:var(--muted)}
+.detail-grid{display:grid;grid-template-columns:280px 1fr;gap:2.5rem;align-items:center;margin:1.5rem 0}
+.detail-mock .card-phone{width:230px;height:410px}
+.detail-mock .card-phone-emoji{font-size:4.5rem}
+.detail-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0}
+.center-actions{justify-content:center}
+.check-list{list-style:none;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}
+.sample-words{background:#fff;border-left:5px solid var(--pink);border-radius:14px;
+  padding:1.2rem 1.4rem;font-size:1.05rem;box-shadow:var(--shadow)}
+.how-list li{margin:.6rem 0}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+
+/* ============================================================
+   MEOW-STYLE LOOK — hero, feeling tiles, cards, gallery
+   ============================================================ */
+.hero{position:relative;overflow:hidden;max-width:900px;text-align:center;
+  padding:3.4rem 1.4rem 2.4rem;margin:0 auto}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.1rem)}
+.live-line{display:inline-block;background:#fff;border:2px solid #fbcfe8;
+  border-radius:999px;padding:.35rem 1.1rem;color:var(--pink-dark);
+  font-weight:800;box-shadow:0 4px 0 rgba(236,72,153,.18)}
+.hero-sub{max-width:620px;margin:.7rem auto;font-size:1.18rem;color:#6d5a73}
+.hero-perfect{font-family:var(--display);font-size:1.08rem}
+.hero-perfect strong{color:var(--pink-dark)}
+.hero-badges span{background:#fff;border:2px solid #fbcfe8;color:#7c4a63;
+  font-weight:800;box-shadow:0 3px 0 rgba(236,72,153,.16)}
+.hero-badges span:nth-child(odd){transform:rotate(-1.4deg)}
+.hero-badges span:nth-child(even){transform:rotate(1.4deg)}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}
+.sticker{position:absolute;z-index:1;pointer-events:none;width:58px;height:58px;
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;
+  background:#fff;border:2.5px solid #fff;border-radius:50%;
+  box-shadow:0 10px 24px rgba(219,39,119,.22);animation:stickerFloat 5s ease-in-out infinite}
+.sticker.s1{top:7%;left:4%;transform:rotate(-10deg)}
+.sticker.s2{top:12%;right:5%;animation-delay:.8s}
+.sticker.s3{bottom:16%;left:7%;animation-delay:1.6s}
+.sticker.s4{bottom:10%;right:8%;animation-delay:.4s}
+.sticker.s5{top:46%;left:1.5%;width:46px;height:46px;font-size:1.3rem;animation-delay:2.2s}
+.sticker.s6{top:52%;right:2%;width:46px;height:46px;font-size:1.3rem;animation-delay:1.2s}
+@keyframes stickerFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.category-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.95rem}
+.banner{border:2px solid #fbcfe8;border-radius:34px;
+  box-shadow:0 8px 0 rgba(219,39,119,.10),0 22px 44px rgba(219,39,119,.14)}
+.flowers-banner{background:linear-gradient(120deg,#dcfce7,#ffe4ef 70%)}
+.flowers-banner h2 em,.cta-banner h2 em{color:#fde68a}
+.cta-banner{background:linear-gradient(135deg,#ff5d8f,#ec4899 50%,#a855f7);
+  color:#fff;border-color:transparent}
+.cta-banner h2{color:#fff}
+.cta-banner .eyebrow{color:#ffe4ef}
+.cta-banner .eyebrow::before{color:#fde68a}
+.cta-banner .btn-primary{background:#fff;color:var(--pink-dark);
+  box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.cta-banner .hero-badges span{border-color:transparent}
+.most-made li{border-bottom:2px dashed #fbcfe8;font-weight:700}
+.carousel{scrollbar-width:thin;scrollbar-color:#f9a8d4 transparent}
+.tpl-grid{grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:1.15rem}
+.sample-words{background:#fff;border:2px solid #fbcfe8;border-left:6px solid var(--pink);
+  border-radius:20px;font-weight:700}
+.search-input,.sort-select{border:2px solid #fbcfe8}
+
+/* ============================================================
+   ELEMENT-BY-ELEMENT MIRROR LAYER
+   Reference homepage-এর section order/proportion অনুসরণ করে
+   KittyLove-এর নিজের brand/copy দিয়ে সাজানো।
+   ============================================================ */
+.section{max-width:1180px;padding:2.6rem 1.25rem}
+.section>h2{margin-top:0}
+.hero{max-width:980px;padding:3rem 1.25rem 2.2rem}
+.hero h1{font-size:clamp(2.7rem,6.8vw,4.65rem);line-height:1.02;margin:.55rem 0}
+.hero-sub{font-size:1.22rem;max-width:680px}
+.hero-app-art{font-size:3rem;line-height:1}
+.category-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem}
+.app-duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-top:1rem;padding-bottom:1rem}
+.steps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.05rem}
+.gallery-tools{align-items:center}
+.search-input{min-height:52px}.sort-select{min-height:52px}
+.chip-row{gap:.45rem}.chip{padding:.42rem .85rem}
+.banner{max-width:1180px}
+.browse-all{padding-top:1.4rem}
+.browse-group{padding:1rem 0;border-top:2px dashed #fbcfe8}
+.browse-group h3{margin:.2rem 0 .65rem;font-size:1.2rem}
+.browse-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.browse-links a{background:#fff;border:2px solid #fbcfe8;border-radius:999px;
+  padding:.42rem .85rem;font-weight:800;color:var(--ink)}
+.browse-links a:hover{border-color:var(--pink);text-decoration:none}
+.detail-grid{grid-template-columns:300px minmax(0,1fr)}
+@media(max-width:900px){
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tpl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app-duo{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

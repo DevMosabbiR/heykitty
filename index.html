@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KittyLove — Tiny surprise websites for someone you love</title>
+  <meta name="description" content="Pick a cute template, add your words and photos, and get a tiny surprise website link to send on WhatsApp or Instagram.">
+  <meta name="theme-color" content="#ec4899">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow">
+  <!--
+    ============================================================
+    KittyLove — template website + Supabase backend
+    ------------------------------------------------------------
+    VS Code-এ এই folder খুলে Live Server দিয়ে চালাও।
+    কোন ফাইলে কী আছে: docs/PROJECT-STRUCTURE-BANGLA.md
+    Supabase চালু করতে: js/config/supabase-config.js + SETUP-BANGLA.md
+    ★ কোথায় কী আছে (এক নজরে):
+      নাম / bKash / WhatsApp / email / social → js/config/site-config.js
+      Category তালিকা                        → js/config/categories.js
+      সাইটের সব লেখা (hero, FAQ…)            → js/config/site-text.js
+      Template (category অনুযায়ী ফোল্ডারে)    → js/templates/<category>/
+      নতুন template paste করতে               → js/templates/custom-templates.js
+      সব card-এর design                      → css/cards.css
+    Live/deploy করতে: DEPLOY-BANGLA.md
+    ============================================================
+  -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Chunky rounded font (offline হলে system font-এ fallback হবে) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+
+  <!-- ===== CSS ফাইলগুলো (এই order-এই load হবে, বদলিয়ো না) ===== -->
+  <link rel="stylesheet" href="css/base.css">       <!-- রঙ, header/footer, button, containment -->
+  <link rel="stylesheet" href="css/cards.css">      <!-- ★ সব card-এর design -->
+  <link rel="stylesheet" href="css/home.css">       <!-- homepage hero/section/gallery -->
+  <link rel="stylesheet" href="css/template.css">   <!-- template-এর phone scene, lock, social icon -->
+  <link rel="stylesheet" href="css/app.css">        <!-- editor, share, pricing, admin -->
+  <link rel="stylesheet" href="css/responsive.css"> <!-- ছোট screen-এর নিয়ম (সবার শেষে) -->
+</head>
+<body>
+  <div class="announce-bar" id="announceBar">✨ New templates just added — go peek!</div>
+  <header class="site-header" id="siteHeader"></header>
+  <main id="app"></main>
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- Supabase + QR library (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- ===== ১. Config: settings, category, সাইটের লেখা, backend key ===== -->
+  <script src="js/config/supabase-config.js"></script> <!-- backend key -->
+  <script src="js/config/site-config.js"></script>     <!-- নাম, bKash, WhatsApp, email, social -->
+  <script src="js/config/categories.js"></script>      <!-- ★ category তালিকা -->
+  <script src="js/config/site-text.js"></script>       <!-- ★ সাইটের সব লেখা -->
+
+  <!-- ===== ২. Template ফাইলগুলো (category অনুযায়ী ফোল্ডারে) =====
+       ★ নতুন template ফাইল বানালে ঠিক এখানে এক লাইন যোগ করো ★
+       যেমন: <script src="js/templates/love/my-new-template.js"></script> -->
+  <script src="js/templates/registry.js"></script>
+  <script src="js/templates/birthday/kitty-birthday-cake.js"></script>
+  <script src="js/templates/birthday/kitty-snow-globe.js"></script>
+  <script src="js/templates/love/kitty-love-letter.js"></script>
+  <script src="js/templates/love/kitty-love-promise.js"></script>
+  <script src="js/templates/wedding/kitty-wedding-invite.js"></script>
+  <script src="js/templates/eid/kitty-eid-greetings.js"></script>
+  <script src="js/templates/islamic-mahfil/kitty-islamic-mahfil.js"></script>
+  <script src="js/templates/tour/kitty-tour-trip.js"></script>
+  <script src="js/templates/custom-templates.js"></script>
+
+  <!-- ===== ৩. Core engine (backend, share, template scene, editor) ===== -->
+  <script src="js/core/backend.js"></script>
+  <script src="js/core/share.js"></script>
+  <script src="js/core/template-engine.js"></script>
+  <script src="js/core/editor.js"></script>
+
+  <!-- ===== ৪. সব page + routing ===== -->
+  <script src="js/pages/app.js"></script>
+</body>
+</html>
