@@ -374,3 +374,55 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
     justify-content:center;text-align:center}
   .admin-actions select{appearance:auto}
 }
+
+/* ★ HUMAN MOBILE POLISH v5 (2026-12-29) — consistent spacing, calm buttons/cards */
+@media (max-width:640px){
+  :root{--m-pad:20px;--m-gap:14px;--m-radius:22px}
+  body{-webkit-tap-highlight-color:transparent}
+  .section{padding:28px 16px}
+  .section h1{font-size:1.7rem;line-height:1.2;letter-spacing:-.02em}
+  .section h2{font-size:1.35rem;line-height:1.25;letter-spacing:-.01em}
+  p{line-height:1.6}
+  /* Buttons: one calm size everywhere */
+  .btn{min-height:48px;padding:0 20px;border-radius:999px;font-size:.95rem;
+    font-weight:700;line-height:1;display:inline-flex;align-items:center;
+    justify-content:center;gap:8px;box-shadow:none;transition:transform .15s ease,opacity .15s ease}
+  .btn:active{transform:scale(.98);opacity:.92}
+  .btn-primary{box-shadow:0 8px 20px rgba(219,39,119,.25)}
+  .btn-small,.admin-actions .btn{min-height:42px;padding:0 14px;font-size:.86rem}
+  .chip,.filter-chip,.category-chip{min-height:40px;padding:0 16px;border-radius:999px;
+    font-size:.88rem;font-weight:600;display:inline-flex;align-items:center}
+  /* Cards: same padding + radius + soft shadow */
+  .tpl-card,.category-card,.step-card,.guide-card,.plan-card,.account-card,
+  .form-card,.pay-card,.auth-card,.app-card,.my-page-card,.mail-card,
+  .bouquet-card,.share-extra-card,.editor-section,.modal{
+    border-radius:var(--m-radius);box-shadow:0 6px 24px rgba(190,24,93,.08)}
+  .step-card,.guide-card,.plan-card,.account-card,.form-card,.pay-card,
+  .auth-card,.app-card,.editor-section{padding:var(--m-pad)}
+  .tpl-card-body{padding:16px 18px 18px}
+  .tpl-card-body h3{margin:0 0 4px}
+  .tpl-meta{margin:0 0 14px;color:#8a6d7b}
+  .tpl-actions{gap:10px}
+  .tpl-actions .btn{height:46px;min-height:46px}
+  .category-grid,.guide-grid,.my-pages-grid,.flowers-grid{gap:var(--m-gap)}
+  .category-card{padding:18px 10px}
+  .stats-grid{gap:var(--m-gap)}
+  .stats-grid div{padding:16px 8px;border-radius:18px}
+  /* Inputs match buttons */
+  .text-input,.search-input,.sort-select,select.text-input{
+    min-height:50px;border-radius:14px;padding:0 16px;font-size:16px}
+  textarea.text-input{padding:14px 16px;border-radius:14px}
+  .field-label{margin:16px 0 6px;font-size:.9rem}
+  /* Hero + banners breathing room */
+  .hero{padding:36px 20px 28px}
+  .banner,.cta-banner,.flowers-banner{padding:24px 20px;border-radius:var(--m-radius)}
+  .empty-state{padding:32px 20px}
+  .modal{padding:24px 20px}
+  .site-footer{padding:36px 20px 28px}
+  .header-inner,.site-header{padding-left:16px;padding-right:16px}
+  .nav-link,.header-nav a{min-height:42px;display:inline-flex;align-items:center;padding:0 10px}
+  .social-icon{width:44px;height:44px}
+  .share-final-main,.share-qr-panel{padding:22px 18px;border-radius:var(--m-radius)}
+  .data-table tr{padding:16px 18px;border-radius:20px;margin-bottom:14px}
+  .admin-actions{gap:8px;margin-top:6px}
+}
