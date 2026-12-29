@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day One Bestie</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Baloo 2',sans-serif;color:#1b1230;overflow:hidden;
+min-height:100dvh;transition:background .6s}
+body:before{content:'♡ ✦ ☺ ⚡ ✈ ∿ ✚ ◎ ✿ △ ♡ ✦ ☺ ⚡ ✈ ∿ ✚ ◎ ✿ △';
+position:fixed;inset:0;font-size:2rem;line-height:2.6;letter-spacing:1.2rem;
+color:rgba(27,18,48,.07);pointer-events:none;word-break:break-all}
+main{position:relative;z-index:2;min-height:100dvh;display:flex;align-items:center;
+justify-content:center;padding:1.3rem;text-align:center}
+.step{display:none;width:min(560px,100%);animation:pop .55s ease}
+.step.active{display:block}@keyframes pop{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.pill{display:inline-block;background:#fff7e8;border:3px solid #1b1230;border-radius:999px;
+padding:.25rem 1rem;font-family:'Patrick Hand',cursive;transform:rotate(-2deg);
+box-shadow:4px 4px 0 #1b1230;margin-bottom:.8rem}
+h1,h2{margin:.2rem 0 .6rem;line-height:1.12;font-size:clamp(2rem,9vw,3.2rem);text-transform:lowercase}
+.hand{font-family:'Patrick Hand',cursive;font-size:1.15rem}
+.btn{border:3px solid #1b1230;cursor:pointer;font:inherit;font-weight:800;font-size:1.05rem;
+padding:.85rem 1.9rem;border-radius:999px;background:#d9f99d;color:#1b1230;
+box-shadow:5px 5px 0 #1b1230;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #1b1230}
+.btn.pink{background:#ff8fba}.btn.white{background:#fff}
+.sign{font-family:'Patrick Hand',cursive;margin-top:.7rem;opacity:.85}
+.sticker{position:absolute;font-size:2.6rem;animation:bob 2.2s ease-in-out infinite;z-index:3;
+filter:drop-shadow(2px 3px 0 rgba(27,18,48,.25))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.wrap{position:relative}
+/* envelope */
+.env{width:min(380px,88vw);height:250px;margin:1.6rem auto 1rem;background:#ff9ec6;
+border:4px solid #1b1230;border-radius:22px;position:relative;cursor:pointer;
+transform:rotate(-1deg);box-shadow:8px 8px 0 #1b1230;overflow:visible}
+.env:before,.env:after{content:'';position:absolute;inset:0;
+background:linear-gradient(to bottom right,transparent 49.4%,#1b1230 49.4% 50.6%,transparent 50.6%),
+linear-gradient(to bottom left,transparent 49.4%,#1b1230 49.4% 50.6%,transparent 50.6%);border-radius:22px}
+.band{position:absolute;left:-8px;right:-8px;top:46%;height:34px;z-index:3;display:flex;
+align-items:center;justify-content:center;gap:5px;transition:opacity .4s,transform .4s}
+.bead{width:20px;height:20px;border-radius:50%;border:3px solid #1b1230;flex:0 0 auto}
+.tile{width:42px;height:42px;background:#ffe873;border:3px solid #1b1230;border-radius:11px;
+display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;flex:0 0 auto}
+.env.open .band{opacity:0;transform:scale(1.25)}
+.env-letter{position:absolute;left:6%;right:6%;top:12%;height:76%;background:#fff7e8;
+border:3px solid #1b1230;border-radius:14px;z-index:2;display:flex;align-items:center;
+justify-content:center;font-family:'Patrick Hand',cursive;font-size:1.25rem;padding:1rem;
+transform:translateY(30px);opacity:0;transition:.7s ease}
+.env.open .env-letter{transform:translateY(-46px);opacity:1}
+.cat-peek{position:absolute;top:-52px;left:50%;transform:translateX(-50%);font-size:3.4rem;z-index:1;
+transition:transform .7s ease}
+.env.open .cat-peek{transform:translateX(-50%) translateY(-26px)}
+.stamp{position:absolute;right:14px;bottom:12px;background:#fff;border:3px dashed #1b1230;
+border-radius:8px;padding:.15rem .5rem;z-index:3}
+.from{position:absolute;left:16px;bottom:12px;font-family:'Patrick Hand',cursive;z-index:3}
+/* notebook + cassette */
+.notebook{background:#fff7e8;border:4px solid #1b1230;border-radius:20px;box-shadow:8px 8px 0 #1b1230;
+padding:1.6rem 1.4rem 1.6rem 2.6rem;position:relative;text-align:left;transform:rotate(-.6deg);
+background-image:repeating-linear-gradient(transparent 0 30px,rgba(147,197,253,.55) 30px 32px)}
+.notebook:before{content:'';position:absolute;left:42px;top:0;bottom:0;width:3px;background:#ff8fba}
+.rings{position:absolute;left:8px;top:14px;bottom:14px;display:flex;flex-direction:column;
+justify-content:space-between;font-size:1.1rem}
+.hl{background:linear-gradient(transparent 55%,#ffe873 55%);padding:0 .3rem}
+.cassette{margin:1.3rem auto 0;background:#ff8fba;border:4px solid #1b1230;border-radius:20px;
+box-shadow:7px 7px 0 #1b1230;padding:1rem;position:relative;text-align:left;max-width:440px}
+.cassette .label{background:#fff7e8;border:3px solid #1b1230;border-radius:14px;padding:.7rem .9rem}
+.reels{display:flex;justify-content:space-between;margin:.7rem 2.2rem 0}
+.reel{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #1b1230;
+display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.reel.spin{animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:12px;border:3px solid #1b1230;border-radius:999px;background:#fff;margin:.8rem 0 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:#93d7fb;transition:width .3s}
+.play{position:absolute;right:-18px;top:50%;transform:translateY(-50%);width:68px;height:68px;
+border-radius:50%;background:#ffe873;border:4px solid #1b1230;box-shadow:5px 5px 0 #1b1230;
+font-size:1.7rem;cursor:pointer}
+/* album */
+.stack{position:relative;height:360px;margin:1.2rem auto .6rem;width:min(320px,84vw)}
+.polaroid{position:absolute;inset:0;background:#fff;border:4px solid #1b1230;border-radius:16px;
+box-shadow:7px 7px 0 #1b1230;padding:14px 14px 8px;transition:transform .45s ease,opacity .45s}
+.polaroid .ph{height:250px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-size:6rem;overflow:hidden}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover}
+.polaroid figcaption{font-family:'Patrick Hand',cursive;font-size:1.15rem;padding:.55rem 0 .2rem}
+.tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+width:110px;height:28px;border:2px solid rgba(27,18,48,.35);z-index:4}
+.arrows{display:flex;align-items:center;justify-content:center;gap:1.1rem;margin:.4rem 0 1rem}
+.arrow{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid #1b1230;
+box-shadow:4px 4px 0 #1b1230;font-size:1.3rem;cursor:pointer}
+/* chits */
+.chit{margin:.9rem auto;width:min(400px,90vw);border:4px solid #1b1230;border-radius:16px;
+box-shadow:6px 6px 0 #1b1230;padding:1.1rem;cursor:pointer;position:relative;text-align:left;
+font-family:'Patrick Hand',cursive;font-size:1.2rem}
+.chit:after{content:'';position:absolute;top:0;right:0;border-style:solid;
+border-width:0 34px 34px 0;border-color:transparent rgba(27,18,48,.18) transparent transparent}
+.chit .check{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;
+background:#4ade80;border:3px solid #1b1230;display:none;align-items:center;justify-content:center;
+font-family:'Baloo 2';font-weight:800}
+.chit.read .check{display:flex}
+.overlay{position:fixed;inset:0;background:rgba(76,29,149,.55);z-index:20;display:none;
+align-items:center;justify-content:center;padding:1.3rem}
+.overlay.show{display:flex}
+.overlay .card{width:min(440px,100%);border:4px solid #1b1230;border-radius:22px;
+box-shadow:8px 8px 0 #1b1230;padding:1.8rem 1.5rem;text-align:center;animation:pop .4s ease}
+/* band maker */
+.ringwrap{position:relative;width:250px;height:250px;margin:1.2rem auto}
+.ring{position:absolute;inset:34px;border-radius:50%;background:#fff;border:5px solid #ff8fba;
+outline:5px solid #a855f7;display:flex;align-items:center;justify-content:center;font-size:5.2rem}
+.rbead{position:absolute;width:26px;height:26px;border-radius:50%;border:3px solid #1b1230;
+transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.rbead.in{transform:translate(-50%,-50%) scale(1)}
+.bow{position:absolute;top:-16px;left:50%;transform:translateX(-50%) scale(0);font-size:2.6rem;
+transition:transform .4s cubic-bezier(.34,1.8,.64,1);z-index:3}
+.bow.in{transform:translateX(-50%) scale(1)}
+.word{display:flex;gap:6px;justify-content:center;margin-top:.4rem}
+.word span{width:40px;height:40px;background:#fff;border:3px solid #1b1230;border-radius:10px;
+display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;
+transform:scale(0);transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.word span.in{transform:scale(1)}
+/* letter */
+.bigletter{background:#fff7e8;border:4px solid #1b1230;border-radius:20px;box-shadow:8px 8px 0 #1b1230;
+padding:1.8rem 1.5rem;text-align:left;position:relative;max-height:56dvh;overflow-y:auto;
+background-image:repeating-linear-gradient(transparent 0 30px,rgba(147,197,253,.5) 30px 32px)}
+.bigletter:before{content:'';position:absolute;left:38px;top:0;bottom:0;width:3px;background:#ff8fba}
+.bigletter p{font-family:'Patrick Hand',cursive;font-size:1.18rem;line-height:1.65;margin-left:1.4rem}
+.confetti{position:fixed;top:-20px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.hidden{display:none!important}
+</style></head><body>
+<main>
+<!-- 1 envelope -->
+<section class="step active" id="s1"><div class="wrap">
+<span class="pill">for my day one ✦</span>
+<h1>hey bestie,<br>this is for you</h1>
+<p class="hand">a little scrapbook, made with love</p>
+<span class="sticker" style="left:-6px;top:38%">🌼</span>
+<span class="sticker" style="right:-6px;top:30%;animation-delay:.5s">⚡</span>
+<div class="env" id="env"><div class="cat-peek">🐱</div>
+<div class="env-letter">you've got mail, bestie! 💌</div>
+<div class="band" id="band"></div>
+<span class="from">from your best friend</span><span class="stamp">💗</span></div>
+<p><b>tap to snap the band 👆</b></p>
+</div></section>
+
+<!-- 2 notebook + cassette -->
+<section class="step" id="s2"><div class="wrap">
+<span class="sticker" style="right:0;top:-18px">🐶</span>
+<div class="notebook"><div class="rings"><span>◯</span><span>◯</span><span>◯</span><span>◯</span><span>◯</span><span>◯</span></div>
+<span class="pill" style="background:#ff8fba">a note for you</span>
+<h2 style="font-size:2rem">you make life<br><span class="hl">so much brighter</span></h2>
+<p class="hand" id="noteMsg">Through every laugh, every late-night talk, every silly
+moment — you have been my constant. This little page is just a tiny thank you
+for being my person, always.</p></div>
+<div class="cassette"><div class="label">
+<b>🎵 <span id="songTitle">our song</span></b><br>
+<span class="hand">a track for you, <span class="nm">bestie</span></span>
+<div class="reels"><div class="reel" id="r1">✿</div><div class="reel" id="r2">✿</div></div>
+<div class="progress"><i id="prog"></i></div></div>
+<button class="play" id="playBtn">▶</button></div>
+<p class="hand">press play, then keep going ↓</p>
+<button class="btn white" onclick="go(3)">open the album 📸</button>
+<p class="sign">— your favourite person</p>
+</div></section>
+
+<!-- 3 album -->
+<section class="step" id="s3"><div class="wrap">
+<span class="sticker" style="right:2px;top:-14px">⭐</span>
+<h2>our little album</h2>
+<p class="hand">tap the arrows to shuffle →</p>
+<div class="stack" id="stack"></div>
+<div class="arrows"><button class="arrow" id="prev">←</button>
+<b id="counter">1 of 3</b><button class="arrow" id="next">→</button></div>
+<button class="btn" onclick="go(4)">secret chits next 🤫</button>
+</div></section>
+
+<!-- 4 chits -->
+<section class="step" id="s4"><div class="wrap">
+<h2>secret chits</h2>
+<p class="hand">open all three, no skipping 👀</p>
+<div id="chits"></div>
+<button class="btn pink hidden" id="chitNext" onclick="go(5)">make our band 🎀</button>
+</div></section>
+
+<!-- 5 band maker -->
+<section class="step" id="s5"><div class="wrap">
+<span class="sticker" style="left:0;top:-10px">💗</span>
+<h2>our friendship band</h2>
+<div class="ringwrap" id="ringwrap"><div class="bow" id="bow">🎀</div>
+<div class="ring">🐶</div></div>
+<div class="word" id="word"></div>
+<p class="hand">one bead for every year of us</p>
+<button class="btn pink" id="makeBand">make the band ✨</button>
+<button class="btn white hidden" id="bandNext" onclick="go(6)">read my letter 💌</button>
+</div></section>
+
+<!-- 6 letter -->
+<section class="step" id="s6"><div class="wrap">
+<span class="pill">the last page ✦</span>
+<h2>dear <span class="nm">bestie</span>,</h2>
+<div class="bigletter"><p id="typeText"></p>
+<p style="text-align:right">forever yours,<br><b id="signName">your best friend</b> 💗</p></div>
+<div style="font-size:3.6rem;margin:.7rem 0">🐱</div>
+<button class="btn" onclick="location.reload()">start again ↺</button>
+</div></section>
+</main>
+<div class="overlay" id="overlay"><div class="card" id="overlayCard">
+<div style="font-size:3rem" id="ovIcon">💗</div>
+<h2 id="ovTitle" style="font-size:1.9rem"></h2>
+<p class="hand" id="ovMsg"></p>
+<button class="btn" id="ovClose">fold it back</button></div></div>
+<script>
+var BGS=['#93d7fb','#f7f7c3','#ffd3e4','#e3dbfb','#fff3cf','#ffe3b3'];
+var cur=1;
+function go(n){cur=n;document.body.style.background=BGS[n-1];
+document.querySelectorAll('.step').forEach(function(e){e.classList.remove('active')});
+document.getElementById('s'+n).classList.add('active');
+if(n===6)typeLetter();}
+document.body.style.background=BGS[0];
+function confetti(){for(var i=0;i<80;i++){var c=document.createElement('div');
+c.className='confetti';c.textContent=['🎉','💗','✨','⭐','🌼'][i%5];
+c.style.left=Math.random()*100+'vw';c.style.fontSize=(14+Math.random()*18)+'px';
+c.style.animationDuration=(2.2+Math.random()*2)+'s';document.body.appendChild(c);
+(function(el){setTimeout(function(){el.remove()},4600)})(c);}}
+/* envelope band */
+var band=document.getElementById('band'),cols=['#ef4444','#f97316','#ffe873','#4ade80','#38bdf8','#a855f7'];
+for(var i=0;i<4;i++){var b=document.createElement('span');b.className='bead';
+b.style.background=cols[i];band.appendChild(b);}
+var tile=document.createElement('span');tile.className='tile';tile.id='tile';tile.textContent='B';
+band.appendChild(tile);
+for(var j=0;j<4;j++){var b2=document.createElement('span');b2.className='bead';
+b2.style.background=cols[j+2];band.appendChild(b2);}
+document.getElementById('env').onclick=function(){if(this.classList.contains('open'))return;
+this.classList.add('open');confetti();setTimeout(function(){go(2)},1500);};
+/* cassette */
+var playing=false,prog=0,ptimer=null,ctx=null,mtimer=null;
+document.getElementById('playBtn').onclick=function(){
+playing=!playing;this.textContent=playing?'⏸':'▶';
+document.getElementById('r1').classList.toggle('spin',playing);
+document.getElementById('r2').classList.toggle('spin',playing);
+if(playing){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+var notes=[523,659,784,880,784,659],ni=0;
+mtimer=setInterval(function(){var o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=notes[ni++%notes.length];o.type='triangle';
+g.gain.setValueAtTime(.1,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
+o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.55);},520);
+ptimer=setInterval(function(){prog=Math.min(100,prog+2);
+document.getElementById('prog').style.width=prog+'%';
+if(prog>=100)document.getElementById('playBtn').click();},300);}
+else{clearInterval(mtimer);clearInterval(ptimer);}};
+/* album */
+var album=[
+{e:'🐱',bg:'linear-gradient(160deg,#fde68a,#f9a8d4)',tape:'#93d7fb',cap:'your #1 fan, always 📣'},
+{e:'👯',bg:'linear-gradient(160deg,#a7f3d0,#93d7fb)',tape:'#ffe873',cap:'matching energy, matching chaos'},
+{e:'💗',bg:'linear-gradient(160deg,#fbcfe8,#d8cff5)',tape:'#fdba74',cap:'day one, and every day after'}];
+var stack=document.getElementById('stack'),idx=0;
+album.forEach(function(a,i){var f=document.createElement('figure');f.className='polaroid';
+f.style.margin='0';f.innerHTML='<span class="tape" style="background:'+a.tape+'"></span>'+
+'<div class="ph" style="background:'+a.bg+'">'+a.e+'</div><figcaption>'+a.cap+'</figcaption>';
+stack.appendChild(f);});
+function drawAlbum(){Array.prototype.forEach.call(stack.children,function(f,i){
+var off=(i-idx+3)%3;
+f.style.transform='rotate('+[-2,3,-4][off]+'deg) translateY('+(off*10)+'px) scale('+(1-off*.04)+')';
+f.style.zIndex=10-off;f.style.opacity=off===2?.75:1;});
+document.getElementById('counter').textContent=(idx+1)+' of 3';}
+drawAlbum();
+document.getElementById('next').onclick=function(){idx=(idx+1)%3;drawAlbum();};
+document.getElementById('prev').onclick=function(){idx=(idx+2)%3;drawAlbum();};
+/* chits */
+var chits=[
+{icon:'💗',title:'you are loved',bg:'#fff',msg:'On your hardest days, remember: someone out there thinks you are the best thing ever. That someone is me.'},
+{icon:'☺️',title:'keep smiling',bg:'#fff3a3',msg:'Your smile has fixed more of my bad days than you will ever know. Never lose it.'},
+{icon:'👑',title:'forever us',bg:'#d1fae5',msg:'No distance, no time, no mood can change this. Day one bestie, every single day.'}];
+var readCount=0,chitBox=document.getElementById('chits');
+chits.forEach(function(c,i){var d=document.createElement('div');d.className='chit';
+d.style.background=c.bg;d.style.transform='rotate('+[-1.5,1.2,-1][i]+'deg) translateX('+[-14,14,-8][i]+'px)';
+d.innerHTML=c.icon+' <span class="chit-label">open me</span><span class="check">✓</span>';
+d.onclick=function(){document.getElementById('overlayCard').style.background=c.bg;
+document.getElementById('ovIcon').textContent=c.icon;
+document.getElementById('ovTitle').textContent=c.title;
+document.getElementById('ovMsg').textContent=c.msg;
+document.getElementById('overlay').classList.add('show');
+if(!d.classList.contains('read')){d.classList.add('read');
+d.querySelector('.chit-label').textContent=c.title;readCount++;
+if(readCount===3){confetti();
+document.getElementById('chitNext').classList.remove('hidden');}}};
+chitBox.appendChild(d);});
+document.getElementById('ovClose').onclick=function(){
+document.getElementById('overlay').classList.remove('show');};
+/* band maker */
+document.getElementById('makeBand').onclick=function(){this.classList.add('hidden');
+var wrap=document.getElementById('ringwrap'),N=18;
+for(var i=0;i<N;i++){(function(i){setTimeout(function(){
+var b=document.createElement('span');b.className='rbead';
+b.style.background=cols[i%cols.length];
+var a=(Math.PI*2*i)/N-Math.PI/2;
+b.style.left=(125+Math.cos(a)*112)+'px';b.style.top=(125+Math.sin(a)*112)+'px';
+wrap.appendChild(b);requestAnimationFrame(function(){b.classList.add('in')});
+if(i===N-1){document.getElementById('bow').classList.add('in');
+var word=document.getElementById('word');
+'BESTIE'.split('').forEach(function(ch,k){var s=document.createElement('span');
+s.textContent=ch;word.appendChild(s);
+setTimeout(function(){s.classList.add('in')},k*140);});
+confetti();setTimeout(function(){
+document.getElementById('bandNext').classList.remove('hidden')},1000);}
+},i*110);})(i);}};
+/* letter typewriter */
+var letterText='Thank you for every laugh that hurt my stomach, every secret kept, '+
+'every bad day you quietly turned into a good one. You are not just my best friend, '+
+'you are family I got to choose. Here is to us — today, tomorrow, and every day after. 💗';
+var typed=false;
+function typeLetter(){if(typed)return;typed=true;var el=document.getElementById('typeText'),i=0;
+var t=setInterval(function(){el.textContent=letterText.slice(0,++i);
+if(i>=letterText.length)clearInterval(t);},24);}
+/* editable values */
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.kitty)return;
+var v=d.values||{},photos=d.photos||{};
+if(v.recipientName){document.querySelectorAll('.nm').forEach(function(el){el.textContent=v.recipientName});
+document.getElementById('tile').textContent=v.recipientName.charAt(0).toUpperCase();}
+if(v.letterBody){letterText=v.letterBody;
+document.getElementById('noteMsg').textContent=v.letterBody;}
+if(v.fromName)document.getElementById('signName').textContent=v.fromName;
+[1,2,3].forEach(function(n){if(photos[n]){var ph=stack.children[n-1].querySelector('.ph');
+ph.innerHTML='';var im=document.createElement('img');im.src=photos[n];ph.appendChild(im);}
+if(v['caption'+n])stack.children[n-1].querySelector('figcaption').textContent=v['caption'+n];});});
+</script>
+<style>
+body{background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.75),transparent 34%),
+radial-gradient(circle at 88% 90%,rgba(255,143,186,.45),transparent 38%)}
+body:after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+background-image:radial-gradient(rgba(27,18,48,.16) 1px,transparent 1.4px);background-size:22px 22px}
+main{z-index:2}
+.glassy{position:relative}
+.env,.notebook,.cassette,.polaroid,.chit,.bigletter{position:relative}
+.env:after{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;
+background:none;
+background-size:250% 100%;animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+h1,h2{text-shadow:3px 3px 0 rgba(255,255,255,.65)}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:'';position:absolute;inset:0;
+background:none;
+background-size:250% 100%;animation:shine 2.8s ease-in-out infinite}
+.sticker{animation:bob 2.2s ease-in-out infinite,wiggle 3.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{rotate:-5deg}50%{rotate:6deg}}
+.kitty-float{position:fixed;bottom:-44px;z-index:1;pointer-events:none;animation:kFloat linear infinite}
+@keyframes kFloat{from{transform:translateY(24px) rotate(-9deg);opacity:0}
+15%{opacity:.95}to{transform:translateY(-110vh) rotate(15deg);opacity:0}}
+.kitty-burst{position:fixed;z-index:40;pointer-events:none;font-size:1.35rem;
+animation:kBurst 1.05s ease-out forwards}
+@keyframes kBurst{to{transform:translate(var(--dx),var(--dy)) scale(1.55) rotate(150deg);opacity:0}}
+.polaroid{transition:transform .5s cubic-bezier(.34,1.4,.64,1),opacity .45s}
+.chit{transition:transform .25s ease}
+.chit:hover{transform:rotate(0deg) translateY(-4px) scale(1.02)!important}
+.ring{box-shadow:inset 0 0 0 6px #fff,0 18px 38px rgba(27,18,48,.22)}
+.cat-peek{animation:peek 2.4s ease-in-out infinite}
+@keyframes peek{0%,100%{margin-top:0}50%{margin-top:-10px}}
+</style>
+<script>
+(function(){
+  var art=['🌼','🌸','💗','💖','🌺','💕','🌷','❤️','🌻','💝'];
+  for(var i=0;i<34;i++){var f=document.createElement('div');f.className='kitty-float';
+  f.textContent=art[i%art.length];f.style.left=Math.random()*100+'vw';
+  f.style.fontSize=(15+Math.random()*24)+'px';
+  f.style.animationDuration=(7+Math.random()*7)+'s';
+  f.style.animationDelay=(-Math.random()*9)+'s';document.body.appendChild(f);}
+  document.addEventListener('pointerdown',function(e){
+    for(var i=0;i<10;i++){var b=document.createElement('div');b.className='kitty-burst';
+    b.textContent=['💖','✨','⭐','🌼'][i%4];
+    b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';
+    var a=(Math.PI*2*i)/10;b.style.setProperty('--dx',Math.cos(a)*92+'px');
+    b.style.setProperty('--dy',Math.sin(a)*92+'px');document.body.appendChild(b);
+    (function(el){setTimeout(function(){el.remove()},1100)})(b);}
+  });
+})();
+</script>
+</body></html>
