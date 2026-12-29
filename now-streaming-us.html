@@ -3026,7 +3026,7 @@ var v=d.values||{},photos=d.photos||{};
 if(v.recipientName)document.getElementById('koName').textContent='For '+v.recipientName+' 💗';
 if(v.letterBody)document.getElementById('koLetter').textContent=v.letterBody;
 var box=document.getElementById('koPhotos');box.innerHTML='';
-[1,2,3].forEach(function(n){if(photos[n]){var im=document.createElement('img');
+Object.keys(photos).forEach(function(n){if(photos[n]){var im=document.createElement('img');
 im.src=photos[n];im.style.cssText='width:30%;border-radius:12px;object-fit:cover';box.appendChild(im);}});
 if(v.recipientName||v.letterBody||photos[1])
 document.getElementById('kittyOverlay').style.display='block';});
