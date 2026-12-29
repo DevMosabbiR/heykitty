@@ -26,7 +26,7 @@
       ";--accent:" + tpl.accent + '">' +
       '<div class="card-phone-emoji">' + tpl.emoji + "</div>" +
       '<div class="card-phone-title">' + esc(tpl.name.replace(/\s*[^\w\s'?:.,-]+\s*$/, "")) + "</div>" +
-      '<div class="card-phone-btn">Tap to open</div></div>';
+      '<div class="card-phone-btn">Tap to open →</div></div>';
   }
   function cardHTML(tpl) {
     var cat = getCategory(tpl.category);
