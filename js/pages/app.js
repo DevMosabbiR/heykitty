@@ -241,7 +241,7 @@
           '<a href="#/pricing">💳 Pricing</a><a href="#/guides">Guides</a>' +
           '<a href="#/my-pages">My pages</a></div>' +
         "<div><h4>Site</h4>" +
-          '<a href="#/about">About</a><a href="#/privacy">Privacy</a>' +
+          '<a href="#/about">About</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms & Refund</a>' +
           '<a href="#/contact">Contact</a></div>' +
       "</div>" +
       '<p class="footer-note">' + esc(SITE_TEXT.footer.notePrefix) + TL.totalMade().toLocaleString() +
@@ -1580,6 +1580,15 @@
         "Anyone with the link can see them, so share it like you would a private message.</p>" +
         "<p>Payments are made by bKash Send Money. We store the Transaction ID you " +
         "submit so we can verify and unlock your plan.</p>"],
+      terms: ["Terms & Refund Policy",
+        "<p>KittyLove plans: Weekly ৳49 (7 days), Monthly ৳199 (30 days), Yearly ৳1999 (365 days). " +
+        "Pay by bKash Send Money and submit your Transaction ID; your plan turns ON after we verify the payment, usually within a few hours.</p>" +
+        "<p>One free template can be used without a plan. All other templates need an active plan to create and share pages. " +
+        "Pages you create stay yours; do not upload photos or words you do not have the right to use, and do not use KittyLove for spam, scams or harassment — such accounts may be removed.</p>" +
+        "<p><strong>Refunds:</strong> if your payment is verified but your plan does not turn ON within 24 hours, contact us and we will fix it or refund you in full via bKash. " +
+        "Once a plan is active and used, it is non-refundable, because the service is delivered digitally and instantly. " +
+        "If you paid by mistake to the wrong number, contact us with your Transaction ID and we will help as much as we can.</p>" +
+        "<p>Questions: <a href=\"mailto:" + esc(SITE_CONFIG.contactEmail) + "\">" + esc(SITE_CONFIG.contactEmail) + "</a></p>"],
       contact: ["Contact",
         "<p>Questions, ideas, or a template you wish existed? We read everything.</p>" +
         '<p>📧 <a href="mailto:' + esc(SITE_CONFIG.contactEmail) + '">' +
@@ -1666,7 +1675,7 @@
     else if (page === "tree-view") treeViewPage(parts.slice(1).join("/"));
     else if (page === "guides") guidesPage();
     else if (page === "guide") guidePage(parts[1]);
-    else if (page === "about" || page === "privacy" || page === "contact") staticPage(page);
+    else if (page === "about" || page === "privacy" || page === "contact" || page === "terms") staticPage(page);
     else notFound();
   }
   window.addEventListener("hashchange", route);
