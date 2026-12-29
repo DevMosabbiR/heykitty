@@ -1570,6 +1570,10 @@
         "or no reason at all.</p><p>No app, no code. Preview every design for free; " +
         "plans from ৳49/week (bKash) unlock creating and sharing. Most pages are ready " +
         "in about two minutes, and every one is made to be opened on a phone with a smile.</p>" +
+        "<p>Founded by <strong>Dev MosabbiR</strong>, an AI UX designer for SaaS and AI startups. " +
+        'Find him on <a href="https://www.linkedin.com/in/devmosabbir/" target="_blank" rel="noopener">LinkedIn</a>, ' +
+        '<a href="https://github.com/DevMosabbiR" target="_blank" rel="noopener">GitHub</a> and ' +
+        '<a href="https://www.instagram.com/dev.mosabbir" target="_blank" rel="noopener">Instagram</a>.</p>' +
         '<p><a class="btn btn-primary btn-big" href="#/templates">Make a page 💌</a></p>'],
       privacy: ["Privacy",
         "<p>Your pages are unlisted: only people who have the link can open them, and " +
