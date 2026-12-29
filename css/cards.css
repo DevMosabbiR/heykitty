@@ -211,3 +211,14 @@
 .card-phone-title{display:block;line-height:1.3}
 .card-phone-btn{display:inline-block;line-height:1.3}
 @media (max-width:640px){.card-phone{min-height:205px}}
+/* ★ CARD v3: clean cover art only, title once, full width on phone */
+.card-phone{min-height:0;aspect-ratio:16/10;padding:1.2rem}
+.card-phone-title,.card-phone-btn{display:none}
+.card-phone-emoji{width:96px;height:96px;font-size:3.6rem}
+.tpl-card-body h3{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+@media (max-width:640px){
+  .tpl-grid{grid-template-columns:minmax(0,1fr)!important}
+  .tpl-card{max-width:540px;margin:0 auto;width:100%}
+  .card-phone{aspect-ratio:16/9}
+  .card-phone-emoji{width:88px;height:88px;font-size:3.3rem}
+}
