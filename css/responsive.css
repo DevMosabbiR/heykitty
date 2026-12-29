@@ -227,3 +227,107 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
   h2{margin:1em 0 .35em}
   .lead{font-size:1.05rem}
 }
+
+/* ============================================================
+   ★ MOBILE PERFECT PASS v2 (2026-12-29)
+   Login-এর আগে/পরে সব page: card, element, button, box —
+   এক মাপ, কোনো bold/ভাঙা/overflow নয়।
+   ============================================================ */
+@media (max-width:640px){
+  *{min-width:0}
+  body{font-size:16px;line-height:1.55}
+  .section,.hero{width:100%;max-width:100%}
+  .announce-bar{font-size:.82rem;padding:.45rem .7rem;line-height:1.35}
+  .site-header{flex-wrap:wrap;justify-content:space-between;padding:.6rem .9rem}
+  .logo{font-size:1.18rem}
+  .main-nav{order:3;width:100%;justify-content:flex-start;gap:.2rem .75rem}
+  .main-nav a,.main-nav button{font-size:.92rem;font-weight:700;min-height:38px;padding:.3rem .1rem}
+  h1{font-size:clamp(1.75rem,8vw,2.35rem);line-height:1.14;letter-spacing:0}
+  h2{font-size:clamp(1.35rem,6vw,1.8rem);line-height:1.2}
+  h3{font-size:1.12rem;line-height:1.3}
+  p{overflow-wrap:break-word}
+  .lead,.hero-sub{font-size:1rem;line-height:1.6}
+  .btn,.plan-btn,.scene-btn,.sg-btn{min-height:48px;padding:.72rem 1.1rem;
+    font-size:.97rem;font-weight:800;line-height:1.25;border-radius:999px;
+    white-space:normal;text-align:center}
+  .btn-big{min-height:52px;font-size:1rem}
+  .chip{min-height:38px;font-size:.9rem;font-weight:700;padding:.45rem .85rem}
+  .text-input,.search-input,.sort-select{height:50px;min-height:50px;font-size:16px;
+    font-weight:600;padding:0 1rem;border-radius:16px;width:100%}
+  .search-input,.sort-select{border-radius:999px}
+  textarea.text-input{height:auto;min-height:104px;padding:.8rem 1rem;border-radius:16px}
+  .field-label{font-size:.92rem;font-weight:800;margin:.9rem 0 .35rem;display:block}
+  .field-hint{font-size:.84rem;line-height:1.45}
+  /* সব card এক মাপে */
+  .tpl-card,.category-card,.step-card,.guide-card,.plan-card,.account-card,
+  .form-card,.pay-card,.auth-card,.app-card,.faq,.banner,.cta-banner,
+  .my-page-card,.mail-card,.bouquet-card,.empty-state,.draft-banner,
+  .bkash-box,.letter-card,.song-card,.hero-app-card,.share-extra-card{
+    max-width:100%;border-radius:20px;overflow:hidden}
+  .step-card,.guide-card,.plan-card,.account-card,.form-card,.pay-card,
+  .auth-card,.app-card,.faq,.banner,.cta-banner,.mail-card,.empty-state{
+    padding:1.15rem 1rem}
+  .tpl-grid,.category-grid,.stats-grid,.photo-grid,.guide-grid,
+  .my-pages-grid,.flowers-grid{gap:.65rem}
+  .tpl-grid,.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tpl-card-body{padding:.8rem}
+  .tpl-card-body h3{font-size:1rem}
+  .tpl-meta{font-size:.8rem}
+  .tpl-actions{gap:.45rem}
+  .tpl-actions .btn{min-height:42px;padding:.55rem .5rem;font-size:.9rem}
+  .category-card{padding:.95rem .45rem}
+  .stats-grid div{padding:.95rem .5rem;border-radius:18px}
+  .stats-grid strong{font-size:1.45rem}
+  .hero{padding:2rem 1rem 1.5rem}
+  .hero-badges{gap:.45rem}
+  .hero-badges span,.sticker{font-size:.8rem;padding:.35rem .7rem}
+  .carousel-card{width:min(240px,78vw)}
+  .detail-grid,.editor-grid{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .phone-frame{width:min(370px,94vw);margin:0 auto}
+  .phone-scene{height:min(590px,76dvh)}
+  .editor-section{padding:1rem;border-radius:20px}
+  .photo-slot{min-height:96px;border-radius:16px}
+  .plan-price{font-size:1.9rem}
+  .plan-features{font-size:.95rem;line-height:1.6}
+  .bkash-number{font-size:1.35rem;word-break:break-all}
+  .data-table{font-size:.88rem}
+  .data-table th,.data-table td{padding:.55rem .6rem;white-space:nowrap}
+  .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .admin-actions .btn{min-height:42px;padding:.55rem .8rem;font-size:.9rem}
+  .modal-backdrop{padding:.75rem}
+  .modal{width:100%;max-width:100%;padding:1.15rem 1rem;border-radius:22px}
+  .qr-designs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+  .share-final-main,.share-qr-panel{padding:1.1rem 1rem;border-radius:22px}
+  .share-link-pill{border-radius:18px}
+  .footer-grid{gap:1.2rem}
+  .site-footer{padding:2rem 1rem 1.4rem}
+  .social-icon{width:42px;height:42px;flex:0 0 42px}
+  .tl-toast{left:1rem;right:1rem;width:auto}
+  .key{height:54px;font-size:1.15rem}
+  .cd-box{min-width:0;flex:1;padding:.55rem .25rem}
+  .countdown-grid{display:flex}
+}
+@media (max-width:380px){
+  .section{padding:1.25rem .8rem}
+  .tpl-grid,.category-grid{gap:.55rem}
+  .tpl-actions{flex-direction:column}
+  .tpl-actions .btn{width:100%}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .qr-designs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .account-card h1,.section h1{overflow-wrap:anywhere;word-break:break-word}
+  .live-line,.hero-badges{flex-wrap:wrap;justify-content:center;text-align:center;max-width:100%}
+  .banner,.flowers-banner,.season-promo{flex-direction:column;align-items:stretch;text-align:center;gap:.8rem}
+  .banner .btn,.flowers-banner .btn,.season-promo .btn{width:100%}
+  .plan-card{overflow:visible;margin-top:.6rem}
+  .plan-badge{right:1rem;top:-.8rem}
+  .auth-card,.form-card{padding:1.4rem 1.1rem 1.25rem}
+  .btn{box-shadow:0 6px 16px rgba(219,39,119,.22)}
+  .cta-banner{padding:1.6rem 1.1rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .empty-state{padding:1.6rem 1rem}
+  .hero-app-art,.balloons{display:none}
+}
+@media (max-width:420px){.footer-grid{grid-template-columns:1fr 1fr}}
