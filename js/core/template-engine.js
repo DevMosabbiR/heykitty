@@ -130,11 +130,18 @@ TL.templateFields = function (tpl) {
   }
   sections.push({ title: "Photos (" + tpl.photoCount + ")", fields: photoFields });
   if (tpl.texts) {
+    /* Emoji/symbol-only texts are NOT editable (Dev, 2026-12-29).
+       Indexing stays untouched so injected wiring still aligns —
+       those fields are simply hidden from the editor. */
     var textFields = [];
     for (var t = 1; t <= tpl.texts; t++) {
-      textFields.push({ key: "text" + t, label: "Text " + t, type: "textarea", rows: 2 });
+      var dv = (tpl.defaults && tpl.defaults["text" + t]) || "";
+      if (!/[\p{L}\p{N}]/u.test(String(dv))) continue;
+      var lbl = String(dv).replace(/\s+/g, " ").trim();
+      if (lbl.length > 42) lbl = lbl.slice(0, 42) + "…";
+      textFields.push({ key: "text" + t, label: lbl || ("Text " + t), type: "textarea", rows: 2 });
     }
-    sections.push({ title: "All text (" + tpl.texts + ")", fields: textFields });
+    sections.push({ title: "All text (" + textFields.length + ")", fields: textFields });
   }
   if (tpl.music) {
     var songFields = [];
