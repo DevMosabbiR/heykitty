@@ -129,6 +129,13 @@ TL.templateFields = function (tpl) {
     photoFields.push({ key: "caption" + i, label: "Caption " + i, type: "text" });
   }
   sections.push({ title: "Photos (" + tpl.photoCount + ")", fields: photoFields });
+  if (tpl.texts) {
+    var textFields = [];
+    for (var t = 1; t <= tpl.texts; t++) {
+      textFields.push({ key: "text" + t, label: "Text " + t, type: "textarea", rows: 2 });
+    }
+    sections.push({ title: "All text (" + tpl.texts + ")", fields: textFields });
+  }
   if (tpl.music) {
     var songFields = [];
     for (var s = 1; s <= 3; s++) {
