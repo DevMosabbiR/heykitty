@@ -276,7 +276,12 @@ TL.renderTemplate = function (container, tpl, values, opts) {
     if (tpl.customRender && scene === "moment") {
       body.innerHTML = '<div class="custom-scene"></div>';
       try {
-        tpl.customRender(body.querySelector(".custom-scene"), v,
+        var cv = {};
+        Object.keys(v).forEach(function (k) {
+          if (/^text\d+$/.test(k) && v[k] === defaults[k]) return;
+          cv[k] = v[k];
+        });
+        tpl.customRender(body.querySelector(".custom-scene"), cv,
           { esc: TL.esc, template: tpl, photos: rawPhotos });
       } catch (e) {
         body.querySelector(".custom-scene").innerHTML =
