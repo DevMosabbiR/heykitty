@@ -318,7 +318,7 @@
         '<a class="app-card app-card-tree" href="#/tree"><span class="app-card-art">🎄</span><span class="app-card-copy"><small>' + esc(SITE_TEXT.sections.appDuo.tree.eyebrow) + '</small><strong>' + esc(SITE_TEXT.sections.appDuo.tree.title) + '</strong><span>' + esc(SITE_TEXT.sections.appDuo.tree.body) + '</span><b>' + esc(SITE_TEXT.sections.appDuo.tree.cta) + '</b></span></a>' +
       '</section>' +
 
-      '<section class="section"><p class="eyebrow">' + esc(SITE_TEXT.sections.steps.eyebrow) + '</p>' +
+      '<section class="section steps-section"><p class="eyebrow">' + esc(SITE_TEXT.sections.steps.eyebrow) + '</p>' +
         "<h2>" + SITE_TEXT.sections.steps.headingHTML + "</h2>" +
         '<div class="steps-grid">' +
           SITE_TEXT.sections.steps.items.map(function (s, i) {

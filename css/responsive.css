@@ -443,4 +443,5 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
 /* FAQ শুধু desktop-এ, mobile-এ hide (Dev, 2026-12-30) */
 @media (max-width:768px){
   .faq-section{display:none!important}
+  .steps-section{display:none!important}
 }
