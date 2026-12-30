@@ -217,7 +217,7 @@
       : '<a href="#/login">Log in</a>' +
         '<a class="nav-my-pages" href="#/signup">Sign up</a>';
     document.getElementById("siteHeader").innerHTML =
-      '<a class="logo" href="#/">' + SITE_CONFIG.logoEmoji + " " + esc(SITE_CONFIG.name) + "</a>" +
+      '<a class="logo" href="#/"><img src="assets/kittylove-header-logo.png" alt="KittyLove" style="height:44px;width:auto;display:block"></a>' +
       '<nav class="main-nav">' +
         '<a href="#/templates">Templates</a><a href="#/pricing">Pricing</a>' +
         '<a href="#/guides">Guides</a><a href="#/about">About</a>' +
