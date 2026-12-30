@@ -136,3 +136,27 @@
   .app-duo{grid-template-columns:1fr}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* editorial paper CTA + stats (no image) */
+.cta-banner{position:relative;background:#fff8ee!important;color:#3d2430;
+  border:2px solid #3d2430;border-radius:28px;box-shadow:8px 8px 0 #f3c6d3;
+  padding:3.2rem 2rem!important;overflow:hidden}
+.cta-banner::before{content:"♡ ✿ ♡ ✿ ♡";position:absolute;top:14px;left:0;right:0;
+  text-align:center;letter-spacing:1.2em;color:#d98aa5;font-size:1rem}
+.cta-banner::after{content:"";position:absolute;inset:12px;border:1.5px dashed #d98aa5;
+  border-radius:20px;pointer-events:none}
+.cta-banner .eyebrow{color:#b04a6e!important;font-style:italic;font-family:Georgia,serif;
+  text-transform:none;letter-spacing:.04em;font-size:1.05rem}
+.cta-banner h2{color:#3d2430!important;font-family:Georgia,'Times New Roman',serif;
+  font-weight:600;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15}
+.cta-banner h2 em{color:#c22e63!important;font-style:italic}
+.cta-banner p{color:#6b4a58;font-size:1.08rem}
+.cta-banner .btn-primary{background:#c22e63!important;color:#fff!important;
+  border:2px solid #3d2430;box-shadow:4px 4px 0 #3d2430;border-radius:999px;
+  padding:1rem 2.4rem;font-family:Georgia,serif;font-size:1.1rem}
+.cta-banner .hero-badges span{background:#fff!important;border:1.5px solid #3d2430!important;
+  color:#3d2430!important;box-shadow:3px 3px 0 #f3c6d3;font-weight:700}
+.stats-grid>div{background:#fff8ee!important;border:2px solid #3d2430!important;
+  border-radius:20px;box-shadow:5px 5px 0 #f3c6d3;padding:1.6rem 1rem}
+.stats-grid strong{font-family:Georgia,serif;color:#c22e63!important;font-size:2.1rem}
+.stats-grid small{color:#6b4a58;font-style:italic;font-family:Georgia,serif;font-size:.95rem}
