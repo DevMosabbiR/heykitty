@@ -480,7 +480,7 @@
     app.innerHTML =
       '<section class="recipient-standalone">' +
       '<div id="previewMount"></div>' +
-      '<p class="recipient-brand">👀 Live preview · 🐱 Made with <a href="#/">' +
+      '<p class="recipient-brand preview-brand">👀 Live preview · 🐱 Made with <a href="#/">' +
       esc(SITE_CONFIG.name) + "</a> · heykitty.site</p></section>";
     TL.renderTemplate(document.getElementById("previewMount"), tpl, null, {});
   }

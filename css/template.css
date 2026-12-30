@@ -257,3 +257,7 @@ body.standalone #app,body.standalone main{padding:0!important;margin:0!important
 .recipient-standalone .scene-btn{left:auto;right:1rem;transform:none;
   top:calc(1rem + env(safe-area-inset-top));bottom:auto;padding:.6rem 1.1rem;font-size:.92rem}
 .recipient-standalone .scene-nav{display:none}
+
+/* preview brand sits top-left so it never overlaps template controls */
+.recipient-brand.preview-brand{top:0;bottom:auto;left:0;right:auto;text-align:left;
+  background:rgba(255,247,250,.88);border-radius:0 0 14px 0;padding:.45rem .8rem;font-size:.8rem}
