@@ -181,3 +181,9 @@
     background-size:cover;background-position:center;box-shadow:5px 5px 0 #f3c6d3}
   .hero h1{font-size:clamp(1.9rem,9vw,2.6rem)!important;line-height:1.15}
 }
+/* hero full width, calm */
+.hero{max-width:none!important;margin:0!important;border-radius:0;border-left:none;border-right:none;
+  box-shadow:none;min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+@media (max-width:640px){
+  .hero{min-height:92dvh;margin:0!important;border-radius:0;justify-content:center}
+}
