@@ -109,7 +109,7 @@ registerTemplate({
   "text97": "লিংক কপি"
 },
   customRender: function (el, v, ctx) {
-    el.innerHTML = '<iframe src="wedding-dawat3.html?v=20261230m2" style="width:100%;height:100%;border:0;display:block" title="Kitty Wedding Dawat 3 💍"></iframe>';
+    el.innerHTML = '<iframe src="wedding-dawat3.html?v=20261230m3" style="width:100%;height:100%;border:0;display:block" title="Kitty Wedding Dawat 3 💍"></iframe>';
     var f = el.querySelector("iframe");
     f.addEventListener("load", function () {
       f.contentWindow.postMessage({ kitty: true, values: v, photos: ctx.photos }, "*");
