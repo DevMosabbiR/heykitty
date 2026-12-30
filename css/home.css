@@ -162,3 +162,22 @@
 .stats-grid small{color:#6b4a58;font-style:italic;font-family:Georgia,serif;font-size:.95rem}
 .cta-banner{background:url('../assets/illustrations/cta-banner.jpg') center/cover no-repeat #fff8ee!important}
 @media (max-width:640px){.cta-banner{background-size:cover;background-position:center}}
+
+/* illustrated animated hero */
+.hero{max-width:1180px!important;border-radius:34px;margin:1rem auto 0;
+  background:url('../assets/illustrations/hero.jpg') center/cover no-repeat #fff5f8;
+  border:2px solid #3d2430;box-shadow:8px 8px 0 #f3c6d3;
+  padding:4rem 1.5rem 3rem!important;animation:heroIn .9s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;color:#3d2430;
+  animation:heroIn 1s .1s ease both}
+.hero h1 em,.hero h1 .accent{color:#c22e63;font-style:italic}
+.hero .hero-sub,.hero p{animation:heroIn 1s .2s ease both}
+.hero .btn{animation:heroIn 1s .3s ease both}
+.hero-badge-float{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media (max-width:640px){
+  .hero{margin:.6rem .7rem 0;border-radius:24px;padding:2.4rem 1rem 2rem!important;
+    background-size:cover;background-position:center;box-shadow:5px 5px 0 #f3c6d3}
+  .hero h1{font-size:clamp(1.9rem,9vw,2.6rem)!important;line-height:1.15}
+}
