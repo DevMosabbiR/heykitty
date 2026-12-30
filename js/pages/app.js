@@ -24,6 +24,7 @@
     return '<div class="card-phone' + (small ? " small" : "") +
       '" style="--g1:' + tpl.gradient[0] + ";--g2:" + tpl.gradient[1] +
       ";--accent:" + tpl.accent + '">' +
+      '<img class="card-cover-img" src="assets/covers/' + tpl.id + '.jpg" alt="" loading="lazy" onerror="this.remove()">' +
       '<div class="card-phone-emoji">' + tpl.emoji + "</div>" +
       '<div class="card-phone-title">' + esc(tpl.name.replace(/\s*[^\w\s'?:.,-]+\s*$/, "")) + "</div>" +
       '<div class="card-phone-btn">Tap to open →</div></div>';

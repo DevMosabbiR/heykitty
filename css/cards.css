@@ -236,3 +236,11 @@
 @media (max-width:640px){
   .carousel-card{flex-basis:min(250px,76vw);max-width:min(250px,76vw)}
 }
+
+/* marketing cover image fills the card */
+.card-phone{position:relative;overflow:hidden}
+.card-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card-phone-emoji,.card-phone-title,.card-phone-btn{position:relative;z-index:2}
+.card-phone:has(.card-cover-img) .card-phone-emoji,
+.card-phone:has(.card-cover-img) .card-phone-title,
+.card-phone:has(.card-cover-img) .card-phone-btn{display:none}
