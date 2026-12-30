@@ -100,7 +100,7 @@ registerTemplate({
   "text88": "{ } Copy Automation Config JSON"
 },
   customRender: function (el, v, ctx) {
-    el.innerHTML = '<iframe src="proposal-story.html?v=20261230c2" style="width:100%;height:100%;border:0;display:block" title="Kitty Proposal Story 💍"></iframe>';
+    el.innerHTML = '<iframe src="proposal-story.html?v=20261230c3" style="width:100%;height:100%;border:0;display:block" title="Kitty Proposal Story 💍"></iframe>';
     var f = el.querySelector("iframe");
     f.addEventListener("load", function () {
       f.contentWindow.postMessage({ kitty: true, values: v, photos: ctx.photos }, "*");
