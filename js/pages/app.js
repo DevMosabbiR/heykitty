@@ -49,7 +49,7 @@
 
   /* ---------- Gallery (search + sort + filter + load more) ---------- */
   function mountGallery(container, initialFilter) {
-    var state = { q: "", sort: "picks", filter: initialFilter || "all", shown: 18 };
+    var state = { q: "", sort: "newest", filter: initialFilter || "all", shown: 18 };
     function filtered() {
       var list = TEMPLATES.slice();
       if (state.filter === "new") list = list.filter(function (t) { return t.badges.indexOf("new") >= 0; });
@@ -63,7 +63,8 @@
             getCategory(t.category).name.toLowerCase().indexOf(q) >= 0;
         });
       }
-      if (state.sort === "az") list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      if (state.sort === "newest") list.reverse();
+      else if (state.sort === "az") list.sort(function (a, b) { return a.name.localeCompare(b.name); });
       else if (state.sort === "new") list.sort(function (a, b) {
         return (b.badges.indexOf("new") >= 0) - (a.badges.indexOf("new") >= 0);
       });
@@ -98,6 +99,7 @@
         '<div class="gallery-tools">' +
           '<input class="search-input" type="search" placeholder="🔍 Search templates…" value="' + esc(state.q) + '">' +
           '<select class="sort-select" aria-label="Sort templates">' +
+            '<option value="newest"' + (state.sort === "newest" ? " selected" : "") + ">Newest first</option>" +
             '<option value="picks"' + (state.sort === "picks" ? " selected" : "") + ">Our picks</option>" +
             '<option value="new"' + (state.sort === "new" ? " selected" : "") + ">New first</option>" +
             '<option value="az"' + (state.sort === "az" ? " selected" : "") + ">A to Z</option>" +
