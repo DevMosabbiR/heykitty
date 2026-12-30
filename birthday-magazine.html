@@ -2624,5 +2624,5 @@ nodes.forEach(function(node,i){var val=v['text'+(i+1)];
 var ims=document.querySelectorAll('img');
 ims.forEach(function(im,i){var ph=photos[i+1];if(ph)im.src=ph;});
 });
-</script></body>
+</script><script id="kitty-bugfix6">setInterval(function(){document.querySelectorAll(".album-thumb").forEach(function(el){if(!el.style.backgroundImage&&window.ASSETS){el.style.backgroundImage="url("+ASSETS.headphones+")";el.style.backgroundSize="cover";el.style.backgroundPosition="center";}});},800);</script></body>
 </html>
