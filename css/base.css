@@ -200,3 +200,10 @@ h1 em,h2 em{color:var(--pink);font-style:italic}
 .text-input:focus,.search-input:focus{border-color:var(--pink);
   box-shadow:0 0 0 4px rgba(236,72,153,.14)}
 ::selection{background:#fbcfe8;color:#831843}
+
+/* vintage illustrated footer */
+.site-footer{background:url('../assets/illustrations/footer.jpg') center bottom/cover no-repeat #3a1f3d!important;
+  border-top:3px solid #c9a24b;padding-bottom:7rem!important}
+.site-footer h4,.site-footer strong{font-family:Georgia,serif;letter-spacing:.04em}
+.site-footer a{color:#f3d9e2}
+.site-footer a:hover{color:#ffd98a}
