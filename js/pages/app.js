@@ -265,7 +265,6 @@
     var newOnes = TEMPLATES.filter(function (t) { return t.badges.indexOf("new") >= 0; });
     var occasions = SITE_TEXT.hero.occasions;
     app.innerHTML =
-      '<a class="season-promo" href="#/tree"><span class="season-promo-art">🎄</span><span><strong>' + esc(SITE_TEXT.seasonPromo.title) + '</strong><small>' + esc(SITE_TEXT.seasonPromo.small) + '</small></span><span class="season-promo-cta">' + esc(SITE_TEXT.seasonPromo.cta) + '</span></a>' +
       '<section class="hero">' +
         '<span class="sticker s1" aria-hidden="true">🎂</span>' +
         '<span class="sticker s2" aria-hidden="true">💌</span>' +
@@ -285,7 +284,9 @@
           '<a class="btn btn-primary btn-big" href="#templates-gallery">' + esc(SITE_TEXT.hero.ctaPrimary) + '</a>' +
           '<a class="btn btn-ghost btn-big" href="#/templates">' + esc(SITE_TEXT.hero.ctaSecondary) + '</a>' +
         "</div>" +
-        '<a class="hero-app-card" href="#/flowers"><span class="hero-app-art">💐</span><span><strong>' + esc(SITE_TEXT.hero.appCard.title) + '</strong><small>' + esc(SITE_TEXT.hero.appCard.small) + '</small></span><span>' + esc(SITE_TEXT.hero.appCard.cta) + '</span></a>' +
+        '<div class="hero-duo">' +
+        '<a class="hero-app-card" href="#/tree"><span class="hero-app-art">🎄</span><span><strong>' + esc(SITE_TEXT.seasonPromo.title) + '</strong><small>' + esc(SITE_TEXT.seasonPromo.small) + '</small></span><span>' + esc(SITE_TEXT.seasonPromo.cta) + '</span></a>' +
+        '<a class="hero-app-card" href="#/flowers"><span class="hero-app-art">💐</span><span><strong>' + esc(SITE_TEXT.hero.appCard.title) + '</strong><small>' + esc(SITE_TEXT.hero.appCard.small) + '</small></span><span>' + esc(SITE_TEXT.hero.appCard.cta) + '</span></a></div>' +
       "</section>" +
 
       '<section class="section"><p class="eyebrow">' + esc(SITE_TEXT.sections.feeling.eyebrow) + '</p>' +

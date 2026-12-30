@@ -187,3 +187,13 @@
 @media (max-width:640px){
   .hero{min-height:92dvh;margin:0!important;border-radius:0;justify-content:center}
 }
+/* clean hero */
+.hero .sticker{display:none!important}
+.hero .live-line{display:inline-block;width:auto;align-self:center}
+.hero-duo{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.4rem;width:100%}
+.hero-duo .hero-app-card{flex:1 1 320px;max-width:460px;margin:0}
+@media (max-width:640px){
+  .hero-duo{flex-direction:column;align-items:stretch}
+  .hero-duo .hero-app-card{max-width:none;width:100%}
+  .hero .live-line{font-size:.82rem;padding:.45rem .8rem}
+}
