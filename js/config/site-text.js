@@ -100,7 +100,7 @@ window.SITE_TEXT = {
   /* ---------- FAQ (প্রশ্ন, উত্তর) ---------- */
   faqs: [
     ["What is {name}?",
-     "A maker for tiny surprise websites — birthdays, anniversaries, apologies, Valentine proposals and more. Pick a template, add your words, photos and song, and get a private link to send them. No app, no code."],
+     "A maker for tiny surprise websites — birthday, Valentine, apology and friendship templates. Pick a template, add your words, photos and song, and get a private link to send them. No app, no code."],
     ["How much does it cost?",
      "Browsing and previewing every design is free. To create and share your own pages you pick a plan: Weekly ৳49, Monthly ৳199, or Yearly ৳1999 — paid with bKash."],
     ["How do I make a page for someone?",
@@ -118,7 +118,7 @@ window.SITE_TEXT = {
     ["Can I put a password on my page?",
      "Yes, on templates with a lock screen. You choose the passcode they type on the keypad before the page opens."],
     ["Can I add a countdown?",
-     "Some templates count down to a date — your wedding day, anniversary or the day you meet again. You pick the date while you customise."],
+     "Some templates count down to a date — a birthday, Valentine's Day or the day you meet again. You pick the date while you customise."],
     ["Can I change the music?",
      "On templates with songs, paste a Spotify track link and it plays right on the page."],
     ["Can I change my page after I make it?",
