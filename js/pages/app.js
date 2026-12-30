@@ -24,7 +24,7 @@
     return '<div class="card-phone' + (small ? " small" : "") +
       '" style="--g1:' + tpl.gradient[0] + ";--g2:" + tpl.gradient[1] +
       ";--accent:" + tpl.accent + '">' +
-      '<img class="card-cover-img" src="assets/covers/' + tpl.id + '.jpg" alt="" loading="lazy" onerror="this.remove()">' +
+      '<img class="card-cover-img" src="assets/covers/' + tpl.id + '.webp" alt="" loading="lazy" onerror="this.remove()">' +
       '<div class="card-phone-emoji">' + tpl.emoji + "</div>" +
       '<div class="card-phone-title">' + esc(tpl.name.replace(/\s*[^\w\s'?:.,-]+\s*$/, "")) + "</div>" +
       '<div class="card-phone-btn">Tap to open →</div></div>';
@@ -298,18 +298,18 @@
           CATEGORIES.map(function (c) {
             var catCover = {birthday:"kitty-balloon-birthday",valentine:"kitty-rosy-us",wedding:"kitty-dream-wedding",anniversary:"kitty-candle-cuddles",apology:"kitty-forgive-me",friendship:"kitty-day-one-bestie",eid:"kitty-night-sky","islamic-mahfil":"kitty-night-sky",tour:"kitty-sunny-wish","new-year":"kitty-new-year-2027",other:"kitty-you-shine"}[c.id];
             return '<a class="category-card" href="#/category/' + c.id + '">' +
-              (catCover ? '<img class="category-cover" src="assets/covers/' + catCover + '.jpg" alt="" loading="lazy" onerror="this.remove()">' : "") +
+              (catCover ? '<img class="category-cover" src="assets/covers/' + catCover + '.webp" alt="" loading="lazy" onerror="this.remove()">' : "") +
               '<span class="category-emoji">' + c.emoji +
               "</span><strong>" + esc(c.name) + "</strong><small>" +
               (templatesInCategory(c.id).length
                 ? templatesInCategory(c.id).length + " designs"
                 : SITE_TEXT.sections.feeling.comingSoon) + "</small></a>";
           }).join("") +
-          '<a class="category-card" href="#/templates"><img class="category-cover" src="assets/covers/kitty-birthday-sparkle.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="category-emoji">✨</span><strong>' + esc(SITE_TEXT.sections.feeling.justAdded) + '</strong>' +
+          '<a class="category-card" href="#/templates"><img class="category-cover" src="assets/covers/kitty-birthday-sparkle.webp" alt="" loading="lazy" onerror="this.remove()"><span class="category-emoji">✨</span><strong>' + esc(SITE_TEXT.sections.feeling.justAdded) + '</strong>' +
             "<small>" + newOnes.length + " designs</small></a>" +
-          '<a class="category-card" href="#/flowers"><img class="category-cover" src="assets/covers/kitty-rosy-us.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="category-emoji">🌸</span><strong>' + esc(SITE_TEXT.sections.feeling.flowers) + '</strong>' +
+          '<a class="category-card" href="#/flowers"><img class="category-cover" src="assets/covers/kitty-rosy-us.webp" alt="" loading="lazy" onerror="this.remove()"><span class="category-emoji">🌸</span><strong>' + esc(SITE_TEXT.sections.feeling.flowers) + '</strong>' +
             "<small>" + esc(SITE_TEXT.sections.feeling.flowersSmall) + "</small></a>" +
-          '<a class="category-card" href="#/tree"><img class="category-cover" src="assets/covers/kitty-snow-globe.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="category-emoji">🎄</span><strong>' + esc(SITE_TEXT.sections.feeling.tree) + '</strong>' +
+          '<a class="category-card" href="#/tree"><img class="category-cover" src="assets/covers/kitty-snow-globe.webp" alt="" loading="lazy" onerror="this.remove()"><span class="category-emoji">🎄</span><strong>' + esc(SITE_TEXT.sections.feeling.tree) + '</strong>' +
             "<small>" + esc(SITE_TEXT.sections.feeling.treeSmall) + "</small></a>" +
         "</div></section>" +
 
