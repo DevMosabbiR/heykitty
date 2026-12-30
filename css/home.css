@@ -160,3 +160,5 @@
   border-radius:20px;box-shadow:5px 5px 0 #f3c6d3;padding:1.6rem 1rem}
 .stats-grid strong{font-family:Georgia,serif;color:#c22e63!important;font-size:2.1rem}
 .stats-grid small{color:#6b4a58;font-style:italic;font-family:Georgia,serif;font-size:.95rem}
+.cta-banner{background:url('../assets/illustrations/cta-banner.jpg') center/cover no-repeat #fff8ee!important}
+@media (max-width:640px){.cta-banner{background-size:cover;background-position:center}}
