@@ -439,3 +439,8 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
     font-size:.92rem;border-radius:999px;box-shadow:none}
   .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* FAQ শুধু desktop-এ, mobile-এ hide (Dev, 2026-12-30) */
+@media (max-width:768px){
+  .faq-section{display:none!important}
+}

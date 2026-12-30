@@ -367,7 +367,7 @@
             }).join("") + "</div>" : '<p class="muted">' + esc(SITE_TEXT.sections.browseEmpty) + '</p>') + "</div>";
         }).join("") + "</section>" +
 
-      '<section class="section"><h2>' + SITE_TEXT.sections.faqHeadingHTML + '</h2>' +
+      '<section class="section faq-section"><h2>' + SITE_TEXT.sections.faqHeadingHTML + '</h2>' +
         FAQS.map(function (f) {
           return '<details class="faq"><summary>' + esc(f[0]) + "</summary><p>" + esc(f[1]) + "</p></details>";
         }).join("") + "</section>";
@@ -450,7 +450,7 @@
           "<li>Start with one small memory only the two of you would recognise.</li>" +
           "<li>Use photos where they look relaxed and happy, not only posed portraits.</li>" +
           "<li>End with a plan, promise or invitation so the page keeps going after the tap.</li></ul>" +
-        "<h2>Template questions</h2>" +
+        "<div class=\"faq-section\"><h2>Template questions</h2>" +
           [['How much does ' + tpl.name + " cost?",
             "Previewing is free. Creating and sharing needs a plan: Weekly ৳49, Monthly ৳199 or Yearly ৳1999, paid with bKash."],
            ["Can I add my own photos?",
@@ -461,7 +461,7 @@
             "Yes. Open My pages in your account, tap Edit, change what you like and save. Your link stays the same."]]
           .map(function (f) {
             return '<details class="faq"><summary>' + esc(f[0]) + "</summary><p>" + esc(f[1]) + "</p></details>";
-          }).join("") +
+          }).join("") + "</div>" +
 
         (related.length
           ? "<h2>More " + esc(cat.name.toLowerCase()) + " templates</h2>" +
