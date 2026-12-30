@@ -318,15 +318,15 @@
         }).join("") + "</div></section>" +
 
       '<section class="section app-duo" aria-label="More ways to surprise">' +
-        '<a class="app-card app-card-flowers" href="#/flowers"><span class="app-card-art">💐</span><span class="app-card-copy"><small>' + esc(SITE_TEXT.sections.appDuo.flowers.eyebrow) + '</small><strong>' + esc(SITE_TEXT.sections.appDuo.flowers.title) + '</strong><span>' + esc(SITE_TEXT.sections.appDuo.flowers.body) + '</span><b>' + esc(SITE_TEXT.sections.appDuo.flowers.cta) + '</b></span></a>' +
-        '<a class="app-card app-card-tree" href="#/tree"><span class="app-card-art">🎄</span><span class="app-card-copy"><small>' + esc(SITE_TEXT.sections.appDuo.tree.eyebrow) + '</small><strong>' + esc(SITE_TEXT.sections.appDuo.tree.title) + '</strong><span>' + esc(SITE_TEXT.sections.appDuo.tree.body) + '</span><b>' + esc(SITE_TEXT.sections.appDuo.tree.cta) + '</b></span></a>' +
+        '<a class="app-card app-card-flowers" href="#/flowers"><img class="app-card-illus" src="assets/illustrations/flowers.jpg" alt="" loading="lazy"><span class="app-card-copy"><small>' + esc(SITE_TEXT.sections.appDuo.flowers.eyebrow) + '</small><strong>' + esc(SITE_TEXT.sections.appDuo.flowers.title) + '</strong><span>' + esc(SITE_TEXT.sections.appDuo.flowers.body) + '</span><b>' + esc(SITE_TEXT.sections.appDuo.flowers.cta) + '</b></span></a>' +
+        '<a class="app-card app-card-tree" href="#/tree"><img class="app-card-illus" src="assets/illustrations/tree.jpg" alt="" loading="lazy"><span class="app-card-copy"><small>' + esc(SITE_TEXT.sections.appDuo.tree.eyebrow) + '</small><strong>' + esc(SITE_TEXT.sections.appDuo.tree.title) + '</strong><span>' + esc(SITE_TEXT.sections.appDuo.tree.body) + '</span><b>' + esc(SITE_TEXT.sections.appDuo.tree.cta) + '</b></span></a>' +
       '</section>' +
 
       '<section class="section steps-section"><p class="eyebrow">' + esc(SITE_TEXT.sections.steps.eyebrow) + '</p>' +
         "<h2>" + SITE_TEXT.sections.steps.headingHTML + "</h2>" +
         '<div class="steps-grid">' +
           SITE_TEXT.sections.steps.items.map(function (s, i) {
-            return '<div class="step-card"><span>' + (i + 1) + '</span><h3>' +
+            return '<div class="step-card"><img class="step-illus" src="assets/illustrations/step' + (i + 1) + '.jpg" alt="" loading="lazy"><span>' + (i + 1) + '</span><h3>' +
               esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></div>';
           }).join("") +
         "</div></section>" +
