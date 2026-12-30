@@ -306,7 +306,7 @@
             "<small>" + esc(SITE_TEXT.sections.feeling.treeSmall) + "</small></a>" +
         "</div></section>" +
 
-      '<section class="section"><p class="eyebrow">' + esc(SITE_TEXT.sections.fresh.eyebrow) + '</p>' +
+      '<section class="section fresh-section"><p class="eyebrow">' + esc(SITE_TEXT.sections.fresh.eyebrow) + '</p>' +
         "<h2>" + SITE_TEXT.sections.fresh.headingHTML + "</h2>" +
         '<div class="carousel">' + newOnes.map(function (t) {
           return '<a class="carousel-card" href="#/template/' + t.id + '">' +

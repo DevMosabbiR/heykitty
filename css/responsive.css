@@ -444,4 +444,6 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
 @media (max-width:768px){
   .faq-section{display:none!important}
   .steps-section{display:none!important}
+  .fresh-section{display:none!important}
+  .app-duo{display:none!important}
 }
