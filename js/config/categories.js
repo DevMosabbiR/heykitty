@@ -45,6 +45,8 @@ window.CATEGORIES = [
     description: "Mahfil, waz and Islamic gathering invitations." },
   { id: "tour",        name: "Tour",        emoji: "🧳",
     description: "Tour plans, trip invitations and travel memories." },
+  { id: "new-year",    name: "New Year",    emoji: "🎆",
+    description: "New Year wishes with fireworks and sparkle." },
   { id: "other",       name: "Other",       emoji: "✨",
     description: "Just because. No occasion needed." }
 
