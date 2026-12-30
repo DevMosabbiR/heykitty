@@ -72,7 +72,7 @@ registerTemplate({
     fromName: "Someone who adores you"
   },
   customRender: function (el, v, ctx) {
-    el.innerHTML = '<iframe src="scrapbook-love.html" title="Kitty Scrapbook Love" ' +
+    el.innerHTML = '<iframe src="scrapbook-love.html?v=20261230b6" title="Kitty Scrapbook Love" ' +
       'style="width:100%;height:100%;border:0;display:block"></iframe>';
     var f = el.querySelector("iframe");
     f.addEventListener("load", function () {
