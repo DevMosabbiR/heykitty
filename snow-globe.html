@@ -6391,7 +6391,7 @@ setTimeout(function () {
 window.addEventListener('message',function(e){var d=e.data;if(!d||!d.kitty)return;
 var v=d.values||{},photos=d.photos||{};
 /* Recipient name must replace "Cutie" everywhere inside the globe */
-if(v.recipientName){
+if(v.recipientName&&v.recipientName!=='Cutie'){
   var nm=v.recipientName;
   var nr=document.getElementById('nameReveal'); if(nr)nr.textContent=nm;
   var swap=function(root){ if(!root)return;
