@@ -34,7 +34,7 @@ registerTemplate({
   "text15": "Saved!"
 },
   customRender: function (el, v, ctx) {
-    el.innerHTML = '<iframe src="birthday-magazine.html?v=20261230b6" style="width:100%;height:100%;border:0;display:block" title="Kitty Birthday Magazine"></iframe>';
+    el.innerHTML = '<iframe src="birthday-magazine.html?v=20261230b7" style="width:100%;height:100%;border:0;display:block" title="Kitty Birthday Magazine"></iframe>';
     var f = el.querySelector("iframe");
     f.addEventListener("load", function () {
       f.contentWindow.postMessage({ kitty: true, values: v, photos: ctx.photos }, "*");
