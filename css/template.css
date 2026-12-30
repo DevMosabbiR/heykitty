@@ -261,3 +261,5 @@ body.standalone #app,body.standalone main{padding:0!important;margin:0!important
 /* preview brand sits top-left so it never overlaps template controls */
 .recipient-brand.preview-brand{top:0;bottom:auto;left:0;right:auto;text-align:left;
   background:rgba(255,247,250,.88);border-radius:0 0 14px 0;padding:.45rem .8rem;font-size:.8rem}
+.recipient-brand.preview-brand{top:auto;bottom:10px;left:10px;right:auto;border-radius:999px;
+  font-size:.72rem;padding:.3rem .6rem;opacity:.92}
