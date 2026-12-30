@@ -1,0 +1,68 @@
+/* Kitty Bangla Letter 2 💌 */
+registerTemplate({
+  id: "kitty-letter-bn2", name: "Kitty Bangla Letter 2 💌", category: "valentine", emoji: "💌",
+  gradient: ["#1b2340", "#d9a441"], accent: "#d9a441", badges: ["new"],
+  photoCount: 2, texts: 47,
+  music: false, lock: false, countdown: false, experience: "kitty-letter-bn2",
+  tagline: "একটি চিঠি এসেছে, interactive Bengali letter",
+  defaults: {
+  "title": "Kitty Bangla Letter 2 💌",
+  "subtitle": "একটি চিঠি এসেছে, interactive Bengali letter",
+  "letterTitle": "For you",
+  "letterBody": "Made with love",
+  "text1": "একটি চিঠি এসেছে — Interactive Bengali Letter",
+  "text2": "বাং",
+  "text3": "EN",
+  "text4": "নিমন্ত্রণ",
+  "text5": "একটি চিঠি এসেছে",
+  "text6": "অনন্যা-এর জন্য",
+  "text7": "চিঠি খুলতে সীলটি স্পর্শ করুন",
+  "text8": "পৃষ্ঠা ১ / ৫ — মূল চিঠি",
+  "text9": "স্মৃতির পাতা",
+  "text10": "যে মুহূর্তগুলো এখনো মনের কোণে জমে আছে",
+  "text11": "❀",
+  "text12": "ছোট্ট কিছু অনুভূতি",
+  "text13": "প্রতিটি KittyLove ছুঁয়ে খুলে দেখো",
+  "text14": "❀",
+  "text15": "তোমার জন্য কয়েক লাইন",
+  "text16": "বৃষ্টির বিকেল আর শরতের আলোয় লেখা",
+  "text17": "❀",
+  "text18": "শেষ কথা",
+  "text19": "এই চিঠিটা শুধু তোমার জন্যই লেখা",
+  "text20": "❀",
+  "text21": "ভালোবাসা",
+  "text22": "ও শুভকামনা",
+  "text23": "তোমার পাঠানো উত্তরসমূহ",
+  "text24": "সংরক্ষণ / প্রিন্ট",
+  "text25": "উত্তর লিখুন",
+  "text26": "পুরো চিঠি একবারে দেখতে স্পর্শ করুন",
+  "text27": "আবার পড়ুন",
+  "text28": "উত্তর লিখুন",
+  "text29": "পরের পাতা →",
+  "text30": "×",
+  "text31": "আবির-কে উত্তর",
+  "text32": "তোমার নাম",
+  "text33": "তোমার কথা",
+  "text34": "চিঠি পাঠাও",
+  "text35": "এটি নমুনা চিঠি — আসল চিঠিতে উত্তর সরাসরি প্রেরকের কাছে যাবে।",
+  "text36": "×",
+  "text37": "চিঠি পৌঁছে গেছে!",
+  "text38": "আবির খুব শিগগিরই পড়বে।",
+  "text39": "আরেকটি লিখুন",
+  "text40": "×",
+  "text41": "নাম পরিবর্তন করুন",
+  "text42": "প্রাপকের নাম (বাংলা)",
+  "text43": "প্রেরকের নাম (বাংলা)",
+  "text44": "Recipient Name (English)",
+  "text45": "Sender Name (English)",
+  "text46": "সংরক্ষণ করুন",
+  "text47": "×"
+},
+  customRender: function (el, v, ctx) {
+    el.innerHTML = '<iframe src="letter-bn2.html" style="width:100%;height:100%;border:0;display:block" title="Kitty Bangla Letter 2 💌"></iframe>';
+    var f = el.querySelector("iframe");
+    f.addEventListener("load", function () {
+      f.contentWindow.postMessage({ kitty: true, values: v, photos: ctx.photos }, "*");
+    });
+  }
+});
