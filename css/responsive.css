@@ -447,3 +447,12 @@ input::placeholder,textarea::placeholder{color:#b79bb0;opacity:1}
   .fresh-section{display:none!important}
   .app-duo{display:none!important}
 }
+.browse-arrow{display:none}
+@media (max-width:640px){
+  .browse-arrow{display:inline-block;float:right;color:#c22e63;transition:transform .3s}
+  .browse-group .browse-links,.browse-group>p{display:none}
+  .browse-group.open .browse-links{display:flex}
+  .browse-group.open>p{display:block}
+  .browse-group.open .browse-arrow{transform:rotate(180deg)}
+  .browse-head{cursor:pointer;padding:.6rem 0}
+}

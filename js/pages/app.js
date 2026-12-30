@@ -366,7 +366,7 @@
       '<section class="section browse-all"><h2>' + SITE_TEXT.sections.browseHeadingHTML + '</h2>' +
         CATEGORIES.map(function (c) {
           var list = templatesInCategory(c.id);
-          return '<div class="browse-group"><h3>' + c.emoji + " " + esc(c.name) + ' templates</h3>' +
+          return '<div class="browse-group"><h3 class="browse-head" role="button" tabindex="0">' + c.emoji + " " + esc(c.name) + ' templates <span class="browse-arrow">▾</span></h3>' +
             (list.length ? '<div class="browse-links">' + list.map(function (t) {
               return '<a href="#/template/' + t.id + '">' + esc(t.name) + "</a>";
             }).join("") + "</div>" : '<p class="muted">' + esc(SITE_TEXT.sections.browseEmpty) + '</p>') + "</div>";
@@ -378,6 +378,12 @@
         }).join("") + "</section>";
 
     mountGallery(document.getElementById("homeGallery"), "all");
+    document.querySelectorAll(".browse-head").forEach(function (h) {
+      h.addEventListener("click", function () {
+        if (window.innerWidth > 640) return;
+        h.parentElement.classList.toggle("open");
+      });
+    });
     var occ = 0;
     var occTimer = setInterval(function () {
       var el = document.getElementById("occasion");
