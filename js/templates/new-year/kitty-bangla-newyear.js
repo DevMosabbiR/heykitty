@@ -61,7 +61,7 @@ registerTemplate({
   "text42": "ক্লিপে ফেরত দাও"
 },
   customRender: function (el, v, ctx) {
-    el.innerHTML = '<iframe src="newyear-bangla.html" style="width:100%;height:100%;border:0;display:block" title="Kitty Bangla New Year"></iframe>';
+    el.innerHTML = '<iframe src="newyear-bangla.html?v=20261230b4" style="width:100%;height:100%;border:0;display:block" title="Kitty Bangla New Year"></iframe>';
     var f = el.querySelector("iframe");
     f.addEventListener("load", function () {
       f.contentWindow.postMessage({ kitty: true, values: v, photos: ctx.photos }, "*");
