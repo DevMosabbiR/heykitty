@@ -117,7 +117,7 @@ registerTemplate({
     fromName: "Someone who loves you"
   },
   customRender: function (el, v, ctx) {
-    el.innerHTML = '<iframe src="night-sky.html" title="Kitty Night Sky" ' +
+    el.innerHTML = '<iframe src="night-sky.html?v=20261230b4" title="Kitty Night Sky" ' +
       'style="width:100%;height:100%;border:0;display:block"></iframe>';
     var f = el.querySelector("iframe");
     f.addEventListener("load", function () {
