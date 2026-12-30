@@ -197,3 +197,11 @@
   .hero-duo .hero-app-card{max-width:none;width:100%}
   .hero .live-line{font-size:.82rem;padding:.45rem .8rem}
 }
+.hero-duo{align-items:flex-start}
+.hero-duo .hero-app-card{height:auto!important;min-height:0!important;align-self:flex-start}
+@media (max-width:640px){
+  .hero{min-height:0!important}
+  .hero-duo .hero-app-card{flex:none;padding:1rem!important}
+  .hero-app-card strong{font-size:1.02rem}
+  .hero-app-card small{font-size:.88rem}
+}
