@@ -41,7 +41,7 @@
         (tpl.music ? " · 🎵 Music" : "") + (tpl.lock ? " · 🔐 Lock" : "") +
         (tpl.free ? ' · <b style="color:#16a34a">FREE</b>' : "") + "</p>" +
       '<div class="tpl-actions">' +
-        '<a class="btn btn-ghost" href="#/preview/' + tpl.id + '">Preview</a>' +
+        '<a class="btn btn-ghost" target="_blank" rel="noopener" href="#/preview/' + tpl.id + '">Preview ↗</a>' +
         '<a class="btn btn-primary" href="#/customize/' + tpl.id + '">Customize</a>' +
       "</div></div></article>";
   }
@@ -430,7 +430,7 @@
           "<span class=\"chip\">💳 Plans from ৳49/week</span></div>" +
         '<div class="detail-actions">' +
           '<a class="btn btn-primary btn-big" href="#/customize/' + tpl.id + '">Make it yours</a>' +
-          '<a class="btn btn-ghost btn-big" href="#/preview/' + tpl.id + '">See a live preview</a>' +
+          '<a class="btn btn-ghost btn-big" target="_blank" rel="noopener" href="#/preview/' + tpl.id + '">See a live preview ↗</a>' +
         "</div></div></div>" +
 
         "<h2>Parts you can personalise</h2><ul class=\"check-list\">" +
@@ -478,15 +478,10 @@
     var tpl = getTemplate(id);
     if (!tpl) return notFound();
     app.innerHTML =
-      '<section class="section center"><p class="eyebrow">Live preview</p>' +
-      "<h1>" + esc(tpl.name) + "</h1>" +
-      '<p class="muted">This is a real tap-through preview with sample words. ' +
-      "Yours will have your words and photos.</p>" +
-      '<div class="phone-frame"><div class="phone-notch"></div><div id="previewMount"></div></div>' +
-      '<div class="detail-actions center-actions">' +
-        '<a class="btn btn-primary btn-big" href="#/customize/' + tpl.id + '">Make it yours</a>' +
-        '<a class="btn btn-ghost btn-big" href="#/template/' + tpl.id + '">About this template</a>' +
-      "</div></section>";
+      '<section class="recipient-standalone">' +
+      '<div id="previewMount"></div>' +
+      '<p class="recipient-brand">👀 Live preview · 🐱 Made with <a href="#/">' +
+      esc(SITE_CONFIG.name) + "</a> · heykitty.site</p></section>";
     TL.renderTemplate(document.getElementById("previewMount"), tpl, null, {});
   }
 
@@ -1643,7 +1638,7 @@
     var parts = hash.replace(/^#\/?/, "").split("/");
     var page = parts[0] || "";
     document.body.classList.toggle("standalone",
-      ["g", "t", "bouquet", "tree-view"].indexOf(page) >= 0);
+      ["g", "t", "bouquet", "tree-view", "preview"].indexOf(page) >= 0);
     window.scrollTo(0, 0);
     if (page === "") homePage();
     else if (page === "templates") templatesPage();
