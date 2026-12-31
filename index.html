@@ -251,8 +251,8 @@ body.kitty-app .gallery-tools .search-input,body.kitty-app .gallery-tools .sort-
 <script>
 (function(){var c=document.getElementById('kittySnow'),x=c.getContext('2d'),W,H,flakes=[];
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}resize();addEventListener('resize',resize);
-var N=Math.min(160,Math.floor(innerWidth/8));
-for(var i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.8,s:.35+Math.random()*1.1,ph:Math.random()*6.28,sw:.4+Math.random()*1.2,o:.35+Math.random()*.6});
+var N=Math.min(280,Math.floor(innerWidth/5));
+for(var i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.2+Math.random()*3.6,s:.5+Math.random()*1.5,ph:Math.random()*6.28,sw:.4+Math.random()*1.2,o:.55+Math.random()*.45});
 var t=0;function draw(){t+=.008;x.clearRect(0,0,W,H);
 flakes.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t*2+f.ph)*f.sw*.35;
 if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
