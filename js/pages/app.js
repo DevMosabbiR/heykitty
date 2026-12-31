@@ -104,7 +104,7 @@
             '<option value="new"' + (state.sort === "new" ? " selected" : "") + ">New first</option>" +
             '<option value="az"' + (state.sort === "az" ? " selected" : "") + ">A to Z</option>" +
           "</select></div>" +
-        (document.body.classList.contains('kitty-app')
+        ((document.body.classList.contains('kitty-app') || window.innerWidth <= 640)
           ? '<select class="sort-select" id="filterSelect" style="width:100%;margin:10px 0;padding:14px;font-size:15px">' +
             [["all","All " + TEMPLATES.length],["new","New"],["trending","Trending"],["recommended","Recommended"]].concat(CATEGORIES.map(function(c){return [c.id,c.emoji+" "+c.name+" "+templatesInCategory(c.id).length];})).map(function(d){return '<option value="'+d[0]+'"'+(state.filter===d[0]?' selected':'')+'>'+esc(d[1])+'</option>';}).join("") + '</select>'
           : '<div class="chip-row">' + chips() + "</div>") +
