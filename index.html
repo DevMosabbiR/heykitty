@@ -320,8 +320,8 @@ window.kittySubscribePush=function(){if(!('serviceWorker' in navigator)||!('Push
  Notification.requestPermission().then(function(p){if(p!=='granted')return;
  navigator.serviceWorker.ready.then(function(r){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(PUB)});})
  .then(function(sub){var cfg=window.SUPABASE_CONFIG||{};
-  if(cfg.url&&cfg.anonKey)fetch(cfg.url+'/rest/v1/push_subscriptions?on_conflict=endpoint',{method:'POST',headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})});
- });});};
+  if(cfg.url&&cfg.anonKey)fetch(cfg.url+'/rest/v1/push_subscriptions?on_conflict=endpoint',{method:'POST',headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})}).then(function(r){localStorage.setItem('kitty-push-status','save-'+r.status);});
+ }).catch(function(e){localStorage.setItem('kitty-push-status','err-'+e.message);});});};
 document.addEventListener('click',function once(){document.removeEventListener('click',once);kittySubscribePush();});setTimeout(function(){kittySubscribePush();},3000);setInterval(function(){if(Notification.permission==='granted')kittySubscribePush();},30000);
 })();
 </script>
@@ -368,6 +368,6 @@ setTimeout(poll,4000);setInterval(poll,60000);})();
 </script>
 <script>
 setTimeout(function(){var el=document.getElementById('kittyBellList');},1000);
-window.kittyPushStatus=function(){return ('Notification' in window?Notification.permission:'no-notification')+' / '+('serviceWorker' in navigator?'sw-ok':'no-sw')+' / '+('PushManager' in window?'push-ok':'no-push');};
+window.kittyPushStatus=function(){return ('Notification' in window?Notification.permission:'no-notification')+' / '+('serviceWorker' in navigator?'sw-ok':'no-sw')+' / '+('PushManager' in window?'push-ok':'no-push')+' / '+(localStorage.getItem('kitty-push-status')||'no-save');};
 </script>
 </body>
