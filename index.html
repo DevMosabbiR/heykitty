@@ -384,4 +384,4 @@ if(localStorage.getItem('kitty-daily')!==key){localStorage.setItem('kitty-daily'
 var m=msgs[now.getDate()%msgs.length];
 setTimeout(function(){if(window.kittyNotify)kittyNotify(m[0],m[1]);if(window.kittyChime)kittyChime();},2500);}})();
 </script>
-<script>window.addEventListener("wheel",function(e){if(!e.ctrlKey)window.scrollBy(0,e.deltaY);},{passive:true});</script></body></html>
+<script>window.addEventListener("wheel",function(e){if(!e.ctrlKey)window.scrollBy(0,e.deltaY*2.2);},{passive:true});</script></body></html>
