@@ -281,4 +281,16 @@ if('Notification' in window&&Notification.permission==='default'&&(document.body
 }else setTimeout(check,3000);
 })();
 </script>
+<script>
+(function(){var PUB='BAVFmUfWdqKBJ0wht8hTPFi-XNdk23oKswUczFQLHyfAjc1OITcoJHIi11uaxHy07v6mgxDGXSmsjS6fYOiYS0Q';
+function b64(s){var p='='.repeat((4-s.length%4)%4);var r=(s+p).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(r);var a=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return a;}
+window.kittySubscribePush=function(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return;
+ Notification.requestPermission().then(function(p){if(p!=='granted')return;
+ navigator.serviceWorker.ready.then(function(r){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(PUB)});})
+ .then(function(sub){var cfg=window.SUPABASE_CONFIG||{};
+  if(cfg.url&&cfg.anonKey)fetch(cfg.url+'/rest/v1/push_subscriptions',{method:'POST',headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})});
+ });});};
+setTimeout(function(){if(document.body.classList.contains('kitty-app'))kittySubscribePush();},5000);
+})();
+</script>
 </body>
