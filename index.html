@@ -212,5 +212,5 @@ body.kitty-app .tpl-grid{grid-template-columns:1fr 1fr!important;gap:12px}
  new MutationObserver(clean).observe(document.getElementById('app'),{childList:true});clean();
 })();
 </script>
+<script>if(document.body.classList.contains("kitty-app")){var sy=0,pl=false;document.addEventListener("touchstart",function(e){if(window.scrollY<=0)sy=e.touches[0].clientY;},{passive:true});document.addEventListener("touchmove",function(e){if(sy&&e.touches[0].clientY-sy>90)pl=true;},{passive:true});document.addEventListener("touchend",function(){if(pl)location.reload();sy=0;pl=false;});}</script>
 </body>
-</html>
