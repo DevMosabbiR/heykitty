@@ -42,7 +42,7 @@
         (tpl.music ? " · 🎵 Music" : "") + (tpl.lock ? " · 🔐 Lock" : "") +
         (tpl.free ? ' · <b style="color:#16a34a">FREE</b>' : "") + "</p>" +
       '<div class="tpl-actions">' +
-        '<a class="btn btn-ghost" target="_blank" rel="noopener" href="#/preview/' + tpl.id + '">Preview ↗</a>' +
+        '<a class="btn btn-ghost" href="#/preview/' + tpl.id + '">Preview ↗</a>' +
         '<a class="btn btn-primary" href="#/customize/' + tpl.id + '">Customize</a>' +
       "</div></div></article>";
   }
@@ -443,7 +443,7 @@
           "<span class=\"chip\">💳 Plans from ৳49/week</span></div>" +
         '<div class="detail-actions">' +
           '<a class="btn btn-primary btn-big" href="#/customize/' + tpl.id + '">Make it yours</a>' +
-          '<a class="btn btn-ghost btn-big" target="_blank" rel="noopener" href="#/preview/' + tpl.id + '">See a live preview ↗</a>' +
+          '<a class="btn btn-ghost btn-big" href="#/preview/' + tpl.id + '">See a live preview ↗</a>' +
         "</div></div></div>" +
 
         "<h2>Parts you can personalise</h2><ul class=\"check-list\">" +
