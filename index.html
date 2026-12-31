@@ -355,7 +355,7 @@ document.addEventListener('submit',function(e){
 </script>
 <script>
 window.kittyChime=function(){try{var C=new(window.AudioContext||window.webkitAudioContext)();
- [880,1174,1568].forEach(function(f,i){var o=C.createOscillator(),g=C.createGain();o.frequency.value=f;o.type='sine';
+ [523,784,1046,784,1318].forEach(function(f,i){var o=C.createOscillator(),g=C.createGain();o.frequency.value=f;o.type='sine';
  g.gain.setValueAtTime(.18,C.currentTime+i*.14);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+i*.14+.5);
  o.connect(g);g.connect(C.destination);o.start(C.currentTime+i*.14);o.stop(C.currentTime+i*.14+.55);});}catch(e){}};
 (function(){var last=localStorage.getItem('kitty-last-ann')||'';
