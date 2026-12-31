@@ -133,7 +133,7 @@
         state.sort = e.target.value; render();
       });
       var fs = container.querySelector("#filterSelect");
-      if (fs) { var tools = container.querySelector(".gallery-tools"); tools.appendChild(fs); fs.style.cssText = "flex:1 1 45%;width:auto;margin:0;padding:14px;font-size:15px"; }
+      if (fs) { var tools = container.querySelector(".gallery-tools"); tools.appendChild(fs); fs.style.cssText = "flex:1 1 45%;width:auto;margin:0;height:52px;box-sizing:border-box;font-size:15px"; }
       if (fs) fs.addEventListener("change", function () { state.filter = fs.value; state.shown = 18; render(); });
       container.querySelectorAll("[data-filter]").forEach(function (btn) {
         btn.addEventListener("click", function () {
