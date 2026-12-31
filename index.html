@@ -219,7 +219,7 @@ body.kitty-app .my-page-card .tpl-actions{padding:0 12px!important}
 (function(){
  var isApp=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone||/; wv\)/.test(navigator.userAgent)||location.search.indexOf('app=1')>-1;
  if(isApp){document.body.classList.add('kitty-app');var m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});}
- function mark(){var h=location.hash.replace('#/','').split('/')[0];document.querySelectorAll('#kittyBottomNav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===h||(h===''&&a.dataset.r===''));});}
+ function mark(){var h=location.hash;var pv=h.indexOf('#/preview/')===0||h.indexOf('#/t/')===0;document.getElementById('kittyBottomNav').style.display=pv?'none':'';document.getElementById('kittyAppBar').style.display=pv?'none':'';.replace('#/','').split('/')[0];document.querySelectorAll('#kittyBottomNav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===h||(h===''&&a.dataset.r===''));});}
  window.addEventListener('hashchange',mark);mark();
  var sel=document.getElementById('kittyCatSelect');if(sel)sel.onchange=function(){if(sel.value)location.hash='#/category/'+sel.value;};
  function clean(){if(!document.body.classList.contains('kitty-app'))return;var g=document.getElementById('templates-gallery');if(g){var n=g.nextElementSibling;while(n){var x=n;n=n.nextElementSibling;x.style.display='none';}}}
