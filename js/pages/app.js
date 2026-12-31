@@ -227,7 +227,7 @@
       '<nav class="main-nav">' +
         '<a href="#/templates">Templates</a><a href="#/pricing">Pricing</a>' +
         '<a href="#/guides">Guides</a><a href="#/about">About</a>' +
-        '<a href="#/contact">Contact</a>' + authNav +
+         '<a href="#/contact">Contact</a><button class="link-btn" onclick="kittyBell()" style="font-size:20px">🔔</button>' + authNav +
       "</nav>";
     var logout = document.getElementById("navLogout");
     if (logout) logout.addEventListener("click", function () {
@@ -1363,6 +1363,12 @@
           "<div><strong>" + pending.length + "</strong><small>pending payments</small></div>" +
           "<div><strong>৳" + totalApproved.toLocaleString() + "</strong><small>total approved</small></div>" +
         "</div>" +
+        "<h2>🔔 Send announcement</h2>" +
+        '<form id="annForm" class="grant-form">' +
+          '<input class="text-input" id="annTitle" required placeholder="Title">' +
+          '<input class="text-input" id="annBody" required placeholder="Message">' +
+          '<input class="text-input" id="annEmail" type="email" placeholder="One user Gmail (blank = everyone)">' +
+          '<button class="btn btn-primary" type="submit">Send notice</button></form>' +
         "<h2>🎁 Give a plan by Gmail</h2>" +
         '<p class="muted">Gmail আর plan select করে দিলেই ওই account pro হয়ে যাবে। ' +
         "Account এখনো না থাকলে grant জমা থাকবে — ওই Gmail দিয়ে sign up/login করলেই চালু হবে।</p>" +
