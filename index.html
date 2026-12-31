@@ -238,14 +238,16 @@ body.kitty-app #kittyBottomNav a.on b{transform:scale(1.25) translateY(-2px)}
 @keyframes kittyPop{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(-4px)}70%{transform:scale(.92)}100%{transform:scale(1.15) translateY(-2px)}}
 body.kitty-app #kittyBottomNav a.on b{animation:kittyPop .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes kittySpin{to{transform:translateX(-50%) rotate(360deg)}}
+body.kitty-app #kittyBottomNav{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(91,35,64,.42) 45%,rgba(236,72,153,.28))!important;backdrop-filter:blur(28px) saturate(200%) brightness(1.15)!important;-webkit-backdrop-filter:blur(28px) saturate(200%) brightness(1.15)!important;border:1px solid rgba(255,255,255,.55)!important}
+body.kitty-app #kittyAppBar{background:rgba(250,243,232,.55)!important;backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important}
 </style>
 <div id="kittyAppBar"><img src="assets/kittylove-logo-small.webp" alt="KittyLove"><div class="sp"></div><select id="kittyCatSelect"><option value="">Category ▾</option><option value="birthday">🎂 Birthday</option><option value="valentine">💘 Valentine</option><option value="wedding">💍 Wedding</option><option value="anniversary">🌹 Anniversary</option><option value="apology">🥺 Apology</option><option value="friendship">👯 Friendship</option><option value="new-year">🎆 New Year</option></select><button class="kitty-bell-btn" onclick="kittyBell()" style="background:none;border:0;padding:4px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 0 0-6 6v3.5L4 17h16l-2-4.5V9a6 6 0 0 0-6-6Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0" fill="#ec4899" stroke="#be185d" stroke-width="1.2"/><circle cx="12" cy="5.2" r="1.4" fill="#fff7ed"/><circle cx="18.5" cy="5.5" r="3" fill="#ec4899" stroke="#fff" stroke-width="1.4"/></svg></button><a href="#/pricing">⭐ Go Pro</a></div>
 <nav id="kittyBottomNav">
-<a href="#/" data-r=""><b>🏠</b>Home</a>
-<a href="#/templates" data-r="templates"><b>🎨</b>Templates</a>
-<a href="#/flowers" data-r="flowers"><b>🌸</b>Flowers</a>
-<a href="#/my-pages" data-r="my-pages"><b>💌</b>My Pages</a>
-<a href="#/account" data-r="account"><b>👤</b>Profile</a>
+<a href="#/" data-r=""><b><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z" fill="#fda4af" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg></b>Home</a>
+<a href="#/templates" data-r="templates"><b><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fde68a" stroke="#fff" stroke-width="1.3"/><circle cx="8.5" cy="9" r="1.8" fill="#ec4899"/><circle cx="15" cy="8" r="1.8" fill="#9333ea"/><circle cx="16.5" cy="14" r="1.8" fill="#22c55e"/><circle cx="9" cy="15.5" r="1.8" fill="#3b82f6"/></svg></b>Templates</a>
+<a href="#/flowers" data-r="flowers"><b><svg width="24" height="24" viewBox="0 0 24 24"><g fill="#f9a8d4" stroke="#fff" stroke-width="1"><ellipse cx="12" cy="6" rx="3.4" ry="4.4"/><ellipse cx="18" cy="11" rx="4.4" ry="3.4"/><ellipse cx="15.5" cy="17.5" rx="3.8" ry="3.2"/><ellipse cx="8.5" cy="17.5" rx="3.8" ry="3.2"/><ellipse cx="6" cy="11" rx="4.4" ry="3.4"/></g><circle cx="12" cy="12" r="2.6" fill="#fbbf24"/></svg></b>Flowers</a>
+<a href="#/my-pages" data-r="my-pages"><b><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="#fff1f2" stroke="#fff" stroke-width="1.2"/><path d="M4 7.5 12 13l8-5.5" fill="none" stroke="#ec4899" stroke-width="1.6"/><path d="M12 17.2s-2.6-1.7-2.6-3.2c0-.9.7-1.5 1.4-1.5.5 0 1 .3 1.2.7.2-.4.7-.7 1.2-.7.7 0 1.4.6 1.4 1.5 0 1.5-2.6 3.2-2.6 3.2Z" fill="#e11d48"/></svg></b>My Pages</a>
+<a href="#/account" data-r="account"><b><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="#fda4af" stroke="#fff" stroke-width="1.3"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4Z" fill="#c084fc" stroke="#fff" stroke-width="1.3"/></svg></b>Profile</a>
 </nav>
 <script>
 (function(){
