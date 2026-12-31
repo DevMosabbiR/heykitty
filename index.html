@@ -269,7 +269,7 @@ body.kitty-app #loadMore{margin-bottom:40px!important;position:relative;z-index:
 </nav>
 <script>
 (function(){
- var isApp=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone||/; wv\)/.test(navigator.userAgent)||location.search.indexOf('app=1')>-1||localStorage.getItem('kitty-app')==='1';if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)localStorage.setItem('kitty-app','1');
+ var isApp=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone||/; wv\)/.test(navigator.userAgent)||location.search.indexOf('app=1')>-1;if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)localStorage.setItem('kitty-app','1');
  if(isApp){document.body.classList.add('kitty-app');var m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});}
  function mark(){var h=location.hash;var pv=h.indexOf('#/preview/')===0||h.indexOf('#/t/')===0;document.getElementById('kittyBottomNav').style.display=pv?'none':'';document.getElementById('kittyAppBar').style.display=pv?'none':'';h=h.replace('#/','').split('/')[0];document.querySelectorAll('#kittyBottomNav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===h||(h===''&&a.dataset.r===''));});}
  window.addEventListener('hashchange',mark);mark();
