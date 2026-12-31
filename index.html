@@ -322,7 +322,7 @@ window.kittySubscribePush=function(){if(!('serviceWorker' in navigator)||!('Push
  .then(function(sub){var cfg=window.SUPABASE_CONFIG||{};
   if(cfg.url&&cfg.anonKey)fetch(cfg.url+'/rest/v1/push_subscriptions',{method:'POST',headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})});
  });});};
-setTimeout(function(){kittySubscribePush();},3000);setInterval(function(){if(Notification.permission==='granted')kittySubscribePush();},30000);
+document.addEventListener('click',function once(){document.removeEventListener('click',once);kittySubscribePush();});setTimeout(function(){kittySubscribePush();},3000);setInterval(function(){if(Notification.permission==='granted')kittySubscribePush();},30000);
 })();
 </script>
 <script>
