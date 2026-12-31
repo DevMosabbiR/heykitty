@@ -695,7 +695,7 @@
           body = pages.length ? '<div class="my-pages-grid">' + pages.map(function (p) {
             var d = pageDisplay(p);
             return '<article class="my-page-card">' +
-              phoneMock({ name: d.name, emoji: d.emoji, gradient: d.gradient,
+              phoneMock({ id: p.template_id, name: d.name, emoji: d.emoji, gradient: d.gradient,
                 accent: d.accent }, true) +
               "<h3>" + esc(d.name) + "</h3>" +
               '<p class="muted small">Made ' + new Date(p.created_at).toLocaleDateString() + "</p>" +
