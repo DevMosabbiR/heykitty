@@ -370,4 +370,18 @@ setTimeout(poll,4000);setInterval(poll,60000);})();
 setTimeout(function(){var el=document.getElementById('kittyBellList');},1000);
 window.kittyPushStatus=function(){return ('Notification' in window?Notification.permission:'no-notification')+' / '+('serviceWorker' in navigator?'sw-ok':'no-sw')+' / '+('PushManager' in window?'push-ok':'no-push')+' / '+(localStorage.getItem('kitty-push-status')||'no-save');};
 </script>
+<script>
+(function(){var msgs=[
+['তোমার হাসিটাই সেরা উপহার 💌','প্রিয় মানুষটাকে KittyLove দিয়ে চমকে দাও ❤️'],
+['মনের কথাটা আজই বলো 🌸','একটা সুন্দর পেজ বানিয়ে তাকে পাঠাও 💌'],
+['ভালোবাসা মানে ছোট্ট চমক ✨','KittyLove-এ তোমার গল্পটা সাজাও ❤️'],
+['তুমি আছো বলেই দিনটা সুন্দর 💐','আজ একটা surprise পেজ বানাও 💌'],
+['আজকের দিনটা তোমার হোক 🌞','প্রিয়জনকে ভালোবাসা পাঠাও KittyLove দিয়ে ❤️'],
+['ছোট্ট message, বড় হাসি 😊','KittyLove দিয়ে তাকে চমকে দাও 💌'],
+['ভালোবাসা ছড়িয়ে দাও ❤️','আজই একটা পেজ বানাও প্রিয় মানুষটার জন্য 💌']];
+var now=new Date(),key=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+if(localStorage.getItem('kitty-daily')!==key){localStorage.setItem('kitty-daily',key);
+var m=msgs[now.getDate()%msgs.length];
+setTimeout(function(){if(window.kittyNotify)kittyNotify(m[0],m[1]);if(window.kittyChime)kittyChime();},2500);}})();
+</script>
 </body>
