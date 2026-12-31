@@ -88,7 +88,7 @@ h1 em,h2 em{color:var(--pink);font-style:italic}
    কোনো card-এর ভেতরের লেখা, icon, button কখনো বাইরে
    বের হবে না — লম্বা নাম/লেখা হলেও না, ছোট phone-এও না।
    ============================================================ */
-html,body{overflow-x:clip;max-width:100%}
+html,body{overflow-x:hidden;max-width:100%}
 img,iframe,video{max-width:100%}
 h1,h2,h3,p,li,a,span,strong,small,td,th,label,summary{
   overflow-wrap:anywhere;word-break:break-word}
