@@ -320,7 +320,7 @@ window.kittySubscribePush=function(){if(!('serviceWorker' in navigator)||!('Push
  Notification.requestPermission().then(function(p){if(p!=='granted')return;
  navigator.serviceWorker.ready.then(function(r){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(PUB)});})
  .then(function(sub){var cfg=window.SUPABASE_CONFIG||{};
-  if(cfg.url&&cfg.anonKey)fetch(cfg.url+'/rest/v1/push_subscriptions',{method:'POST',headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})});
+  if(cfg.url&&cfg.anonKey)fetch(cfg.url+'/rest/v1/push_subscriptions?on_conflict=endpoint',{method:'POST',headers:{apikey:cfg.anonKey,Authorization:'Bearer '+cfg.anonKey,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({endpoint:sub.endpoint,subscription:sub.toJSON()})});
  });});};
 document.addEventListener('click',function once(){document.removeEventListener('click',once);kittySubscribePush();});setTimeout(function(){kittySubscribePush();},3000);setInterval(function(){if(Notification.permission==='granted')kittySubscribePush();},30000);
 })();
