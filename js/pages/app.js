@@ -1228,6 +1228,10 @@
                 : Backend.signIn(email, password))
         .then(function (user) {
           TL.toast("Welcome, " + user.email + " 🐱");
+          try{localStorage.setItem("kitty-email",user.email);var cfg=window.SUPABASE_CONFIG;
+          var hd={apikey:cfg.anonKey,Authorization:"Bearer "+cfg.anonKey,"Content-Type":"application/json"};
+          fetch(cfg.url+"/rest/v1/announcements",{method:"POST",headers:hd,body:JSON.stringify({title:isSignup?"KittyLove-এ স্বাগতম 💌":"আবার স্বাগতম, ভালোবাসা রইল 💌",body:"তুমি এসেছো বলেই দিনটা সুন্দর। প্রিয় মানুষটাকে আজই চমকে দাও ❤️",target_email:user.email})});
+          fetch(cfg.url+"/rest/v1/announcements",{method:"POST",headers:hd,body:JSON.stringify({title:isSignup?"নতুন user signup করেছে":"User login করেছে",body:user.email,target_email:"mosabbir.design@gmail.com"})});}catch(e){}
           location.hash = user.isAdmin ? "#/admin" : "#/account";
           route();
         })
