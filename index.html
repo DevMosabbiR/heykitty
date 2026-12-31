@@ -310,6 +310,8 @@ window.kittyBell=function(){
   :'<p style="color:#6b5560">No notifications yet 💌</p>';
  }).catch(function(){document.getElementById('kittyBellList').textContent='No notifications yet 💌';});
 };
+document.addEventListener('click',function(e){var p=document.getElementById('kittyBellPanel');
+ if(p&&!p.contains(e.target)&&e.target.textContent.indexOf('🔔')===-1)p.remove();});
 document.addEventListener('submit',function(e){
  if(e.target.id!=='annForm')return;e.preventDefault();
  var cfg=window.SUPABASE_CONFIG||{};
