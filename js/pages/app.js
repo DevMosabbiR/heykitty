@@ -223,7 +223,7 @@
       : '<a href="#/login">Log in</a>' +
         '<a class="nav-my-pages" href="#/signup">Sign up</a>';
     document.getElementById("siteHeader").innerHTML =
-      '<a class="logo" href="#/"><img src="assets/kittylove-logo.svg" alt="KittyLove" style="height:44px;width:auto;display:block"></a>' +
+      '<a class="logo" href="#/"><img src="assets/kittylove-logo-small.webp" alt="KittyLove" style="height:44px;width:auto;display:block"></a>' +
       '<nav class="main-nav">' +
         '<a href="#/templates">Templates</a><a href="#/pricing">Pricing</a>' +
         '<a href="#/guides">Guides</a><a href="#/about">About</a>' +
@@ -239,7 +239,7 @@
     });
     document.getElementById("siteFooter").innerHTML =
       '<div class="footer-grid">' +
-        "<div><img src=\"assets/kittylove-logo.svg\" alt=\"KittyLove\" style=\"height:40px;width:auto\">" +
+        "<div><img src=\"assets/kittylove-logo-small.webp\" alt=\"KittyLove\" style=\"height:40px;width:auto\">" +
         "<p>" + esc(SITE_CONFIG.tagline) + esc(SITE_TEXT.footer.taglineSuffix) + "</p>" +
         TL.socialIconsHTML(SITE_CONFIG.socialLinks) + "</div>" +
         "<div><h4>Templates</h4>" + CATEGORIES.map(function (c) {
@@ -499,7 +499,7 @@
     app.innerHTML =
       '<section class="recipient-standalone">' +
       '<div id="previewMount"></div>' +
-      '<p class="recipient-brand preview-brand">👀 Live preview · <img src="assets/kittylove-favicon.png" alt="" style="height:22px;width:22px;vertical-align:middle;border-radius:6px"> Made with <a href="#/">' +
+      '<p class="recipient-brand preview-brand">👀 Live preview · <img src="assets/kittylove-favicon-small.png" alt="" style="height:22px;width:22px;vertical-align:middle;border-radius:6px"> Made with <a href="#/">' +
       esc(SITE_CONFIG.name) + "</a> · heykitty.site</p></section>";
     TL.renderTemplate(document.getElementById("previewMount"), tpl, null, {});
   }
@@ -649,7 +649,7 @@
     app.innerHTML =
       '<section class="recipient-standalone">' +
       '<div id="recipientMount"></div>' +
-      '<p class="recipient-brand"><img src="assets/kittylove-favicon.png" alt="" style="height:22px;width:22px;vertical-align:middle;border-radius:6px"> Made with <a href="#/">' + esc(SITE_CONFIG.name) +
+      '<p class="recipient-brand"><img src="assets/kittylove-favicon-small.png" alt="" style="height:22px;width:22px;vertical-align:middle;border-radius:6px"> Made with <a href="#/">' + esc(SITE_CONFIG.name) +
       "</a> · heykitty.site</p></section>";
     var mount = document.getElementById("recipientMount");
     var opts = { recipient: true,
@@ -683,7 +683,7 @@
   }
   function myPagesPage() {
     if (!Backend.currentUser()) {
-      app.innerHTML = '<section class="section center"><div style="text-align:center"><img src="assets/kittylove-logo.svg" alt="KittyLove" style="height:64px;width:auto"></div>' +
+      app.innerHTML = '<section class="section center"><div style="text-align:center"><img src="assets/kittylove-logo-small.webp" alt="KittyLove" style="height:64px;width:auto"></div>' +
         "<h1>Log in to see your pages</h1>" +
         '<p class="muted">Your pages live in your account, safe on every device.</p>' +
         '<div class="detail-actions center-actions">' +
@@ -1633,7 +1633,7 @@
   function payApprovePage() {
     var q = new URLSearchParams(location.hash.split("?")[1] || "");
     app.innerHTML = '<section class="section"><div class="auth-card" style="text-align:center">' +
-      '<div style="text-align:center"><img src="assets/kittylove-logo.svg" alt="KittyLove" style="height:64px;width:auto"></div><h1>Working…</h1><p class="muted">Please wait a moment.</p></div></section>';
+      '<div style="text-align:center"><img src="assets/kittylove-logo-small.webp" alt="KittyLove" style="height:64px;width:auto"></div><h1>Working…</h1><p class="muted">Please wait a moment.</p></div></section>';
     var url = "https://ycorjbfckivyuqucyegr.supabase.co/functions/v1/smart-service?action=" +
       encodeURIComponent(q.get("action") || "") + "&id=" + encodeURIComponent(q.get("id") || "") +
       "&token=" + encodeURIComponent(q.get("token") || "");
@@ -1641,7 +1641,7 @@
       var title = (t.match(/<h1>([^<]*)<\/h1>/) || [])[1] || "Done";
       var body = (t.match(/<p>([^<]*)<\/p>/) || [])[1] || "";
       app.innerHTML = '<section class="section"><div class="auth-card" style="text-align:center">' +
-        '<div style="text-align:center"><img src="assets/kittylove-logo.svg" alt="KittyLove" style="height:64px;width:auto"></div><h1>' + title + '</h1><p class="muted">' + body + '</p>' +
+        '<div style="text-align:center"><img src="assets/kittylove-logo-small.webp" alt="KittyLove" style="height:64px;width:auto"></div><h1>' + title + '</h1><p class="muted">' + body + '</p>' +
         '<a class="btn btn-primary" href="#/admin">Open admin panel</a></div></section>';
     }).catch(function () {
       app.innerHTML = '<section class="section"><div class="auth-card" style="text-align:center">' +

@@ -1,5 +1,5 @@
 const C='kittylove-v4';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest.webmanifest','/assets/kittylove-favicon.png','/assets/kittylove-logo.svg'])).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest.webmanifest','/assets/kittylove-favicon-small.png','/assets/kittylove-logo-small.webp'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
