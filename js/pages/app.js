@@ -227,7 +227,7 @@
       '<nav class="main-nav">' +
         '<a href="#/templates">Templates</a><a href="#/pricing">Pricing</a>' +
         '<a href="#/guides">Guides</a><a href="#/about">About</a>' +
-         '<a href="#/contact">Contact</a><button class="link-btn" onclick="kittyBell()" style="font-size:20px">🔔</button>' + authNav +
+         '<a href="#/contact">Contact</a><button class="link-btn" onclick="kittyBell()" style="padding:4px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 0 0-6 6v3.5L4 17h16l-2-4.5V9a6 6 0 0 0-6-6Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0" fill="#ec4899" stroke="#be185d" stroke-width="1.2"/><circle cx="12" cy="5.2" r="1.4" fill="#fff7ed"/><circle cx="18.5" cy="5.5" r="3" fill="#ec4899" stroke="#fff" stroke-width="1.4"/></svg></button>' + authNav +
       "</nav>";
     var logout = document.getElementById("navLogout");
     if (logout) logout.addEventListener("click", function () {
