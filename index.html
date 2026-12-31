@@ -280,7 +280,7 @@ function notify(title,body){if(!('Notification' in window))return;
  if(Notification.permission==='granted'){try{navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'assets/kittylove-favicon-small.png'});});}catch(e){new Notification(title,{body:body});}}
 }
 window.kittyNotify=notify;
-var wishes={'01-01':['Happy New Year 🎆','KittyLove wishes you a year full of love!'],'02-14':['Happy Valentine Day 💘','Make a surprise page for your love today!'],'12-31':['Happy New Year Eve 🎉','Send a New Year surprise with KittyLove!'],'03-08':['Happy Women Day 🌸','Surprise her with a KittyLove page!'],'05-11':['Happy Mother Day 💐','Make a page for your mother today!']};
+var wishes={'01-01':['শুভ নববর্ষ 🎆','নতুন বছর তোমার জীবনে ভালোবাসা আর হাসি নিয়ে আসুক। প্রিয় মানুষটাকে KittyLove দিয়ে চমকে দাও 💌'],'02-14':['ভালোবাসা দিবস 💘','আজ মনের কথাটা বলে ফেলো, KittyLove-এর সুন্দর পেজ দিয়ে তাকে চমকে দাও ❤️'],'12-31':['বছরের শেষ রাত 🎉','পুরোনো বছরকে বিদায় জানাও ভালোবাসা দিয়ে, প্রিয়জনের জন্য একটা surprise পেজ বানাও 💌'],'03-08':['নারী দিবস 🌸','তার হাসিটাই সবচেয়ে সুন্দর উপহার, আজ তাকে KittyLove দিয়ে চমকে দাও 💐'],'05-11':['মা দিবস 💐','মায়ের জন্য ভালোবাসা ভরা একটা পেজ বানাও, তিনি খুশি হবেন ❤️']};
 function check(){
  var d=new Date(),key=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
  if(wishes[key]&&localStorage.getItem('kitty-wish')!==key+d.getFullYear()){notify(wishes[key][0],wishes[key][1]);localStorage.setItem('kitty-wish',key+d.getFullYear());}
