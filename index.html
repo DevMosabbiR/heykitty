@@ -191,6 +191,7 @@ body.kitty-app .hero,body.kitty-app .fresh-section,body.kitty-app .app-duo,body.
 body.kitty-app .section{padding:18px 16px}
 body.kitty-app .category-grid{grid-template-columns:repeat(3,1fr)!important;gap:10px}
 body.kitty-app .tpl-grid{grid-template-columns:1fr 1fr!important;gap:12px}
+#kittyAppBar #kittyCatSelect{display:none}
 #kittyCatSelect{border:1px solid #e5cbd6;background:#fff;border-radius:999px;padding:7px 10px;font-weight:700;color:#5b2340;font-size:13px;max-width:118px}
 body.kitty-app .tpl-actions{display:flex!important;flex-direction:column!important;gap:8px!important}
 body.kitty-app .tpl-actions .btn{width:100%!important;padding:10px 6px!important;font-size:13px!important;white-space:nowrap!important}
@@ -222,7 +223,7 @@ body.kitty-app .my-page-card .tpl-actions{padding:0 12px!important}
  if(isApp){document.body.classList.add('kitty-app');var m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});}
  function mark(){var h=location.hash;var pv=h.indexOf('#/preview/')===0||h.indexOf('#/t/')===0;document.getElementById('kittyBottomNav').style.display=pv?'none':'';document.getElementById('kittyAppBar').style.display=pv?'none':'';h=h.replace('#/','').split('/')[0];document.querySelectorAll('#kittyBottomNav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===h||(h===''&&a.dataset.r===''));});}
  window.addEventListener('hashchange',mark);mark();
- var sel=document.getElementById('kittyCatSelect');if(sel)sel.onchange=function(){if(sel.value)location.hash='#/category/'+sel.value;};
+ var sel=document.getElementById('kittyCatSelect');if(sel&&document.body.classList.contains('kitty-app')){var cg=document.querySelector('.category-grid');if(cg){sel.style.display='block';sel.style.width='100%';sel.style.padding='14px';sel.style.fontSize='15px';cg.parentNode.insertBefore(sel,cg);cg.style.display='none';}}if(sel)sel.onchange=function(){if(sel.value)location.hash='#/category/'+sel.value;};
  function clean(){if(!document.body.classList.contains('kitty-app'))return;var g=document.getElementById('templates-gallery');if(g){var n=g.nextElementSibling;while(n){var x=n;n=n.nextElementSibling;x.style.display='none';}}}
  new MutationObserver(clean).observe(document.getElementById('app'),{childList:true});clean();
 })();
