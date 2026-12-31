@@ -206,6 +206,7 @@ body.kitty-app .my-page-card h3{font-size:14px!important;padding:10px 12px 0!imp
 body.kitty-app .my-page-card p{font-size:12px!important;padding:0 12px!important}
 body.kitty-app .my-page-card .share-mini{width:calc(100% - 24px)!important;margin:6px 12px!important;font-size:11px!important}
 body.kitty-app .my-page-card .tpl-actions{padding:0 12px!important}
+@keyframes kittyBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(5px)}}
 </style>
 <div id="kittyAppBar"><img src="assets/kittylove-logo.svg" alt="KittyLove"><div class="sp"></div><select id="kittyCatSelect"><option value="">Category ▾</option><option value="birthday">🎂 Birthday</option><option value="valentine">💘 Valentine</option><option value="wedding">💍 Wedding</option><option value="anniversary">🌹 Anniversary</option><option value="apology">🥺 Apology</option><option value="friendship">👯 Friendship</option><option value="new-year">🎆 New Year</option></select><a href="#/pricing">⭐ Go Pro</a></div>
 <nav id="kittyBottomNav">
@@ -226,5 +227,5 @@ body.kitty-app .my-page-card .tpl-actions{padding:0 12px!important}
  new MutationObserver(clean).observe(document.getElementById('app'),{childList:true});clean();
 })();
 </script>
-<script>if(document.body.classList.contains("kitty-app")){var sy=0,pl=false;document.addEventListener("touchstart",function(e){if(window.scrollY<=0)sy=e.touches[0].clientY;},{passive:true});document.addEventListener("touchmove",function(e){var d=sy?e.touches[0].clientY-sy:0;if(d>30){var t=document.getElementById("kittyPull");if(!t){t=document.createElement("div");t.id="kittyPull";t.style.cssText="position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:1000;background:#5b2340;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800";document.body.appendChild(t);}t.textContent=d>90?"↻ ছেড়ে দিলে refresh হবে":"↓ আরো টানো refresh-এর জন্য";}if(d>90)pl=true;},{passive:true});document.addEventListener("touchend",function(){if(pl)location.reload();sy=0;pl=false;});}</script>
+<script>if(document.body.classList.contains("kitty-app")){var sy=0,pl=false;document.addEventListener("touchstart",function(e){if(window.scrollY<=0)sy=e.touches[0].clientY;},{passive:true});document.addEventListener("touchmove",function(e){var d=sy?e.touches[0].clientY-sy:0;if(d>30){var t=document.getElementById("kittyPull");if(!t){t=document.createElement("div");t.id="kittyPull";t.style.cssText="position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:1000;color:#a21caf;font-size:12px;font-weight:800;letter-spacing:.4px;transition:opacity .2s;animation:kittyBounce 1s infinite";document.body.appendChild(t);}t.textContent=d>90?"↻ Release to refresh":"↓ Pull to refresh";}if(d>90)pl=true;},{passive:true});document.addEventListener("touchend",function(){if(pl)location.reload();sy=0;pl=false;});}</script>
 </body>
