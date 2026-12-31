@@ -187,8 +187,13 @@ body.kitty-app #kittyBottomNav{display:flex;position:fixed;left:12px;right:12px;
 #kittyBottomNav a b{display:block;font-size:20px;line-height:1.1}
 #kittyBottomNav a.on{background:#ec4899;color:#fff}
 body.kitty-app #app{max-width:100%!important}
+body.kitty-app .hero,body.kitty-app .fresh-section,body.kitty-app .app-duo,body.kitty-app .steps-section,body.kitty-app .cta-banner{display:none!important}
+body.kitty-app .section{padding:18px 16px}
+body.kitty-app .category-grid{grid-template-columns:repeat(3,1fr)!important;gap:10px}
+body.kitty-app .tpl-grid{grid-template-columns:1fr 1fr!important;gap:12px}
+#kittyCatSelect{border:1px solid #e5cbd6;background:#fff;border-radius:999px;padding:9px 12px;font-weight:700;color:#5b2340}
 </style>
-<div id="kittyAppBar"><img src="assets/kittylove-logo.svg" alt="KittyLove"><div class="sp"></div><a href="#/pricing">⭐ Pro</a></div>
+<div id="kittyAppBar"><img src="assets/kittylove-logo.svg" alt="KittyLove"><div class="sp"></div><select id="kittyCatSelect"><option value="">Category ▾</option><option value="birthday">🎂 Birthday</option><option value="valentine">💘 Valentine</option><option value="wedding">💍 Wedding</option><option value="anniversary">🌹 Anniversary</option><option value="apology">🥺 Apology</option><option value="friendship">👯 Friendship</option><option value="new-year">🎆 New Year</option></select><a href="#/pricing">⭐ Pro</a></div>
 <nav id="kittyBottomNav">
 <a href="#/" data-r=""><b>🏠</b>Home</a>
 <a href="#/templates" data-r="templates"><b>🎨</b>Templates</a>
@@ -202,6 +207,9 @@ body.kitty-app #app{max-width:100%!important}
  if(isApp)document.body.classList.add('kitty-app');
  function mark(){var h=location.hash.replace('#/','').split('/')[0];document.querySelectorAll('#kittyBottomNav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===h||(h===''&&a.dataset.r===''));});}
  window.addEventListener('hashchange',mark);mark();
+ var sel=document.getElementById('kittyCatSelect');if(sel)sel.onchange=function(){if(sel.value)location.hash='#/category/'+sel.value;};
+ function clean(){if(!document.body.classList.contains('kitty-app'))return;var g=document.getElementById('templates-gallery');if(g){var n=g.nextElementSibling;while(n){var x=n;n=n.nextElementSibling;x.style.display='none';}}}
+ new MutationObserver(clean).observe(document.getElementById('app'),{childList:true});clean();
 })();
 </script>
 </body>
