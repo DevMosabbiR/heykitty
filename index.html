@@ -175,9 +175,9 @@ window.addEventListener('load',()=>setTimeout(()=>{if(!deferredPrompt)showInstal
 </script>
 <style id="kitty-app-shell">
 body.kitty-app .announce-bar,body.kitty-app .site-header,body.kitty-app .site-footer{display:none!important}
-body.kitty-app{padding-bottom:86px;background:#faf3e8}
+body.kitty-app{padding-bottom:86px;padding-top:62px;background:#faf3e8}
 #kittyAppBar{display:none}
-body.kitty-app #kittyAppBar{display:flex;position:sticky;top:0;z-index:900;align-items:center;gap:10px;padding:12px 16px;background:rgba(250,243,232,.94);backdrop-filter:blur(14px);border-bottom:1px solid #ead9df}
+body.kitty-app #kittyAppBar{display:flex;position:fixed;top:0;left:0;right:0;z-index:900;align-items:center;gap:10px;padding:12px 16px;background:rgba(250,243,232,.94);backdrop-filter:blur(14px);border-bottom:1px solid #ead9df}
 #kittyAppBar img{height:36px;width:auto}
 #kittyAppBar .sp{flex:1}
 #kittyAppBar a{background:#5b2340;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px}
