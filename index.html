@@ -374,3 +374,4 @@ setTimeout(function(){if(window.kittyNotify)kittyNotify(m[0],m[1]);if(window.kit
 <script>(function(){var c=document.getElementById('kittySnow'),x=c.getContext('2d'),W,H,f=[];function r(){W=c.width=innerWidth;H=c.height=innerHeight}r();addEventListener('resize',r);for(var i=0;i<45;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2,s:.4+Math.random()});function d(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.75)';f.forEach(function(a){a.y+=a.s;if(a.y>H){a.y=-5;a.x=Math.random()*W}x.beginPath();x.arc(a.x,a.y,a.r,0,6.29);x.fill()});requestAnimationFrame(d)}d()})();</script>
 </body></html>
 <!--snow-->
+<!--snow2-->
