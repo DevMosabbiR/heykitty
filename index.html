@@ -262,4 +262,23 @@ x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r*2.2,0,6.29);x.fill();
 x.fillStyle='rgba(255,255,255,'+Math.min(1,f.o+.25)+')';x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill();});
 requestAnimationFrame(draw);}draw();})();
 </script>
+<script>
+(function(){
+function notify(title,body){if(!('Notification' in window))return;
+ if(Notification.permission==='granted'){try{navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'assets/kittylove-favicon-small.png'});});}catch(e){new Notification(title,{body:body});}}
+}
+window.kittyNotify=notify;
+var wishes={'01-01':['Happy New Year 🎆','KittyLove wishes you a year full of love!'],'02-14':['Happy Valentine Day 💘','Make a surprise page for your love today!'],'12-31':['Happy New Year Eve 🎉','Send a New Year surprise with KittyLove!'],'03-08':['Happy Women Day 🌸','Surprise her with a KittyLove page!'],'05-11':['Happy Mother Day 💐','Make a page for your mother today!']};
+function check(){
+ var d=new Date(),key=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+ if(wishes[key]&&localStorage.getItem('kitty-wish')!==key+d.getFullYear()){notify(wishes[key][0],wishes[key][1]);localStorage.setItem('kitty-wish',key+d.getFullYear());}
+ if(window.TEMPLATES){var old=+localStorage.getItem('kitty-tpl-count')||0;
+  if(old&&TEMPLATES.length>old)notify('New template added 🎨','KittyLove has '+TEMPLATES.length+' templates now. Check the new one!');
+  localStorage.setItem('kitty-tpl-count',TEMPLATES.length);}
+}
+if('Notification' in window&&Notification.permission==='default'&&(document.body.classList.contains('kitty-app'))){
+ setTimeout(function(){Notification.requestPermission().then(check);},4000);
+}else setTimeout(check,3000);
+})();
+</script>
 </body>
