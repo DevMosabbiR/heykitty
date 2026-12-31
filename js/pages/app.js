@@ -1183,6 +1183,9 @@
         document.getElementById("payTrxid").value,
         document.getElementById("paySender").value)
         .then(function () {
+          try{var cfg=window.SUPABASE_CONFIG;var hd={apikey:cfg.anonKey,Authorization:"Bearer "+cfg.anonKey,"Content-Type":"application/json"};
+          fetch(cfg.url+"/rest/v1/announcements",{method:"POST",headers:hd,body:JSON.stringify({title:"নতুন payment request 💳",body:plan.id+" plan, TXID check করো admin panel-এ",target_email:"mosabbir.design@gmail.com"})});
+          fetch(cfg.url+"/functions/v1/send-push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:"নতুন payment request 💳",body:plan.id+" plan, TXID check করো"})});}catch(e){}
           TL.toast("Transaction ID received! We will unlock your account after checking 💖");
           location.hash = "#/account";
         })
