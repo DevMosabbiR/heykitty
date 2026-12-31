@@ -223,6 +223,9 @@ body.kitty-app .gallery-tools .sort-select{flex:1 1 45%!important;width:auto!imp
 .gallery-tools .search-input,.gallery-tools .sort-select,#filterSelect{height:52px!important;box-sizing:border-box!important}
 }
 body.kitty-app .gallery-tools .search-input,body.kitty-app .gallery-tools .sort-select,body.kitty-app #filterSelect{height:52px!important;box-sizing:border-box!important}
+.tpl-card,.my-page-card{position:relative}
+.tpl-card::before,.my-page-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:10px;background:radial-gradient(ellipse at 20% 0,rgba(255,255,255,.95),transparent 60%),radial-gradient(ellipse at 55% 0,rgba(255,255,255,.9),transparent 65%),radial-gradient(ellipse at 85% 0,rgba(255,255,255,.95),transparent 60%);border-radius:0 0 50% 50%;z-index:3;pointer-events:none}
+.btn{box-shadow:inset 0 3px 0 rgba(255,255,255,.75),0 6px 16px rgba(190,24,93,.18)}
 </style>
 <div id="kittyAppBar"><img src="assets/kittylove-logo-small.webp" alt="KittyLove"><div class="sp"></div><select id="kittyCatSelect"><option value="">Category ▾</option><option value="birthday">🎂 Birthday</option><option value="valentine">💘 Valentine</option><option value="wedding">💍 Wedding</option><option value="anniversary">🌹 Anniversary</option><option value="apology">🥺 Apology</option><option value="friendship">👯 Friendship</option><option value="new-year">🎆 New Year</option></select><a href="#/pricing">⭐ Go Pro</a></div>
 <nav id="kittyBottomNav">
@@ -244,4 +247,19 @@ body.kitty-app .gallery-tools .search-input,body.kitty-app .gallery-tools .sort-
 })();
 </script>
 <script>if(document.body.classList.contains("kitty-app")){var sy=0,pl=false;document.addEventListener("touchstart",function(e){if(window.scrollY<=0)sy=e.touches[0].clientY;},{passive:true});document.addEventListener("touchmove",function(e){var d=sy?e.touches[0].clientY-sy:0;if(d>30){var t=document.getElementById("kittyPull");if(!t){t=document.createElement("div");t.id="kittyPull";t.style.cssText="position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:1000;color:#a21caf;font-size:12px;font-weight:800;letter-spacing:.4px;transition:opacity .2s;animation:kittyBounce 1s infinite";document.body.appendChild(t);}t.textContent=d>90?"↻ Release to refresh":"↓ Pull to refresh";}if(d>90)pl=true;},{passive:true});document.addEventListener("touchend",function(){if(pl)location.reload();sy=0;pl=false;});}</script>
+<canvas id="kittySnow" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:998"></canvas>
+<script>
+(function(){var c=document.getElementById('kittySnow'),x=c.getContext('2d'),W,H,flakes=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}resize();addEventListener('resize',resize);
+var N=Math.min(160,Math.floor(innerWidth/8));
+for(var i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.8,s:.35+Math.random()*1.1,ph:Math.random()*6.28,sw:.4+Math.random()*1.2,o:.35+Math.random()*.6});
+var t=0;function draw(){t+=.008;x.clearRect(0,0,W,H);
+flakes.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t*2+f.ph)*f.sw*.35;
+if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+var g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.2);
+g.addColorStop(0,'rgba(255,255,255,'+f.o+')');g.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r*2.2,0,6.29);x.fill();
+x.fillStyle='rgba(255,255,255,'+Math.min(1,f.o+.25)+')';x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill();});
+requestAnimationFrame(draw);}draw();})();
+</script>
 </body>
