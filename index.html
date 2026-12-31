@@ -366,4 +366,8 @@ function poll(){var cfg=window.SUPABASE_CONFIG||{};if(!cfg.url)return;
   last=rows[0].id;localStorage.setItem('kitty-last-ann',last);}}).catch(function(){});}
 setTimeout(poll,4000);setInterval(poll,60000);})();
 </script>
+<script>
+setTimeout(function(){var el=document.getElementById('kittyBellList');},1000);
+window.kittyPushStatus=function(){return ('Notification' in window?Notification.permission:'no-notification')+' / '+('serviceWorker' in navigator?'sw-ok':'no-sw')+' / '+('PushManager' in window?'push-ok':'no-push');};
+</script>
 </body>
