@@ -255,7 +255,7 @@
       "</div>" +
       '<p class="footer-note">' + esc(SITE_TEXT.footer.notePrefix) + TL.totalMade().toLocaleString() +
       esc(SITE_TEXT.footer.noteSuffix) + "</p>" +
-      '<p class="footer-note">© 2026 Dev MosabbiR · KittyLove. All rights reserved. Unauthorized copying or use is prohibited.</p>';
+      '<p class="footer-note">© 2027 Dev MosabbiR · KittyLove. All rights reserved. Unauthorized copying or use is prohibited.</p>';
   }
 
   var announcements = SITE_TEXT.announcements;
